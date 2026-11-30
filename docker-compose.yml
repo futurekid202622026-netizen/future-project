@@ -60,7 +60,7 @@ services:
     restart: 'no'
 
   pgbouncer:
-    image: edoburu/pgbouncer:v1.25.2-p0
+    image: edoburu/pgbouncer:v1.26.1-p0
     environment:
       DB_HOST: ${PGBOUNCER_DB_HOST:-postgres}
       DB_PORT: 5432
