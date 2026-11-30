@@ -107,6 +107,7 @@ export function loadConfig(source: Record<string, string | undefined> = process.
   const local = parsed.APP_ENV === 'local' || parsed.APP_ENV === 'test'
   const allowedOrigins = [
     'https://future-kid-academy.vercel.app',
+    'https://future-project-back.vercel.app',
     ...(parsed.PUBLIC_BASE_URL ? [new URL(parsed.PUBLIC_BASE_URL).origin] : []),
     ...(local ? ['http://localhost:3000', 'http://127.0.0.1:3000'] : []),
   ]

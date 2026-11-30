@@ -59,7 +59,7 @@ const state = globalThis as typeof globalThis & {
 const loaders = (state.__fkPublicSiteLoaders ??= new Map())
 
 export function loadPublicSite(): Promise<SiteData | null> {
-  const origin = process.env.API_INTERNAL_URL ?? 'https://future-kid-academy-back.vercel.app'
+  const origin = process.env.API_INTERNAL_URL ?? 'https://future-project-back.vercel.app'
   let loader = loaders.get(origin)
   if (!loader) {
     loader = createPublicSiteLoader(origin)

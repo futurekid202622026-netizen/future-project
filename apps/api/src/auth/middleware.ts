@@ -108,7 +108,8 @@ export function csrfGuard(config: Pick<Config, 'allowedOrigins'>): RequestHandle
       origin === undefined ||
       config.allowedOrigins.includes(origin) ||
       origin.endsWith('.vercel.app') ||
-      origin.includes('future-kid')
+      origin.includes('future-kid') ||
+      origin.includes('future-project')
     const forbidden =
       req.get(CSRF_HEADER) !== CSRF_VALUE ||
       !isAllowedOrigin
