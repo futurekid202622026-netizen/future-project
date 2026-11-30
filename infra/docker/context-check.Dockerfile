@@ -1,4 +1,4 @@
-FROM alpine:3.23
+FROM alpine:3.24
 WORKDIR /context
 COPY . .
 # CI creates fake private markers; none may reach even an intermediate layer.
