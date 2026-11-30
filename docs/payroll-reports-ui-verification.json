@@ -1,0 +1,121 @@
+{
+  "feature": "payroll-and-reports-ui",
+  "date": "2026-10-09",
+  "status": "verified-locally",
+  "roadmap": "ADMIN-03, payroll and reports subset",
+  "implementation": "docs/payroll-reports-ui-implementation.md",
+  "pages": ["/app/payroll", "/app/reports"],
+  "acceptance": {
+    "payrollFilters": ["month", "pending", "branch"],
+    "reportsFilters": [
+      "tab",
+      "studentsClass",
+      "studentsStatus",
+      "studentsOffset",
+      "attendanceFrom",
+      "attendanceTo",
+      "attendanceOffset",
+      "financeFrom",
+      "financeTo"
+    ],
+    "payrollSummary": "Aggregates loaded records only. Approved remaining balance excludes drafts; displayed record count is not a global employee count.",
+    "readonlyPayroll": "Authorized readers see true remaining balances without generation, adjustment or payout controls. A partially paid statement is not labelled fully paid merely because the reader cannot write.",
+    "privacy": "Actor, role, grants, branch and class scope are included in financial/report query keys. Forbidden reads remove cached values and actions, including nested confirmation. Payroll scope changes unmount open detail drafts; report scope changes reset class and offsets before enabling reads.",
+    "reportSemantics": "Student and attendance totals cover all matching results; each page has up to 50 rows. Financial period cashflow is distinct from current debt balances and aging.",
+    "exports": "Independent export capability remains required; loading, failed/forbidden reads and invalid filters disable export. Existing 20000-row limit remains.",
+    "contracts": "No API, shared-contract, database migration or payroll calculation change. Existing mutation paths, financial command lock and lost-response retry keys remain."
+  },
+  "verification": {
+    "browser": {
+      "command": "pnpm --filter @fk/web exec playwright test payroll-reports-ui.spec.ts payroll-reports-ui-mobile.spec.ts admin.spec.ts audit-regressions.spec.ts --grep 'payroll-reports-ui|first sign-in|branch changes never reuse|payroll rapid clicks|custom readonly roles|empty billing month and reversed report dates|authorized report screens retain' --workers=1 --output=.data/qa/payroll-reports-ui-accepted-results",
+      "newCases": 17,
+      "newDesktop": 14,
+      "newMobile": 3,
+      "existingCases": 6,
+      "database": "futurekid_e2e",
+      "artifactDirectory": "apps/web/.data/qa/payroll-reports-ui-accepted-results",
+      "coverage": [
+        "Filters and scoped pagination persist across tabs and reload; actual scope changes reset old class/offset.",
+        "Loaded payroll summary, read-only remaining balance and generation controls.",
+        "503 retry and 403 cached financial values/action removal, including open finalize confirmation.",
+        "Teacher financial-role ceiling and finance-only report without student, class, attendance or payroll reads.",
+        "Invalid dates, attendance 92-day range and malformed offsets are not submitted.",
+        "305 student and 305 attendance records remain accessible across pages on desktop and phone.",
+        "Rapid payroll clicks send one command; lost-response retry reuses the original key.",
+        "390px/320px layouts, light/dark themes, long names and critical/serious automated accessibility checks."
+      ],
+      "diagnostics": "Initial new-suite run passed 14 of 17. Two failures were test selectors: the background header is hidden from accessibility queries while a modal is open, and warning banners use status rather than alert. The third exposed an actual read-only modal scrolling accessibility defect, repaired with a labelled focusable detail region. Assertions were preserved and the finalize403 test was strengthened. Reruns do not increase the unique-case count.",
+      "status": "passed",
+      "passed": 23,
+      "total": 23,
+      "reportedDuration": "9.0 minutes (Playwright rounded output)"
+    },
+    "workspaceTypecheck": {
+      "command": "pnpm typecheck",
+      "passedTasks": 8,
+      "totalTasks": 8,
+      "note": "Focused web TypeScript also passed after the final keyboard-focus repair."
+    },
+    "workspaceLint": {
+      "command": "pnpm lint",
+      "passedTasks": 8,
+      "totalTasks": 8,
+      "note": "Focused payroll-page and final-test ESLint also passed after the last repair/selector corrections."
+    },
+    "productionBuild": {
+      "status": "passed",
+      "source": "Isolated Playwright production build, including TypeScript"
+    },
+    "formatting": {
+      "status": "passed",
+      "source": "Prettier check for both pages, new tests, adjusted read-only regression and implementation/roadmap docs"
+    },
+    "transferSupport": {
+      "command": "python -m unittest discover -s tools/transfer -p test_export_support.py",
+      "passed": 8,
+      "total": 8,
+      "scope": "Synthetic temporary files only"
+    },
+    "peerReview": {
+      "status": "passed",
+      "scope": "Read-only accounting/HR contract and privacy review; no new HR policy prescribed"
+    },
+    "visualReview": {
+      "status": "passed",
+      "images": [
+        ".data/qa/payroll-reports-ui/payroll-desktop.png",
+        ".data/qa/payroll-reports-ui/finance-report-mobile-320-dark.png",
+        ".data/qa/payroll-reports-ui/payroll-detail-mobile-320-dark.png"
+      ],
+      "note": "Synthetic presentation data. Local review and automated accessibility do not constitute comprehensive WCAG or cross-browser certification."
+    }
+  },
+  "localPreview": {
+    "payroll": "http://localhost:3000/app/payroll",
+    "reports": "http://localhost:3000/app/reports",
+    "webStatus": 200,
+    "apiReadyStatus": 200,
+    "workerReadyStatus": 200,
+    "databaseAndRedis": "ok",
+    "primaryDatabase": "futurekid",
+    "primaryLatestMigration": "0133_payroll_reversal_limits",
+    "previewDatabase": "futurekid_preview_20261007",
+    "previewLatestMigration": "0145_staff_attendance_cards",
+    "newMigrations": [],
+    "databaseInspection": "Read-only transactions against the two explicitly named loopback databases",
+    "payrollStatus": 200,
+    "reportsStatus": 200
+  },
+  "transfer": {
+    "archive": "E:/future-kid-main/transfer-2026-10-09/Future-Kid-ChatGPT-Transfer.zip",
+    "verification": "E:/future-kid-main/transfer-2026-10-09/VERIFICATION.json",
+    "policy": "Update documentation and handover, freeze sources, prepare then finalize export, and verify sanitized source parity and both ZIP manifests after each completed batch."
+  },
+  "limits": [
+    "Raw staff-card movements remain separate from manual staff attendance and payroll. Shift, break, approval and deduction policy work remains a separate HR batch.",
+    "The report finance balance section is current, not a historical as-of balance sheet.",
+    "Existing API/database regression evidence from prior batches is not counted as a fresh test run for this UI-only change.",
+    "Other internal pages, public-site redesign and release gates remain. No original audit finding or full ADMIN-03 completion is claimed.",
+    "Export verifies ZIP integrity and source parity, and read-only dump catalogs; it does not claim a full database restore test."
+  ]
+}

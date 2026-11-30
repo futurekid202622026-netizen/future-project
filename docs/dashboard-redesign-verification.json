@@ -1,0 +1,128 @@
+{
+  "date": "2026-10-08",
+  "scope": "Approved local prototype for ADMIN-01 dashboard shell and ADMIN-02 dashboard home",
+  "status": "verified_local",
+  "implementation": {
+    "realExistingLogo": "/media/logo.png",
+    "groupedPermissionAwareNavigation": true,
+    "visibleBranchContext": true,
+    "persistentBrowserThemeChoice": true,
+    "existingLiveOverviewMetrics": true,
+    "permissionAwareTasksAndQuickActions": true,
+    "automaticRefreshIntervalMs": 5000,
+    "pollingWhileHidden": false,
+    "refreshImmediatelyOnFocusAndReconnect": true,
+    "manualRefreshButton": false,
+    "serverGeneratedAtDisplayed": true,
+    "newDatabaseMigrations": []
+  },
+  "verification": {
+    "automaticRefreshFollowup": {
+      "date": "2026-10-08",
+      "status": "passed",
+      "command": "pnpm --filter @fk/web e2e dashboard-shell.spec.ts dashboard-mobile.spec.ts",
+      "passed": 8,
+      "desktop": 6,
+      "mobile": 2,
+      "durationSeconds": 42.3,
+      "automaticMetricChangeWithoutInteractionWithinMs": 7000,
+      "hiddenPageSimulationNoReadsForMs": 6000,
+      "visibilityReturnRefreshWithinMs": 3000,
+      "visibilityEvidence": "Read-only UI fixture and simulated document visibilitychange with real timers; no QueryClient or global clock mock. Real suspended-browser timing and FE-013 business mutations remain separate acceptance work.",
+      "webTypecheck": "passed",
+      "focusedLintAndFormat": "passed",
+      "productionWebBuild": "passed",
+      "localPreviewStatus": 200,
+      "newDatabaseMigrations": []
+    },
+    "targetedApiIntegration": {
+      "status": "passed",
+      "files": 2,
+      "passed": 29,
+      "newDashboardPermissionCases": 5,
+      "command": "pnpm --filter @fk/api exec vitest run test/insights.test.ts test/custom-roles.test.ts --maxWorkers=2",
+      "database": "futurekid_test",
+      "cases": [
+        "Collection-only custom role receives finance with no student details, academic counts, attendance trend or payroll task",
+        "Student read alone produces no synthetic missing-attendance task",
+        "Payroll read receives its pending task without finance read",
+        "Legacy accountant receives no child names, classes or attendance from overview",
+        "Revoking attendance read affects the next request of the existing session"
+      ]
+    },
+    "browserInitialRun": {
+      "status": "passed",
+      "passed": 7,
+      "desktop": 5,
+      "mobile": 2,
+      "browser": "Microsoft Edge via Playwright desktop and Pixel 7 mobile projects",
+      "specs": ["apps/web/e2e/dashboard-shell.spec.ts", "apps/web/e2e/dashboard-mobile.spec.ts"],
+      "database": "futurekid_e2e",
+      "ports": { "web": 3300, "api": 4300 },
+      "readOnlyPresentationFixtures": "Manager and custom cashier UI acceptance cases stub authenticated identity, branches and overview read responses; underlying login remains a real teacher session. These cases do not establish API authority.",
+      "genuineBackendCase": "Teacher home has attendance and no financial indicators or destinations using real authentication and overview.",
+      "covered": [
+        "Permission-filtered navigation and destinations, including obsolete overbroad alerts",
+        "Manual refresh updates returned metrics",
+        "Branch selection is sent to overview and survives reload",
+        "Overdue-invoice task preserves invoice tab and overdue filter across reload",
+        "Offline first read has Retry without invented zero metrics, followed by successful recovery",
+        "No horizontal overflow at 320px and 390px",
+        "Mobile dark theme selection persists across reload",
+        "Mobile grouped navigation opens and closes after choosing a destination"
+      ]
+    },
+    "browserFinalStyleRerun": {
+      "status": "passed",
+      "passed": 7,
+      "desktop": 5,
+      "mobile": 2,
+      "durationSeconds": 35.0,
+      "uniqueBrowserCases": 7,
+      "countsAreNotDuplicated": true,
+      "scope": "Same seven cases rerun after final card corner, shadow and lower-grid empty-height refinements; production builder passed again.",
+      "screenshotsRegeneratedAtUtc": "2026-10-08T10:01:29Z"
+    },
+    "typecheck": { "status": "passed", "successfulTasks": 8 },
+    "lint": { "status": "passed", "successfulTasks": 8 },
+    "focusedFormatCheck": { "status": "passed" },
+    "productionWebBuild": {
+      "status": "passed",
+      "runner": "Playwright local webServer production builder"
+    },
+    "visualInspection": {
+      "status": "inspected_final_run",
+      "directory": ".data/qa/dashboard",
+      "screenshots": [
+        "dashboard-desktop.png",
+        "dashboard-mobile.png",
+        "dashboard-mobile-dark.png",
+        "cashier-desktop.png",
+        "cashier-mobile.png"
+      ],
+      "content": "Read-only presentation fixture data"
+    }
+  },
+  "localPreview": {
+    "url": "http://localhost:3000/app",
+    "sourceDatabase": "futurekid",
+    "sourceLatestMigration": "0133_payroll_reversal_limits",
+    "previewDatabase": "futurekid_preview_20261007",
+    "previewLatestMigration": "0142_custom_role_policy_guards",
+    "readOnlyIsolationVerification": "confirmed",
+    "sourceUnchanged": true,
+    "userOrPreviewDataReset": false,
+    "qaResetTargetOnly": "futurekid_e2e",
+    "newMigrationsApplied": [],
+    "serviceChecks": { "web": 200, "apiReady": 200, "workerReady": 200 }
+  },
+  "limits": [
+    "User review of the local prototype remains pending",
+    "ADMIN-03 inner pages, public-site redesign and complete phase 3 remain pending",
+    "FE-013 external-update timing and suspended-tab acceptance not closed",
+    "No new WebKit run, manual screen-reader audit or WCAG certification claimed",
+    "No full-platform regression claim from this focused batch",
+    "No staging or production approval or rollout",
+    "Historical custom-role counts of 681 unit/integration and 41 browser cases remain separate and unchanged"
+  ]
+}

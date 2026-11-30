@@ -1,0 +1,107 @@
+/*
+ * Future Kid Academy design tokens (Tailwind CSS v4).
+ *
+ * Brand values are copied exactly from the legacy shared/design-tokens.css.
+ * Values that did not exist there use the fallbacks from the master prompt
+ * (status colours, Arabic font, 12px control radius, 8px spacing).
+ * Components use the semantic tokens (--color-bg, --color-fg, …) so light and
+ * dark themes only swap variables.
+ */
+@theme {
+  /* Brand — existing values */
+  --color-brand-cream: #f6f1e8;
+  --color-brand-orange: #ff7a45;
+  --color-brand-orange-dark: #e8672f;
+  --color-brand-navy: #16233f;
+  --color-brand-slate: #5c6b87;
+  --color-pastel-blue: #d6eafb;
+  --color-pastel-pink: #fde0e9;
+  --color-pastel-yellow: #fef3d6;
+  --color-pastel-purple: #e8e0fb;
+  --color-pastel-green: #dff3e3;
+
+  /* Status — fallbacks (not defined in the legacy tokens) */
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-info: #2563eb;
+  /* Status text on light backgrounds (WCAG AA 4.5:1 on cream, white and their tints). */
+  --color-success-fg: #116b33;
+  --color-warning-fg: #92400e;
+  --color-danger-fg: #b91c1c;
+  --color-info-fg: #1d4ed8;
+
+  /* Semantic (light theme defaults; dark overrides below) */
+  --color-bg: var(--color-brand-cream);
+  --color-surface: #ffffff;
+  --color-fg: var(--color-brand-navy);
+  --color-muted: var(--color-brand-slate);
+  --color-primary: var(--color-brand-orange);
+  --color-primary-hover: var(--color-brand-orange-dark);
+  /* Navy on orange: 6:1 contrast (white on this orange is only 2.6:1, below WCAG AA). */
+  --color-primary-fg: var(--color-brand-navy);
+  /* Orange text on light backgrounds (links, active tab): darker orange, 4.8:1 on cream. */
+  --color-link: #b24a17;
+  --color-border: rgb(22 35 63 / 0.12);
+  --color-control-border: #7c8799;
+  --color-ring: #b24a17;
+
+  /* Typography: Arabic first; legacy Latin display/body fonts kept for English */
+  --font-sans: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
+  --font-display: 'Fredoka', 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
+  --font-latin: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
+
+  /* Shape and depth */
+  --radius-control: 12px;
+  --radius-card: 1.5rem;
+  --radius-4xl: 2rem;
+  --shadow-soft: 0 16px 40px -18px rgb(22 35 63 / 0.18);
+
+  /* 8px spacing scale: Tailwind's spacing unit is --spacing × n */
+  --spacing: 0.25rem;
+}
+
+@layer base {
+  :root[data-theme='dark'] {
+    --color-bg: #0f1729;
+    --color-surface: #16233f;
+    --color-fg: #f6f1e8;
+    --color-muted: #a9b4c8;
+    --color-border: rgb(246 241 232 / 0.14);
+    --color-control-border: #7b8aa3;
+    --color-ring: var(--color-brand-orange);
+    --color-link: var(--color-brand-orange);
+    --color-success-fg: #4ade80;
+    --color-warning-fg: #fbbf24;
+    --color-danger-fg: #f87171;
+    --color-info-fg: #60a5fa;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --color-bg: #0f1729;
+      --color-surface: #16233f;
+      --color-fg: #f6f1e8;
+      --color-muted: #a9b4c8;
+      --color-border: rgb(246 241 232 / 0.14);
+      --color-control-border: #7b8aa3;
+      --color-ring: var(--color-brand-orange);
+      --color-link: var(--color-brand-orange);
+      --color-success-fg: #4ade80;
+      --color-warning-fg: #fbbf24;
+      --color-danger-fg: #f87171;
+      --color-info-fg: #60a5fa;
+    }
+  }
+
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}

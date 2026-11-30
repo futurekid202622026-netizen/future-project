@@ -1,0 +1,41 @@
+{
+  "name": "@fk/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "db:migrate": "tsx --env-file-if-exists=../../apps/api/.env.local src/cli.ts migrate",
+    "db:status": "tsx --env-file-if-exists=../../apps/api/.env.local src/cli.ts status",
+    "db:reset": "tsx --env-file-if-exists=../../apps/api/.env.local src/cli.ts reset",
+    "db:partitions": "tsx --env-file-if-exists=../../apps/api/.env.local src/cli.ts partitions",
+    "db:rotate-encryption": "tsx --env-file-if-exists=../../apps/api/.env.local src/encryption-cli.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:safety": "vitest run --config vitest.safety.config.ts",
+    "db:maintenance": "tsx --env-file-if-exists=../../apps/api/.env.local src/maintenance-cli.ts",
+    "db:seed": "tsx --env-file-if-exists=../../apps/api/.env.local src/seed.ts",
+    "site:seed": "tsx --env-file-if-exists=../../apps/api/.env.local src/site-cli.ts",
+    "build": "tsup"
+  },
+  "dependencies": {
+    "@fk/shared": "workspace:*",
+    "drizzle-orm": "^0.45.3",
+    "pg": "^8.23.0",
+    "zod": "^4.6.5",
+    "libphonenumber-js": "^1.12.0"
+  },
+  "devDependencies": {
+    "@fk/config": "workspace:*",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
+    "eslint": "^10.11.0",
+    "typescript": "~6.0.3",
+    "tsx": "^4.23.15",
+    "vitest": "^5.0.2",
+    "tsup": "^8.5.1"
+  }
+}

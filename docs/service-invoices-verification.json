@@ -1,0 +1,213 @@
+{
+  "clientDate": "2026-10-26",
+  "timezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-26T06:29:10.036Z",
+  "status": "accepted locally",
+  "scope": "0D3b1 positive fixed-total service agreement issuance, full or all saved installments; original money ledger, explicit service context, account-scoped collection/receipt, credits/refunds and request financial states. Monthly billing and enrollment/seat confirmation remain pending.",
+  "tests": {
+    "database": {
+      "passed": 470,
+      "files": 36,
+      "scope": "full DB suite",
+      "newDomainCases": 9,
+      "newSchemaMirrorCases": 1
+    },
+    "api": {
+      "passed": 96,
+      "files": 11,
+      "scope": "all finance-prefixed API suites plus audit-finance, custom-roles, service-requests, service-offers and service-invoices",
+      "newCases": 9,
+      "existingCases": 87,
+      "fullApiSuiteRerun": false
+    },
+    "shared": { "passed": 121, "files": 26, "scope": "full shared suite", "newCases": 2 },
+    "browser": {
+      "passed": 7,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "realApi": true,
+      "expandedExistingJourneys": 2,
+      "existingRoleJourneys": 5,
+      "viewports": [390, 320],
+      "screenshotReviewed": true,
+      "coverage": "Real administrator MFA and saved service agreement, explicit invoice due date, issue/replay returning same debt, no nursery admission, frozen agreement, independent accountant financial view collecting service invoice and opening original printable receipt with learner/service labels, no private learner/student HTTP calls. Existing nursery collection and receipt retained, teacher denial and five role journeys. No mocked business responses."
+    },
+    "typecheck": "8/8",
+    "lint": "8/8",
+    "build": "4/4"
+  },
+  "transition": {
+    "source": "futurekid_platform_20261025_0d_20261025122559",
+    "target": "futurekid_platform_20261026_0d_20261026061720",
+    "restored": "futurekid_restore_20261026_0d_20261026061720",
+    "sourceVersion": "0159",
+    "targetVersion": "0160",
+    "applied": ["0160_service_invoices"],
+    "sourceUnchanged": true,
+    "baselineRestored": true,
+    "baselineRelations": 82,
+    "baselineRows": 1744,
+    "parity": {
+      "students": "60",
+      "learners": "60",
+      "nursery": "60",
+      "identity_mismatches": "0",
+      "missing_legacy_students": "0",
+      "nursery_mismatches": "0"
+    },
+    "ledgerParity": {
+      "invoices": "60",
+      "invoice_links": "60",
+      "payments": "40",
+      "payment_links": "40",
+      "invoice_context_mismatches": "0",
+      "payment_context_mismatches": "0"
+    },
+    "comparison": "Every previous column/row compared; only newly added invoice/payment context columns omitted. Full original baseline restored and source rechecked unchanged.",
+    "migrationSha256": "5618f86cba78c4b5d40f6e506297167e251d1b7dba4b578efd73cfecc061bfcd"
+  },
+  "runtime": {
+    "status": "passed",
+    "checkedAtUtc": "2026-10-26T06:29:08.846Z",
+    "readiness": [
+      { "url": "http://localhost:3000/login", "status": 200 },
+      { "url": "http://localhost:3000/api/health/ready", "status": 200 },
+      { "url": "http://127.0.0.1:4000/api/health/ready", "status": 200 },
+      { "url": "http://localhost:4100/health/ready", "status": 200 }
+    ],
+    "runtime": {
+      "database": "futurekid_platform_20261026_0d_20261026061720",
+      "version": "0160",
+      "runtime_connections": 2,
+      "previous_runtime_connections": 0
+    }
+  },
+  "diagnostics": {
+    "approvalReview": "Prior test edits were not executed when automatic approval review hit usage limits. Human continuation allowed ordinary review to resume; no bypass. Several agent turns ended at usage/capacity limits, with shared source retained and final acceptance run by root.",
+    "environment": "Existing PostgreSQL and Redis were off on resume. Started their saved configurations without reinitialization or credential changes. First sandbox Vitest transform had temporary SSR ENOENT; rerun used a workspace TEMP/TMP folder.",
+    "database": "Focused126/126 included9newdomain cases and schema/identity/structure coverage. First full result464/470 had6migration-runner checksum failures because the explicit nonnull CHECK hardening was applied while that disposable test run had already migrated. Fresh final reset and full run passed470/470. No applied source migration0159 changed, and0160 has not changed after clone rehearsal.",
+    "api": "Initial8/9 had one fixture minAgeMonths2000 beyond permitted1200. Corrected fixture1000 (still ineligible) and full targeted96/96 passed. Focused cases are subsets, not additional unique tests.",
+    "build": "All4 build tasks passed with the existing Windows Next standalone long-link-name warning. This is not deployment-package acceptance."
+  },
+  "boundaries": [
+    "One issuance per service request and exact immutable request revision. Replay reuses it; different intent conflicts. Original invoice/payment IDs, amounts, allocations, nursery references and receipts are preserved.",
+    "Only positive fixed-total full or installment agreements are enabled. Monthly periods, prorating, zero-cost enrollment, cancellation policy, enrollment confirmation and seat allocation remain separate pending work.",
+    "Complete effective approved plan/rules, age, exact period, service/group/branch/currency and current revision are rechecked in the database. Full due date is explicit; installment dates/amounts are canonical and never silently shifted.",
+    "Entire issue and installment batch commit atomically; no partial debt. Issued agreements cannot be edited or silently repriced. Deferred constraints bind service payments and exact original invoice allocations; cross-service/nursery/general allocations are rejected.",
+    "Service rows always have null nursery student_id. Canonical learner identity is represented by the financial account without creating nursery admission. Existing student autopay/statements remain nursery-only.",
+    "Account financial reads/collection/receipts/report links respect branch scope and existing finance operation capabilities. No canonical learner/profile, family or private agreement content grant added to accountants. Issue detail is administrator-only.",
+    "Financial request states are derived for this issuance, not the entire aggregated account. Fully credited unpaid debt is settled rather than falsely cash-paid. Credits and refunds inherit their original account and existing ledger protections.",
+    "The existing guarded attachment definer is replaced with explicit service context handling; search_path, revoked direct execution, tenant/source-table/AFTER/INSERT guards remain. No additional SECURITY DEFINER function.",
+    "Selected source0159, baseline restore and prior runtime profiles remain. Runtime uses the rehearsed0160 clone. No real credentials/MFA reset, archive regeneration, commit, push or deployment. Transfer packaging remains stopped.",
+    "The subagent register records all available current contributor names, interrupted turns, and the independent review. Root owns final acceptance. Full0D3b,0D,C03/C04 and phase0 remain open."
+  ],
+  "sourceHashes": {
+    "packages/shared/src/service-invoices.ts": "6a99d93a2b74f5831e870fbe8c13b5eb98d3c42c47472e57b2a082d792a2fc0b",
+    "packages/shared/src/service-requests.ts": "b1a150f4e1f851ab930d1105c25e3ee0864e510801e62d29b7b92ced11c98360",
+    "packages/shared/src/index.ts": "745148ee8ff28cc85ee545bf8cd337888d81b8d68a8a66083f35d74b3b754304",
+    "packages/shared/test/service-invoices.test.ts": "64db9f9baf7961b82617881034b8de47bbdff235e3f8c127e8dcd1aa4a3957f7",
+    "packages/db/migrations/0160_service_invoices.sql": "5618f86cba78c4b5d40f6e506297167e251d1b7dba4b578efd73cfecc061bfcd",
+    "packages/db/src/schema/service-invoices.ts": "84b2a9b4c8e988edda902db8fca5f2e8c709dba506abe3f4e4b8c245bed50dc8",
+    "packages/db/src/schema/finance.ts": "fd8151e8a649458806f9ac44eb46471bfc98d7c098a21a94baad5f6769752417",
+    "packages/db/src/schema/index.ts": "cfbc5affc9954a673dc8e52f4501ea819b4b3aa5275b0b8f652d8f27f0c2ac0e",
+    "packages/db/test/service-invoices.test.ts": "e8db938037074c4139d1de00a1c37f7141b879d01683283928b0375f7e6d27a5",
+    "packages/db/test/learner-identity.test.ts": "4f769289f2c8d907ca7fbfae0f41f82f1dae57dc3a08f5a541a9bf6d442c3fca",
+    "packages/db/test/structure.test.ts": "9b3c102d919d8b9d635f411afc6a5be95de0f86ddf733d5ea7e22d6f5b5ee614",
+    "packages/db/test/schema-drift.test.ts": "ccfa1a84699a20f33f0704a5e286aed0748e7326a50ed18dea92826bcff7f398",
+    "apps/api/src/modules/service-invoices.ts": "1032eedf0b23ae5adcc2083a683ea493604dd673876deb8602ef542c69ca4e4f",
+    "apps/api/src/modules/service-requests.ts": "f525bda3c3e103b0ef5d3485b66536c8196dd8de31b6277381b101cf55500382",
+    "apps/api/src/modules/finance.ts": "7acec8e0d26d144f8fd26f65194a6087d5c00b7160143ee582d68292f664a6ac",
+    "apps/api/src/modules/reports.ts": "1376d7caac9843b9e03028aa10e419eef0e4f72bde63cb0f51449210b77f22be",
+    "apps/api/src/modules/index.ts": "232efe25a4197583b486c4508b49a1955e9725a7581a17418acc910bcb3347dc",
+    "apps/api/test/service-invoices.test.ts": "2cef60c94c4b84b0c7843c3f2282f98f6ef12e50c922d285e581595a8d2764ea",
+    "apps/api/test/finance-report-privacy.test.ts": "083a9bced7d94cd41ebef0e3245a642d1e008a93f275786ae60aa804e4207089",
+    "apps/web/src/components/service-invoice-issue.tsx": "11074ad8d873dcbc09eef0d09adbd0ae2350e57878a8e87bad8ae8d61b7ec810",
+    "apps/web/src/components/invoice-collection-dialog.tsx": "9f9cda4827c58f74f425c5494a1d3c3eb8f0e3b8b506ac729d163ad5eb77cd2d",
+    "apps/web/src/components/finance-receipt.tsx": "507aa5114c617d591bcd60f84525a1bab50a709d7a1c620c1b8bd55bbefb1729",
+    "apps/web/src/components/finance-invoices-tab.tsx": "4c9d1c7f4586164f2e4c68e21953a2d6ff5a3faf14b30d98ce0c3c17739dc428",
+    "apps/web/src/components/finance-ledger-accounts.tsx": "c9203241f1d27cb86f3805cedd9b7411cf07a6cac9625b0a8d7cd90a3167e22a",
+    "apps/web/src/app/(dashboard)/app/learners/[id]/service-requests/page.tsx": "f74a3637a36d008573aea29b4d46d55ed7d342b9d10ab573f8dccfe02b711b5b",
+    "apps/web/src/app/(dashboard)/app/finance/page.tsx": "a88d8c057c8bebc100520ef738f21dc2776fd931eb0bbc6d62eaa09158ea8f38",
+    "apps/web/src/app/(dashboard)/app/reports/page.tsx": "d1b23ec03db12db36905acfd2e62545b0c679f0bf51fe75498c78c5332e2e802",
+    "apps/web/src/lib/errors.ts": "34a84df500f6f52306660d8a254615c537c52c6747b4fb0f9accbcc8321caf9b",
+    "apps/web/e2e/finance-ledger-account-cases.ts": "55669a3b9fd52b06207272abbeea1760235cb882d91d7ca5fb3855b78697a7e9",
+    "tools/qa/learner-identity-rehearsal.mts": "bbd9db37683627a17969eb8ff4bb2465e1842a9611fce6a04311a7a54e7b2587",
+    "tools/dev-setup/select-learner-preview.mjs": "2e320422c48b8ada0ede2b878e4958ea8e9017187d16e02e39e12ca4396c2260",
+    "docs/service-invoices-implementation.md": "5fcc8de949e763a149b92c92957478fd8fdbbec540c248f25fb823e12801fdd9",
+    "docs/platform-development-execution.md": "6c2e20e673a8963d7008372ffef8179af29ef5cfa8340c2709dff92c9000d47e",
+    "docs/development-roadmap.md": "86c370c005604d46d26b8ed25f1afa8c5de7945b91fae07fd8b319f28fd9800c",
+    "docs/subagent-register.md": "f958052185834c2fbb763ff4c1df369794762a1eeeea00bd63f8e870aaa7903f",
+    "docs/runbooks/local-development.md": "c6f4583beddfd768ffca2098bd8c9da0c6ead6bf50faea7cd8dea207e82554ac"
+  },
+  "evidence": {
+    "db.json": {
+      "path": ".data/qa/service-invoices-20261026/db.json",
+      "sha256": "92d711b4793e5589df5afd7c1fc8fe99d4bec160c6aef727874182272947c3c6"
+    },
+    "api-targeted.json": {
+      "path": ".data/qa/service-invoices-20261026/api-targeted.json",
+      "sha256": "9f1cb41cb836c770c4d95cc75d7875830bb5a1292029e8422723fc74f974b21c"
+    },
+    "shared.json": {
+      "path": ".data/qa/service-invoices-20261026/shared.json",
+      "sha256": "114abca4c7e169975a4e3c53450000a733455152e8dadcc910726f69b782a5b2"
+    },
+    "web.json": {
+      "path": ".data/qa/service-invoices-20261026/web.json",
+      "sha256": "ebbe97465154595a2aed1c107f8ff1f3cea70966734bb7c47506ab56c2a9a1cd"
+    },
+    "typecheck.log": {
+      "path": ".data/qa/service-invoices-20261026/typecheck.log",
+      "sha256": "190ddd7e89869243f91a75b9a8b922e3b290f0f67e653ed512bb41da741b6a53"
+    },
+    "lint.log": {
+      "path": ".data/qa/service-invoices-20261026/lint.log",
+      "sha256": "7f3d448585820246dfbfe1fbb231dc69c4463dbfa7e03a08c0ad15ecb3081d06"
+    },
+    "build.log": {
+      "path": ".data/qa/service-invoices-20261026/build.log",
+      "sha256": "230bbc6d6aa3f31aece4771a9314e2015790ae082eaa8e733a9a0a1cfc71b368"
+    },
+    "format.log": {
+      "path": ".data/qa/service-invoices-20261026/format.log",
+      "sha256": "863be7d8b01a140c70f1b176ac638c25198a195b2c5376bda1f2a8f18f43551f"
+    },
+    "diff-check.log": {
+      "path": ".data/qa/service-invoices-20261026/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "e2e-prepare.log": {
+      "path": ".data/qa/service-invoices-20261026/e2e-prepare.log",
+      "sha256": "9a89d6228603ddaa922eda7a1647e9e8cac3097d551299dc398dbdfb8112e0ea"
+    },
+    "service-invoice-review-320.png": {
+      "path": ".data/qa/service-invoices-20261026/service-invoice-review-320.png",
+      "sha256": "7a7d4bb791f8d5d5893c617a37cfb0b7296e9291cf472d07e1f7965484e185d3"
+    },
+    "service-invoice-receipt-320.png": {
+      "path": ".data/qa/service-invoices-20261026/service-invoice-receipt-320.png",
+      "sha256": "88b6f56a6c5d99a402594ba5e97ff85b03efaa60db7cf7a79d2e99d0a8df4a48"
+    },
+    "clone-rehearsal.json": {
+      "path": ".data/qa/service-invoices-20261026/clone-rehearsal.json",
+      "sha256": "14b371fffefd5d772a9153b53f3c228d3d1542649146fb193920180e0e15d573"
+    },
+    "local-readiness.json": {
+      "path": ".data/qa/service-invoices-20261026/local-readiness.json",
+      "sha256": "392ef2fa243387b39612e1e64ea0fa18fba631b5c10130b83473cac154cf213c"
+    },
+    "local-processes.json": {
+      "path": ".data/qa/service-invoices-20261026/local-processes.json",
+      "sha256": "16b5f38132821d9126c4e6b047db193ff125cef1331e20ff3389cfdf3b101070"
+    },
+    "db-initial-diagnostic.json": {
+      "path": ".data/qa/service-invoices-20261026/db-initial-diagnostic.json",
+      "sha256": "e153a50049c7da943b9110a40106169236639cfd27fe28b06e0e14d9a83e4b90"
+    },
+    "api-initial-diagnostic.json": {
+      "path": ".data/qa/service-invoices-20261026/api-initial-diagnostic.json",
+      "sha256": "b41e6e6b660d5b36ba54fb6792ad89d57b1f87fca1a3b930aa79e829246efa7b"
+    }
+  }
+}

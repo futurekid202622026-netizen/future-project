@@ -1,0 +1,191 @@
+{
+  "clientDate": "2026-10-25",
+  "timezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-25T12:42:31.218Z",
+  "status": "accepted locally",
+  "scope": "0D3a immutable learner/service/branch/currency account contexts over the existing ledger, automatic legacy invoice/payment links, financial-only reads and explicit empty service account opening; service invoice issuance remains0D3b",
+  "tests": {
+    "database": {
+      "passed": 460,
+      "files": 35,
+      "scope": "full DB suite",
+      "newDomainCases": 6,
+      "newSchemaMirrorCases": 3
+    },
+    "api": {
+      "passed": 87,
+      "files": 10,
+      "scope": "all finance-prefixed API suites plus audit-finance, custom-roles, service-requests and service-offers",
+      "newCases": 7,
+      "existingCases": 80,
+      "fullApiSuiteRerun": false
+    },
+    "shared": { "passed": 117, "files": 25, "scope": "full shared suite", "newCases": 2 },
+    "browser": {
+      "passed": 7,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "realApi": true,
+      "expandedExistingJourneys": 2,
+      "existingRoleJourneys": 5,
+      "viewports": [390, 320],
+      "screenshotReviewed": true,
+      "coverage": "Real administrator MFA and existing request/offer journeys; explicit service account opening without changing the saved draft, its states, debt or nursery enrollment. A separate real accountant session filters and reads the external learner service account, then collects a real nursery invoice through the new account view and opens its unchanged receipt route/ID, without any student-profile or learner-profile HTTP calls. Ungranted teacher denial without financial-account calls; five existing role journeys. No business-response mocks."
+    },
+    "typecheck": "8/8",
+    "lint": "8/8",
+    "build": "4/4"
+  },
+  "transition": {
+    "source": "futurekid_platform_20261025_0d_20261025043621",
+    "target": "futurekid_platform_20261025_0d_20261025122559",
+    "restored": "futurekid_restore_20261025_0d_20261025122559",
+    "sourceVersion": "0158",
+    "targetVersion": "0159",
+    "applied": ["0159_finance_ledger_accounts"],
+    "sourceUnchanged": true,
+    "baselineRestored": true,
+    "baselineRelations": 79,
+    "baselineRows": 1568,
+    "parity": {
+      "students": "60",
+      "learners": "60",
+      "nursery": "60",
+      "identity_mismatches": "0",
+      "missing_legacy_students": "0",
+      "nursery_mismatches": "0"
+    },
+    "ledgerParity": {
+      "invoices": "60",
+      "invoice_links": "60",
+      "payments": "40",
+      "payment_links": "40",
+      "invoice_context_mismatches": "0",
+      "payment_context_mismatches": "0"
+    },
+    "migrationSha256": "b8295f8368671cd840a4d227455afa68af852b8536d8ed4e57a95ed4b3cc6049"
+  },
+  "runtime": {
+    "status": "passed",
+    "checkedAtUtc": "2026-10-25T12:37:10.676Z",
+    "readiness": [
+      { "url": "http://localhost:3000/login", "status": 200 },
+      { "url": "http://localhost:3000/api/health/ready", "status": 200 },
+      { "url": "http://127.0.0.1:4000/api/health/ready", "status": 200 },
+      { "url": "http://localhost:4100/health/ready", "status": 200 }
+    ],
+    "runtime": {
+      "database": "futurekid_platform_20261025_0d_20261025122559",
+      "version": "0159",
+      "runtime_connections": 2,
+      "previous_runtime_connections": 0
+    }
+  },
+  "diagnostics": {
+    "api": "The initial32/34 targeted cases needed explicit nursery child fixtures; the common API fixture creates only staff/branches. Corrected test preparation and collection labels. After a later user resume Redis was off and requests returned503; restarted the existing saved local config, then34/34 targeted and87/87 broader targeted passed. Focused runs are subsets, not extra unique cases.",
+    "approvalReview": "A usage limit prevented the fixture patch; it was not executed. The user resumed and normal approval review permitted the same action. No alternate tool or route bypassed review.",
+    "tools": "Corrected a missing fallback branch in the local preview selector path before using it; the rehearsed target was then selected normally.",
+    "database": "The rollback-only0147 fixture drops the three new account tables and the two ledger-attachment triggers inside its own rolled-back transaction. Neither0147 nor0158 changed.0159 remains identical to the successful clone rehearsal.",
+    "build": "All4 build tasks passed with the existing Windows long-link-name warning in Next standalone output. No deployment-package acceptance."
+  },
+  "boundaries": [
+    "Existing invoice, payment, allocation, monetary values, receipt identifiers and nursery references are unchanged. New immutable links give each ledger row exactly one financial account; there is no second money ledger.",
+    "Account identity is learner/service/branch/currency. Legacy student-dependent entries remain nursery provenance, and general income has no learner. Different currencies are never merged in these account totals. Names are captured at account opening, not a canonical live profile.",
+    "Financial reads use current finance/finance.read permissions and branch scope; custom staff also require branch scope. Teachers, parents and other organizations cannot read this domain. No direct canonical learner or private student-profile grant is added.",
+    "Two guarded trigger-only SECURITY DEFINER functions with fixed search_path and no application/PUBLIC EXECUTE privilege derive labels and attach legacy rows. Tenant RLS still binds them; the new functions have explicit source-table, trigger-operation and organization guards.",
+    "Only an authorized administrator with learner read, service read and finance issue permissions may open a service account from a current request revision with an effective approved plan. Concurrent/repeated opening returns one account for the same context and leaves the request revision/states unchanged.",
+    "Opening an account creates no invoice, debt, collection, nursery admission, seat, enrollment confirmation, family portal resource or learner account. It can later aggregate multiple registrations in the same service and does not prove that a specific request was paid.",
+    "Service invoice issuance for external learners is not enabled. Existing invoice/payment routes still use their nursery references;0D3b must complete issuance with registration/agreement references before actual service financial operations and confirmation.",
+    "Historical and future legacy corrections retain their original account. Direct runtime link insertion or account/link mutation is not granted. Full-account totals are independent of the displayed invoice/payment page and cursors bind actor/account/filter.",
+    "Source0158 and older databases/profiles are retained; real user credentials were not changed. No new subagents, archive, commit, push or deployment. Transfer packaging remains stopped.0D3, full0D, C03/C04 and phase0 are not accepted."
+  ],
+  "sourceHashes": {
+    "packages/shared/src/finance-ledger-accounts.ts": "f41f2f4181ac3ac7fab71b425166c33009c39bb0254c8b9c4ee9d215f7845670",
+    "packages/shared/src/index.ts": "b486d58112a849fee2289ec4d75fe1e39567e1c86f233da59fb875100408269a",
+    "packages/shared/src/service-requests.ts": "d74f623f0aaae3fe1f6a9a3781c70b10103931e8b097fb6c83543f9bc3dcd744",
+    "packages/shared/test/finance-ledger-accounts.test.ts": "ad67f1b203728836635ac9db045304bb9d697e31edff5fa4d6df7279aafafda5",
+    "packages/db/src/schema/finance-ledger-accounts.ts": "66dabccab585949f8ea36a5fc8e42db5ba9472c1ad4bd1ce0f00e8e5f9912158",
+    "packages/db/src/schema/index.ts": "6a7418c561ba55b89e07a758f13906fac3a28c076bd1169948194e1df58209fa",
+    "packages/db/test/finance-ledger-accounts.test.ts": "702c69432cb0e943d0a15c6779b10265d7b3dba3de987c6a916d4a25f6f1c0e1",
+    "packages/db/test/structure.test.ts": "70a3cf104a2ec94a55749033fadb90d36bd5c0f45bec7e6284fb3e0524daeaa1",
+    "packages/db/test/learner-identity.test.ts": "4496f109487e1ab6ba90872b0f74b2db26d667289a8089893bc648992501ee65",
+    "apps/api/src/modules/finance-ledger-accounts.ts": "91ae18b73ec7f44dff3c74e910618d7463453533ca057cd53959f9baf08d9e4a",
+    "apps/api/src/modules/index.ts": "b0d32f77ab768813f5e7721294e486b1ea26d7e287aa06c0e4db3f258150d93d",
+    "apps/api/src/modules/service-requests.ts": "c06b0dbe986576c0f639e51186a91658d8443c4f4cc8d0fa742839dde3a6a398",
+    "apps/api/test/finance-ledger-accounts.test.ts": "df82a980de33b39e0c3f9e96e483498d6eed449ff280e2aec678378a105c536a",
+    "apps/web/src/components/finance-ledger-accounts.tsx": "be575355d5abba479551fc4c29039e1e96a21d0e3d8d45b78a59653a8e1cc0ad",
+    "apps/web/src/app/(dashboard)/app/finance/ledger-accounts/[id]/page.tsx": "d82db76da439ede12b9d978b68b3a58152c791ab5792fa1e19fc7581bf23ed83",
+    "apps/web/src/app/(dashboard)/app/finance/page.tsx": "9f861a3d606c4786272496fcb3703b3790d36fd9f1cf5aec36e0cddfddcae078",
+    "apps/web/src/app/(dashboard)/app/learners/[id]/service-requests/page.tsx": "c2fbad0bd37b96a6de07a55bb143ebf7fcca09eb7384d89eb2ec986220e91025",
+    "apps/web/src/lib/errors.ts": "84026488ce5520296610c01a7530286eb290adf13959b0acd0f004aeb3aaba12",
+    "apps/web/e2e/finance-ledger-account-cases.ts": "12e51ed9947d33cd74cba3a4612e61c2d4d07953d907c155696cfd2ac1eae372",
+    "apps/web/e2e/service-requests.spec.ts": "9ecfc458e3a97302eec9e845452f56c7895a32c4e44a23e9b491c8746b94dc3a",
+    "tools/qa/learner-identity-rehearsal.mts": "4c4ad649213ec30c8c49469691e72f90fea8388d816a17760e4debd50e794a5d",
+    "tools/dev-setup/select-learner-preview.mjs": "0bdd15ed6b06b9bb928188caea7b4bbd0d4ab929a6e6483be817b71813e17496",
+    "packages/db/migrations/0159_finance_ledger_accounts.sql": "b8295f8368671cd840a4d227455afa68af852b8536d8ed4e57a95ed4b3cc6049",
+    "docs/finance-ledger-accounts-implementation.md": "d622d74ba3b74f2157a58e38cb41e05564c7d84d6cc127c8eec084042ec85d65",
+    "docs/platform-development-execution.md": "de7035fc881c4818e987442d1761504ee33ae4a49b3d62eb0ef0ea87712e9f03",
+    "docs/development-roadmap.md": "d07824a18168debec95969083a7de5cd8965cbe409f17f94319631eea6ad7d05",
+    "docs/subagent-register.md": "a46f2ef39e98435642e8eb70011a04b841feeb46430e6110644c754ccf168959",
+    "docs/runbooks/local-development.md": "6f2a566829ee6d41d81533e9979d03e37bd92f41eab9ed8453c4b871e2c75178"
+  },
+  "evidence": {
+    "db.json": {
+      "path": ".data/qa/finance-ledger-accounts-20261025/db.json",
+      "sha256": "6c8a1f27ffab184706258f0e5ce08ef77e5b84d02d14e699325e4e845d5e0102"
+    },
+    "api-targeted.json": {
+      "path": ".data/qa/finance-ledger-accounts-20261025/api-targeted.json",
+      "sha256": "b08b0656f05513eb6a12c01315646578e906a554285f613aaf486ef65fe66c37"
+    },
+    "shared.json": {
+      "path": ".data/qa/finance-ledger-accounts-20261025/shared.json",
+      "sha256": "a631d1649a6ecc1831867719c5853f7b62523d069ad6e1fd9add2e080d3c59ed"
+    },
+    "web.json": {
+      "path": ".data/qa/finance-ledger-accounts-20261025/web.json",
+      "sha256": "0b772bd0101ede4da8432791cb40daffc77e52bba783c65130aad00dbb39b909"
+    },
+    "typecheck.log": {
+      "path": ".data/qa/finance-ledger-accounts-20261025/typecheck.log",
+      "sha256": "4be5ec5529040a0d9c27ebcb4e94d350bc741d9593bd9a46e7adaefdec60e931"
+    },
+    "lint.log": {
+      "path": ".data/qa/finance-ledger-accounts-20261025/lint.log",
+      "sha256": "d62684af1bf1f6126a384f773bff2e1ca36e2087ee5dfecad899480ed359a3bf"
+    },
+    "build.log": {
+      "path": ".data/qa/finance-ledger-accounts-20261025/build.log",
+      "sha256": "6772887d3fd9dfa924174e9f18137397556e37565997de0bc684ebf344c1afa8"
+    },
+    "format.log": {
+      "path": ".data/qa/finance-ledger-accounts-20261025/format.log",
+      "sha256": "5c5ea5a4308fb99e75ae814bfb0b28091e399d156d3deca0b04fbeeb010f1a34"
+    },
+    "diff-check.log": {
+      "path": ".data/qa/finance-ledger-accounts-20261025/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "e2e-prepare.log": {
+      "path": ".data/qa/finance-ledger-accounts-20261025/e2e-prepare.log",
+      "sha256": "9a89d6228603ddaa922eda7a1647e9e8cac3097d551299dc398dbdfb8112e0ea"
+    },
+    "service-ledger-account-320.png": {
+      "path": ".data/qa/finance-ledger-accounts-20261025/service-ledger-account-320.png",
+      "sha256": "d6e8d8d97816dfe071160c13cb536a8ed8efdf2cfc05000cb987548a75333b37"
+    },
+    "clone-rehearsal.json": {
+      "path": ".data/qa/finance-ledger-accounts-20261025/clone-rehearsal.json",
+      "sha256": "c43c5bd360bad5dfef0ccc1baf44659c96768e33ae800c050826fa602be7463d"
+    },
+    "local-readiness.json": {
+      "path": ".data/qa/finance-ledger-accounts-20261025/local-readiness.json",
+      "sha256": "8bfcf48daffb39be8644e7385c24c7eae7b0900fea35dd3b5daa5cb0e9283f93"
+    },
+    "local-processes.json": {
+      "path": ".data/qa/finance-ledger-accounts-20261025/local-processes.json",
+      "sha256": "b85489e37ed02def79447388a06119b132f21ec95b4b35513c1d11f61a89f160"
+    }
+  }
+}

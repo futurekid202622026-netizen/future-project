@@ -1,0 +1,620 @@
+{
+  "date": "2026-10-08",
+  "scope": "Local verification only; production gates remain explicit.",
+  "records": [
+    {
+      "id": "FE-001",
+      "status": "Verified locally",
+      "files": [
+        "apps/web/src/app/(dashboard)/app/transport/page.tsx",
+        "apps/web/e2e/admin.spec.ts"
+      ],
+      "evidence": "GET فاشل لقائمة ركاب حقيقية: الحفظ معطل، Retry ظاهر، صفر PUT. مراجعة الحفظ تؤكد baseline ناجحًا وتأكيد الإفراغ.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "FE-002",
+      "status": "Verified locally",
+      "files": [
+        "apps/web/src/app/(dashboard)/app/attendance/page.tsx",
+        "apps/web/src/app/(dashboard)/app/lms/page.tsx",
+        "apps/web/src/app/(dashboard)/app/reports/page.tsx",
+        "apps/web/e2e/admin.spec.ts"
+      ],
+      "evidence": "اختبار المدير يبدل فرعين فعليين: roster الحضور وفصول/subjects المنهج تتبع الفرع الحالي؛ مرشح التقرير لا يحتفظ بفصل الفرع السابق. نجح اختبار المتصفح.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "FE-003",
+      "status": "Verified locally",
+      "files": [
+        "apps/web/src/lib/hooks.ts",
+        "apps/web/src/app/(dashboard)/app/meetings/page.tsx",
+        "apps/web/src/app/(dashboard)/app/users/page.tsx",
+        "apps/web/src/app/(dashboard)/app/students/page.tsx",
+        "apps/web/src/app/(dashboard)/app/classes/page.tsx",
+        "apps/web/src/app/(dashboard)/app/transport/page.tsx",
+        "apps/web/src/app/(dashboard)/app/attendance/page.tsx",
+        "apps/web/src/app/(dashboard)/app/account/page.tsx",
+        "apps/web/e2e/admin.spec.ts"
+      ],
+      "evidence": "Edge: fixtures HTTP لـ31 اجتماعًا و101 مستخدم وطالب ومعلم ومرشح نقل وموظف وعلامة حضور؛ آخر سجل متاح، بلا تكرار، retry للcursor الفاشل بـ500؛ المعلم المعين والراكب السابق مرة واحدة، ومحرر الموظفين ينتظر اكتمال saved marks ويحتفظ بعلامة الشخص101.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "FE-004",
+      "status": "Implemented / partial acceptance",
+      "files": [
+        "apps/web/src/app/(dashboard)/app/attendance/page.tsx",
+        "apps/web/src/components/draft-guard.tsx",
+        "apps/web/src/lib/history-draft.ts",
+        "apps/web/e2e/audit-regressions.spec.ts",
+        "apps/web/e2e/admin.spec.ts",
+        "apps/web/e2e/attendance-draft-cases.ts"
+      ],
+      "evidence": "Edge: عشر علامات وملاحظات عبر تغيير اليوم والفصل والفرع والرابط الداخلي × Stay/Discard/Save؛ فشل503 ثم انقطاع نقل يبقي المسودة، retry الناجح يحفظ النطاق الأصلي؛ setOffline فعلي يوقف طلب الحفظ حتى reconnect دون فقد؛ فشل503 لتحديث قائمة الفصول بعد reconnect يحتفظ بالعلامات ويمنع Save حتى Retry ناجح. Edge وWebKit: Back/Forward وStay/Discard/Save الفاشل ثم الناجح دون زيادة history length.",
+      "remaining": "مصفوفة عشر العلامات مثبتة في Edge فقط؛ المتصفحات الأقدم دون Navigation API لم يتحقق من Back/Forward فيها. حماية beforeunload والروابط الداخلية قائمة، ولا يدعي الدليل توافقًا شاملاً."
+    },
+    {
+      "id": "FE-005",
+      "status": "Verified locally",
+      "files": [
+        "apps/web/src/components/finance-dialogs.tsx",
+        "apps/web/e2e/audit-regressions.spec.ts"
+      ],
+      "evidence": "Edge وWebKit: مسح الشهر يعرض خطأ ويعطل الإصدار بلا RangeError؛ إعادة الشهر الصحيح تزيل الخطأ وتعيد تفعيل الإصدار.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "FE-006",
+      "status": "Verified locally",
+      "files": [
+        "apps/web/src/components/query-state.tsx",
+        "apps/web/src/app/(dashboard)/app/attendance/page.tsx",
+        "apps/web/src/app/(dashboard)/app/lms/page.tsx",
+        "apps/web/src/app/(dashboard)/app/account/page.tsx",
+        "apps/web/src/app/(dashboard)/app/classes/page.tsx",
+        "apps/web/e2e/admin.spec.ts",
+        "apps/web/e2e/admin-query-errors.ts",
+        "apps/web/e2e/query-error-cases.ts",
+        "apps/web/e2e/audit-query-errors.spec.ts",
+        "apps/web/e2e/audit-regressions.spec.ts"
+      ],
+      "evidence": "403/500/route.abort offline لكل قراءة متأثرة: class lookup وroster وقائمة الفصول وحساب الراتب في Edge/WebKit؛ users وsaved staff marks ومعلمي المحرر وclasses/subjects/lessons في Edge. لا false EmptyState ولا حفظ قبل baseline ناجح؛ Retry يستعيد القراءة. setOffline فعلي مع Retry الراتب يظهر اتصالًا متوقفًا ويستعيد القراءة بعد reconnect في المحركين. البيانات السابقة تعرض فقط لفشل عابر؛ cached403 لا يعرضها.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "FE-007",
+      "status": "Verified locally",
+      "files": [
+        "apps/web/src/app/(portal)/portal/children/[id]/page.tsx",
+        "apps/web/e2e/audit-regressions.spec.ts"
+      ],
+      "evidence": "Edge وWebKit: GET الدرس المصطنع الفاشل بـ500 يظهر رسالة وRetry؛ بعد تعافي الاستجابة يعرض المحتوى بدل spinner دائم، دون كتابة fixture إلى DB.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "FE-008",
+      "status": "Verified locally",
+      "files": [
+        "apps/web/src/app/(dashboard)/app/reports/page.tsx",
+        "apps/web/e2e/audit-regressions.spec.ts"
+      ],
+      "evidence": "التاريخ العكسي يعرض رسالة ويعطل Excel في Edge/WebKit؛ query معطل حتى صلاحية النطاق.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "FE-009",
+      "status": "Verified locally",
+      "files": [
+        "apps/api/src/modules/classes.ts",
+        "apps/api/src/modules/students.ts",
+        "apps/api/test/guardian-atomic.test.ts",
+        "apps/api/test/classes.test.ts",
+        "apps/web/src/app/(dashboard)/app/students/[id]/guardians-tab.tsx"
+      ],
+      "evidence": "تفاصيل الفصل/المعلمين وولي الأمر/الروابط في transaction واحدة؛ فشل الربط لا يترك نجاحًا جزئيًا.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "FE-010",
+      "status": "Verified locally",
+      "files": [
+        "apps/web/src/app/(dashboard)/app/payroll/page.tsx",
+        "apps/api/src/modules/payroll.ts",
+        "apps/api/test/audit-finance.test.ts",
+        "apps/api/test/payroll-race.test.ts",
+        "apps/web/e2e/admin.spec.ts",
+        "apps/web/e2e/payroll-click-cases.ts"
+      ],
+      "evidence": "Edge: خمس نقرات متزامنة للمكافأة والصرف = POST واحد، والإجراءات المتعارضة معطلة؛ response503 بعد commit ثم retry بنفس المفتاح/body = قيد واحد في HTTPfixture. مبلغ751 عند remaining750 يعرض خطأ عربيًا مرتبطًا بـaria-invalid دون POST، وتصحيح250 يزيله. API:20 طلبًا متزامنًا لكل bonus/deduction/payout تعيد نفس النتيجة بقيد/audit واحد؛ payload المختلف409 والمفتاح الجديد تعديل مستقل.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "FE-011",
+      "status": "Verified locally",
+      "files": [
+        "apps/web/src/app/(dashboard)/app/students/new/page.tsx",
+        "apps/web/e2e/admin.spec.ts"
+      ],
+      "evidence": "اختبار المدير يحقن 422 لرقم ولي الأمر وجذر pickups ورسوم monthlyFeeMinor: الحقول aria-invalid، رسالة القسم ظاهرة، وتركيز أول خطأ صحيح. الاستجابة اختبار HTTP فقط ولا تسجل طفلًا وهميًا.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "FE-012",
+      "status": "Verified locally",
+      "files": [
+        "packages/db/migrations/0138_edit_revisions.sql",
+        "packages/db/src/schema/core.ts",
+        "packages/db/src/schema/students.ts",
+        "packages/shared/src/common.ts",
+        "packages/shared/src/students.ts",
+        "packages/shared/src/users.ts",
+        "packages/shared/test/edit-revisions.test.ts",
+        "apps/api/src/modules/students.ts",
+        "apps/api/src/modules/users.ts",
+        "apps/api/test/edit-revisions.test.ts",
+        "apps/web/src/app/(dashboard)/app/students/[id]/health-tab.tsx",
+        "apps/web/src/app/(dashboard)/app/users/[id]/page.tsx",
+        "apps/web/e2e/admin.spec.ts",
+        "apps/web/e2e/edit-conflict-cases.ts"
+      ],
+      "evidence": "مراجعات bigint دقيقة تزيد عند كل UPDATE؛ GET snapshots خاصة no-store وexpectedRevision إلزامي عند PUT. API:20 محررًا للصحة/الراتب = فائز واحد،10 منشئين لنفس الصف = فائز واحد، حذف token400 والنسخة القديمة أو missing مقابل صف قائم409 دون كتابة أو audit، token أكبر من2^53 دقيق، RLS/role/class/AAD محفوظة. Edge: Edit يقرأ أحدث القيم، تعديل خارجي يعرض تعارضًا مع بقاء المسودة، Reload يحتاج تأكيدًا،409 بعد GET يحفظ المسودة، القراءة المعلقة/503/offline تعطل Save؛ reconnect ينتظر GET جديدًا قبل الحفظ.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "FE-013",
+      "status": "Implemented / partial acceptance",
+      "files": [
+        "apps/web/src/app/(dashboard)/app/page.tsx",
+        "apps/web/src/components/finance-dialogs.tsx",
+        "apps/web/src/app/(dashboard)/app/students/[id]/actions.tsx"
+      ],
+      "evidence": "invalidate للملخصات والمالية والطلاب والتقارير بعد mutations؛ browser للدفع ناجح. Dashboard يعرض وقت التحديث ويقرأ كل60000ms أثناء فتح الشاشة.",
+      "remaining": "قياس SLA لتغيرات مستخدم خارجي وتوقيتها في المتصفح دون إعادة الدخول متبقٍ."
+    },
+    {
+      "id": "UX-001",
+      "status": "Verified locally",
+      "files": [
+        "apps/web/src/app/(dashboard)/app/reports/page.tsx",
+        "apps/api/src/modules/reports.ts",
+        "apps/api/test/reports-pagination.test.ts",
+        "apps/web/e2e/audit-regressions.spec.ts"
+      ],
+      "evidence": "API يصفح 5185 علامة ويصدر Excel كاملًا حتى20000. Edge وWebKit يصلان إلى صف305 في تقريري الطلاب والحضور عبر صفحات50؛ الإجمالي ظاهر، الملاحظة الثانوية الأخيرة ظاهرة، وNext معطل في النهاية. fixture HTTP لا يكتب إلى DB.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "FE-014",
+      "status": "Verified locally",
+      "files": [
+        "apps/api/src/modules/reports.ts",
+        "apps/web/src/app/(dashboard)/app/reports/page.tsx",
+        "apps/api/test/reports-pagination.test.ts",
+        "apps/web/e2e/audit-regressions.spec.ts"
+      ],
+      "evidence": "attendanceId/studentId/classId بدل الاسم؛ API يصفح الأسماء المتكررة بلا فقد أو تكرار. Edge وWebKit يصفحان305 علامات لـ20 هوية طالب بأسماء متكررة مع الملاحظات الثانوية.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "UX-002",
+      "status": "Implemented / partial acceptance",
+      "files": [
+        "apps/web/src/lib/list-context.ts",
+        "apps/web/src/lib/navigation.ts",
+        "apps/web/src/app/(dashboard)/app/students/page.tsx",
+        "apps/web/e2e/admin.spec.ts"
+      ],
+      "evidence": "البحث محفوظ في URL؛ فتح الطالب بـEnter والعودة يعيدان نتيجة البحث؛ history.replaceState(null) يحدث Next فعليًا.",
+      "remaining": "اختبار كل فلاتر/cursor/موضع scroll وBack عبر المتصفح متبقٍ."
+    },
+    {
+      "id": "UX-003",
+      "status": "Implemented / partial acceptance",
+      "files": [
+        "apps/web/src/app/(dashboard)/app/lms/page.tsx",
+        "apps/web/src/app/(dashboard)/app/students/[id]/care-tabs.tsx",
+        "apps/web/src/app/(dashboard)/app/students/[id]/guardians-tab.tsx"
+      ],
+      "evidence": "ConfirmDialog يسبق الحذف في الدروس والسلوك والمستلمين؛ مراجعة المصدر والبناء ناجحان.",
+      "remaining": "حقن عداد DELETE لاختبار Cancel/Confirm في المسارات الثلاثة لم ينفذ."
+    },
+    {
+      "id": "A11Y-001",
+      "status": "Verified locally",
+      "files": [
+        "apps/web/src/components/app-shell.tsx",
+        "apps/web/src/app/(portal)/portal/layout.tsx",
+        "apps/web/e2e/audit-regressions.spec.ts"
+      ],
+      "evidence": "أسماء روابط/أزرار الرموز أضيفت؛ axe على الحضور والمالية والأسرة والتقرير بلا serious/critical في المحركين.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "A11Y-002",
+      "status": "Implemented / partial acceptance",
+      "files": [
+        "packages/ui/src/tokens.css",
+        "packages/ui/src/field.tsx",
+        "packages/ui/src/button.tsx"
+      ],
+      "evidence": "حدود وفوكس أوضح؛ نجاح/تحذير بدرجات أغمق؛ axe للألوان ناجح في الشاشات المحددة.",
+      "remaining": "قياس شامل ring/controls بنسبة3:1 في light/dark واختبار لوحة مفاتيح يدوي لكل قالب متبقيان."
+    },
+    {
+      "id": "A11Y-003",
+      "status": "Implemented / partial acceptance",
+      "files": [
+        "apps/web/src/app/(dashboard)/app/lms/page.tsx",
+        "apps/web/src/app/(dashboard)/app/students/[id]/care-tabs.tsx",
+        "apps/web/e2e/audit-regressions.spec.ts"
+      ],
+      "evidence": "Radix RadioGroup بدل ستة tab stops لكل معيار. صحح onFocus اختيار قيمة الأسهم في RTL؛ Edge وWebKit يثبتان تغير القيمة بالسهم واستعادتها بالسهم الآخر وTab إلى المعيار التالي مع axe.",
+      "remaining": "فحص قارئ الشاشة وعبور عشرة معايير كاملًا بلوحة المفاتيح متبقيان."
+    },
+    {
+      "id": "UX-004",
+      "status": "Verified locally",
+      "files": ["packages/ui/src/table.tsx", "apps/web/e2e/audit-regressions.spec.ts"],
+      "evidence": "قيم الأعمدة الثانوية تظهر في بطاقات الهاتف؛ تقرير305 يعرض ولي الأمر؛ لا overflow في320/390/768/1280 على شاشة الأسرة.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "PERF-002",
+      "status": "Implemented / partial acceptance",
+      "files": [
+        "packages/ui/src/table.tsx",
+        "apps/web/src/app/(dashboard)/app/reports/page.tsx",
+        "apps/api/src/modules/reports.ts",
+        "apps/web/e2e/audit-regressions.spec.ts"
+      ],
+      "evidence": "صفحة التقرير50 صفًا، نهاية305 بخمسة؛ عرض واحد في DOM حسب viewport، اختبارات Edge/WebKit ناجحة.",
+      "remaining": "profile لـ5000 طفل وINP/ذاكرة على جهاز متوسط لم يقاسا؛ لا ادعاء زمن محسّن."
+    },
+    {
+      "id": "FE-015",
+      "status": "Implemented / partial acceptance",
+      "files": [
+        "apps/web/src/lib/hooks.ts",
+        "apps/web/src/app/(dashboard)/app/reports/page.tsx",
+        "apps/web/src/app/(dashboard)/app/attendance/page.tsx",
+        "apps/web/src/lib/api.ts"
+      ],
+      "evidence": "signal ممرر لاستعلامات القراءة المتأثرة؛ مفاتيح query تتبع الفلاتر؛ typecheck ناجح.",
+      "remaining": "اختبار network abort للتنقل/البحث وعدم toast لكل query متبقٍ."
+    },
+    {
+      "id": "SEO-001",
+      "status": "Verified locally",
+      "files": [
+        "apps/web/src/lib/public-site-source.ts",
+        "apps/web/src/lib/public-site.ts",
+        "apps/web/src/proxy.ts",
+        "apps/web/test/public-site-source.test.mjs"
+      ],
+      "evidence": "7 اختبارات: snapshot أخير حتى ساعة، single-flight، recovery، رفض malformed، outage أولي؛ proxy يرسل503 وRetry-After بدل404.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "FIN-001",
+      "status": "Verified locally",
+      "files": [
+        "packages/db/migrations/0134_financial_invariants.sql",
+        "apps/api/src/modules/finance.ts",
+        "apps/api/test/audit-finance.test.ts"
+      ],
+      "evidence": "250 فاتورة/دفعة مع reversal من صفحة أخرى: الإجماليات مستقلة عن paging وتتفق مع SQL الكامل.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "FIN-002",
+      "status": "Verified locally",
+      "files": [
+        "packages/db/migrations/0134_financial_invariants.sql",
+        "apps/api/src/modules/finance.ts",
+        "apps/api/test/audit-finance.test.ts"
+      ],
+      "evidence": "10 توليدات متزامنة: فاتورة واحدة لكل فترة؛ التكرارcreated=0؛ manual مستقل وlegacy محفوظ.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "FIN-005",
+      "status": "Verified locally",
+      "files": ["apps/api/src/modules/finance.ts", "apps/api/test/audit-finance.test.ts"],
+      "evidence": "cursor كامل spent_on/created_at/id؛ traversal لتواريخ سابقة/متساوية بلا skip/duplicate، malformed مرفوض.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "FIN-003",
+      "status": "Verified locally",
+      "files": [
+        "packages/db/migrations/0134_financial_invariants.sql",
+        "apps/api/src/modules/finance.ts",
+        "apps/api/test/audit-finance.test.ts"
+      ],
+      "evidence": "القفل المشترك وDB invariant يمنعان سالب المتبقي في سباق credit/payment في الاتجاهين.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "FIN-004",
+      "status": "Verified locally",
+      "files": [
+        "apps/api/src/http/idempotency.ts",
+        "apps/api/src/modules/finance.ts",
+        "apps/api/src/modules/payroll.ts",
+        "apps/api/test/audit-finance.test.ts"
+      ],
+      "evidence": "20 retry متزامن للقبض والمصروف وpayout والمكافأة والخصم: ID/نتيجة وقيد/audit واحد؛ hash canonical؛ تغيير payload409؛ مفتاح جديد يسمح بأمر مستقل.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "BE-001",
+      "status": "Verified locally",
+      "files": [
+        "packages/db/migrations/0137_file_scan_dispatch.sql",
+        "apps/api/src/files/queue.ts",
+        "apps/worker/src/file-dispatch.ts",
+        "apps/worker/test/file-dispatch.test.ts",
+        "apps/api/test/audit-security-unit.test.ts"
+      ],
+      "evidence": "producer غير جاهز يفشل فورًا؛ مهلة4ث؛ dispatch intent محفوظ ومعالج مرة بعد تعافي Redis.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "SEC-001",
+      "status": "Verified locally",
+      "files": [
+        "packages/db/src/rotate-encryption.ts",
+        "packages/db/src/encryption-cli.ts",
+        "apps/api/src/config.ts",
+        "apps/worker/src/config.ts",
+        "apps/api/test/audit-rotation.test.ts",
+        "apps/api/test/audit-security-unit.test.ts"
+      ],
+      "evidence": "v2 writes/v1 reads تشمل TOTP والرسائل؛ dry-run لا يكتب؛ دفعات bounded قابلة للاستئناف وإعادة التشغيل مع AAD سليم.",
+      "remaining": "تدوير أسرار الإنتاج والتخلص من المفاتيح القديمة بعد queue/backup retention يحتاجان تشغيلًا مقصودًا."
+    },
+    {
+      "id": "BE-002",
+      "status": "Verified locally",
+      "files": [
+        "apps/api/src/modules/users.ts",
+        "apps/api/src/cli.ts",
+        "apps/web/src/app/(dashboard)/app/users/[id]/page.tsx",
+        "apps/api/test/users.test.ts",
+        "docs/runbooks/accounts.md"
+      ],
+      "evidence": "manual delivery يظهر الرابط والتعليمات والحالة للحساب المخول؛ API وCLI متاحان دون ادعاء إرسال بريد.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "SEC-002",
+      "status": "Verified locally",
+      "files": [
+        "apps/api/src/auth/middleware.ts",
+        "apps/api/src/auth/service.ts",
+        "apps/api/src/auth/revocation.ts",
+        "apps/api/test/auth.test.ts"
+      ],
+      "evidence": "PG سلطة session family؛ فقد markers/فشل كتابتها لا يعيد token ملغى، outages fail closed، session مزيفة مرفوضة.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "SEC-003",
+      "status": "Verified locally",
+      "files": [
+        "packages/node/src/url-sanitizer.ts",
+        "packages/node/src/logger.ts",
+        "packages/node/src/sentry.ts",
+        "apps/api/test/audit-security-unit.test.ts"
+      ],
+      "evidence": "token وهمي لا يبقى في URL/events/exceptions/breadcrumbs/spans المتداخلة؛ requestId محفوظ.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "PERF-001",
+      "status": "Implemented / partial acceptance",
+      "files": [
+        "apps/api/src/files/admission.ts",
+        "apps/api/src/modules/files.ts",
+        "apps/api/src/auth/password.ts",
+        "apps/api/test/audit-security-unit.test.ts"
+      ],
+      "evidence": "admission قبل multer:4 للعملية/2 للفاعل؛ رفض saturation وتحرير مرة واحدة؛ queue Argon bounded32.",
+      "remaining": "60MiB حد source buffers فقط؛ load50×15MiB وRSS/p95 وتنظيف orphan حسب retention لم يتحققا."
+    },
+    {
+      "id": "DB-001",
+      "status": "Implemented / partial acceptance",
+      "files": [
+        "packages/db/migrations/0135_organization_calendar.sql",
+        "apps/api/test/audit-rotation.test.ts",
+        "apps/api/test/calendar-acceptance.test.ts"
+      ],
+      "evidence": "15 اختبار تقويم:10 instants مجمدة عند Cairo midnight شتاءً/صيفًا وحدود DST ×3session timezones؛ نفس instant لمؤسستين Cairo/Kiritimati. API بالساعة الحقيقية: dashboard/list/aging تتفق عبر buckets1/30/31/60/61/90/91 مع استبعاد settled وعزل المؤسسة؛ تاريخ المصروف الافتراضي محلي، والتاريخ الصريح محفوظ.",
+      "remaining": "تجميد الساعة في كامل API حول منتصف الليل وحدود DST لكل dashboard/list/aging متبقٍ؛ الدالة SQL مجمدة لكن اختبارات المسارات تستخدم now الحقيقي."
+    },
+    {
+      "id": "DB-002",
+      "status": "Verified locally",
+      "files": [
+        "packages/db/migrations/0136_partition_maintenance_boundary.sql",
+        "packages/db/test/search-and-partitions.test.ts"
+      ],
+      "evidence": "runtime ممنوع؛4parents فقط؛ نطاق≤36شهر وحدود-10/+5سنوات؛ owner maintenance/idempotency/migrations ناجحة.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "DX-001",
+      "status": "Verified locally",
+      "files": [
+        "packages/db/src/test-target.mjs",
+        "packages/db/test/test-target.test.ts",
+        "packages/db/test/global-setup.ts",
+        "apps/api/test/setup.ts",
+        "apps/worker/test/setup.ts",
+        "apps/api/src/e2e-prepare.ts"
+      ],
+      "evidence": "17 safety tests؛ exact disposable DBs وأدوار/host/port متطابقة، no-production fallback؛ actual DB check قبلDROP؛ e2e_prepare ناجح.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "SEC-004",
+      "status": "Implemented / partial acceptance",
+      "files": [
+        ".dockerignore",
+        ".github/workflows/ci.yml",
+        "infra/docker/context-check.Dockerfile"
+      ],
+      "evidence": "تجاهل private data/auth/results/backups nested؛ CI canary يتحقق من exclusion مع وجود source/public/migrations.",
+      "remaining": "Docker غير مثبت محليًا؛ canary image/Compose smoke لم ينفذا هنا."
+    },
+    {
+      "id": "QA-003",
+      "status": "Implemented / partial acceptance",
+      "files": [
+        "apps/web/e2e/audit-regressions.spec.ts",
+        "apps/web/playwright.config.ts",
+        ".github/workflows/ci.yml",
+        "apps/web/e2e/admin.spec.ts"
+      ],
+      "evidence": "45 browser tests ناجحة:34desktop/3mobile/8WebKit؛ axe للحضور/المالية/الأسرة/التقرير/التقييم؛ widths320–1280؛ Back/Forward وأخطاء القراءة والتعافي و422 وCancel وتبديل الفرع وتقرير الحضور305.",
+      "remaining": "اختبارات يدوية لجميع dialogs والمظهر الداكن وقارئ الشاشة وباقي staff templates متبقية؛ لا شهادة WCAG."
+    },
+    {
+      "id": "QA-004",
+      "status": "Implemented / partial acceptance",
+      "files": [
+        "tools/qa/coverage.mjs",
+        "tools/qa/coverage-options.mjs",
+        "docs/audit-coverage-baseline.json",
+        ".github/workflows/ci.yml"
+      ],
+      "evidence": "V8 line/branch/function/statement لـ5packages، baseline مقاس وحد عدم انخفاض0.1؛ error/retry/concurrency tests وUI browser.",
+      "remaining": "لم تضاف React component unit coverage مستقلة؛ FE/browser coverage لا يحول إلى نسبة V8 عامة."
+    },
+    {
+      "id": "OPS-005",
+      "status": "Deferred",
+      "files": ["docs/runbooks/audit-release-gates.md", "docs/runbooks/deploy.md"],
+      "evidence": "بوابات provider/recovery/restore/load/security موثقة؛ الخدمات المحلية والmanual workflow اختبرت.",
+      "remaining": "SMTP/TLS/private bucket/alert delivery وrestore drill وحمل الإنتاج تتطلب بيئة المزود الفعلية. لا نشر في هذه الجولة."
+    },
+    {
+      "id": "DX-006",
+      "status": "Verified locally",
+      "files": [
+        "pnpm-workspace.yaml",
+        "README.md",
+        "website/README.md",
+        "backend/README.md",
+        "dashboard/README.md"
+      ],
+      "evidence": "تعليق workspace وrun commands متفقان مع ADR020 والمنصة الجديدة المستقلة؛ build/typecheck/lint الحالي منفصل.",
+      "remaining": "لا توجد فجوة محلية معروفة في الإصلاح المحدد؛ تنطبق بوابات النشر العامة."
+    },
+    {
+      "id": "UX-005",
+      "status": "Implemented / partial acceptance",
+      "files": ["apps/web/src/app/(dashboard)/app/page.tsx", "apps/web/src/lib/list-context.ts"],
+      "evidence": "تنبيهات المالية والرواتب تفتح tab/status مخصصين؛ history/filter logic اختبر مع search return.",
+      "remaining": "قبول overdue link ثم Refresh/Back لم ينفذ كسيناريو مستقل."
+    },
+    {
+      "id": "ARC-001",
+      "status": "Implemented / partial acceptance",
+      "files": [
+        "apps/api/src/http/idempotency.ts",
+        "apps/web/src/lib/hooks.ts",
+        "apps/web/src/lib/list-context.ts"
+      ],
+      "evidence": "استخراج idempotency وreadAllPages وسياق القوائم يقلل تكرار القواعد؛ financial/RLS tests ناجحة.",
+      "remaining": "تفكيك finance/payroll/LMS والquery key factories بالكامل متبقٍ؛ الإصلاح لم يصبح إعادة بناء واسعة."
+    },
+    {
+      "id": "PERF-003",
+      "status": "Deferred",
+      "files": ["docs/audit-implementation-plan.md"],
+      "evidence": "لم يعزل providers العام قبل قياس إنتاج يثبت الكلفة؛ الحفاظ على session renewal الحالي.",
+      "remaining": "bundle/refresh trace مطلوب قبل قرار الفصل؛ Lighthouse لا يثبت مكسب عزل providers."
+    },
+    {
+      "id": "SEO-002",
+      "status": "Implemented / partial acceptance",
+      "files": [
+        "apps/web/src/app/(site)/layout.tsx",
+        "apps/web/src/app/(site)/opengraph-image.tsx"
+      ],
+      "evidence": "JSON-LD عام مع nonce/escaping وصورة1200×630؛ production build ناجح؛ لا وضعها في staff/portal.",
+      "remaining": "Structured-data validator خارجي ومعاينة مشاركة AR/EN في منصة فعلية لم ينفذا."
+    },
+    {
+      "id": "OPS-001",
+      "status": "Implemented / partial acceptance",
+      "files": [
+        "packages/db/src/maintenance-status.ts",
+        "packages/db/src/maintenance-cli.ts",
+        "packages/db/test/maintenance-status.test.ts",
+        "docs/runbooks/audit-release-gates.md"
+      ],
+      "evidence": "dry-run counts فقط دون PII/deletion؛ default partition/retention/scan/session counts واختبارDB ناجح؛ دور الصيانة bounded.",
+      "remaining": "جدولة production مع تنبيهات وسياسة المؤسسة للنوافذ والحذف/أيتام الملفات مطلوبة قبل تشغيل deletion."
+    },
+    {
+      "id": "LEG-001",
+      "status": "Implemented / partial acceptance",
+      "files": [
+        "package.json",
+        "pnpm-workspace.yaml",
+        "website/README.md",
+        "backend/README.md",
+        "dashboard/README.md"
+      ],
+      "evidence": "default pipeline للمنصة الحالية فقط؛ legacy commands صريحة وقواعد Mongo مستقلة وفقADR020.",
+      "remaining": "لم يدقق نشر legacy قائم أو يصلح ملكية ملفاته وجلساته؛ لا يحمل ضمان المنصة الحالية."
+    },
+    {
+      "id": "PROD-001",
+      "status": "Deferred",
+      "files": ["docs/audit-implementation-plan.md", "docs/audit-input/ROADMAP.md"],
+      "evidence": "توصية منتج مستقلة؛ لم تضف وظيفة أو نجاحًا مصطنعًا.",
+      "remaining": "تحتاج تعريف المنتج والخصوصية والصلاحيات وعقودًا ومعايير قبول؛ finance family يبقى حسب سياسة payer وAI دون نشر تلقائي."
+    },
+    {
+      "id": "PROD-002",
+      "status": "Deferred",
+      "files": ["docs/audit-implementation-plan.md", "docs/audit-input/ROADMAP.md"],
+      "evidence": "توصية منتج مستقلة؛ لم تضف وظيفة أو نجاحًا مصطنعًا.",
+      "remaining": "تحتاج تعريف المنتج والخصوصية والصلاحيات وعقودًا ومعايير قبول؛ finance family يبقى حسب سياسة payer وAI دون نشر تلقائي."
+    },
+    {
+      "id": "PROD-003",
+      "status": "Deferred",
+      "files": ["docs/audit-implementation-plan.md", "docs/audit-input/ROADMAP.md"],
+      "evidence": "توصية منتج مستقلة؛ لم تضف وظيفة أو نجاحًا مصطنعًا.",
+      "remaining": "تحتاج تعريف المنتج والخصوصية والصلاحيات وعقودًا ومعايير قبول؛ finance family يبقى حسب سياسة payer وAI دون نشر تلقائي."
+    },
+    {
+      "id": "PROD-004",
+      "status": "Deferred",
+      "files": ["docs/audit-implementation-plan.md", "docs/audit-input/ROADMAP.md"],
+      "evidence": "توصية منتج مستقلة؛ لم تضف وظيفة أو نجاحًا مصطنعًا.",
+      "remaining": "تحتاج تعريف المنتج والخصوصية والصلاحيات وعقودًا ومعايير قبول؛ finance family يبقى حسب سياسة payer وAI دون نشر تلقائي."
+    },
+    {
+      "id": "PROD-005",
+      "status": "Deferred",
+      "files": ["docs/audit-implementation-plan.md", "docs/audit-input/ROADMAP.md"],
+      "evidence": "توصية منتج مستقلة؛ لم تضف وظيفة أو نجاحًا مصطنعًا.",
+      "remaining": "تحتاج تعريف المنتج والخصوصية والصلاحيات وعقودًا ومعايير قبول؛ finance family يبقى حسب سياسة payer وAI دون نشر تلقائي."
+    },
+    {
+      "id": "AI-001",
+      "status": "Deferred",
+      "files": ["docs/audit-implementation-plan.md", "docs/audit-input/ROADMAP.md"],
+      "evidence": "توصية منتج مستقلة؛ لم تضف وظيفة أو نجاحًا مصطنعًا.",
+      "remaining": "تحتاج تعريف المنتج والخصوصية والصلاحيات وعقودًا ومعايير قبول؛ finance family يبقى حسب سياسة payer وAI دون نشر تلقائي."
+    }
+  ]
+}

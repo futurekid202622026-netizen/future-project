@@ -1,0 +1,180 @@
+{
+  "clientDate": "2026-10-24",
+  "timezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-24T13:59:11.967Z",
+  "status": "accepted locally",
+  "scope": "0D1 administrator service-registration requests and immutable proposed price agreements, independent of nursery admission; no confirmed registration, seat or issued charge",
+  "tests": {
+    "database": {
+      "passed": 444,
+      "files": 33,
+      "scope": "full DB suite",
+      "newDomainCases": 5,
+      "newSchemaMirrorCases": 2
+    },
+    "api": {
+      "passed": 39,
+      "files": 3,
+      "scope": "targeted service requests, learner identity and service-policy suites",
+      "newCases": 8,
+      "existingCases": 31,
+      "fullApiSuiteRerun": false
+    },
+    "shared": { "passed": 111, "files": 23, "scope": "full shared suite", "newCases": 5 },
+    "browser": {
+      "passed": 7,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "realApi": true,
+      "newJourneys": 2,
+      "existingRoleJourneys": 5,
+      "viewports": [390, 320],
+      "screenshotReviewed": true,
+      "coverage": "Real administrator MFA, independent learner and service setup, UI request creation, initially unspecified monetary choices, fixed-course total and two proposed installments with approved policy snapshot, real concurrent save conflict and draft recovery, immutable previous proposal, separate monthly proposal with period definition and no nursery admission; ungranted teacher denial with no identity/request HTTP requests; five existing role journeys. Final run includes displayed proposed periods and saved policy rules. No business-response mocks."
+    },
+    "typecheck": "8/8",
+    "lint": "8/8",
+    "build": "4/4"
+  },
+  "transition": {
+    "source": "futurekid_platform_20261024_0c_20261024075805",
+    "target": "futurekid_platform_20261024_0d_20261024134957",
+    "restored": "futurekid_restore_20261024_0d_20261024134957",
+    "sourceVersion": "0156",
+    "targetVersion": "0157",
+    "applied": ["0157_service_registration_requests"],
+    "sourceUnchanged": true,
+    "baselineRestored": true,
+    "baselineRelations": 75,
+    "baselineRows": 1568,
+    "parity": {
+      "students": "60",
+      "learners": "60",
+      "nursery": "60",
+      "identity_mismatches": "0",
+      "missing_legacy_students": "0",
+      "nursery_mismatches": "0"
+    },
+    "migrationSha256": "63034c46ba45a170e25307bd4ccc93a3232575d1845f3fbc19ba771fec9943de"
+  },
+  "runtime": {
+    "status": "passed",
+    "checkedAtUtc": "2026-10-24T13:57:58.194Z",
+    "readiness": [
+      { "url": "http://localhost:3000/login", "status": 200 },
+      { "url": "http://localhost:3000/api/health/ready", "status": 200 },
+      { "url": "http://127.0.0.1:4000/api/health/ready", "status": 200 },
+      { "url": "http://localhost:4100/health/ready", "status": 200 }
+    ],
+    "runtime": {
+      "database": "futurekid_platform_20261024_0d_20261024134957",
+      "version": "0157",
+      "runtime_connections": 2,
+      "previous_runtime_connections": 0
+    }
+  },
+  "diagnostics": {
+    "database": "Initial443/444: the rollback-only0147 identity rehearsal attempted to drop identity helper functions while new request RLS policies still depended on them. Its temporary fixture now drops the two new tables first, inside that same rolled-back transaction. Final444/444. Applied0157 remained unchanged.",
+    "api": "Initial setup stopped withECONNREFUSED before any cases executed because local PostgreSQL was off; Redis was also off. Restarted both with existing configuration, allowed PostgreSQL automatic recovery to finish, then39/39 passed. No database initialization or credential reset.",
+    "lint": "Initial six errors for static column-template interpolation inside query calls. Moved the parameterized statements into module constants; final8/8 without disabling the SQL safety rule.",
+    "browser": "Two7/7 runs. After the first passed, added readonly proposed dates and saved policy choices, then reran7/7 on fresh isolated E2E data. Do not count either repeated cases or role journeys twice.",
+    "approvalReview": "A temporary automatic approval review usage limit prevented a test-file patch; that action was not executed. After the user resumed, normal approval review permitted the work. No alternate tool or route bypassed review.",
+    "build": "All4 build tasks passed. Turbo retained a Windows long-link-name IO warning in Next standalone output. No standalone deployment-package acceptance is implied."
+  },
+  "boundaries": [
+    "Requests remain administrative drafts. Registration=draft, seat=unreserved and payment=not_issued are distinct server-derived facts. Not issued describes this request only, not any other debt owed by the learner.",
+    "Only super_admin with the learner-registry permissions reads or writes. Tenant RLS and composite identity references apply. No family, teacher or accountant grant is added.",
+    "Creation keys are bound to actor and organization; retries with identical intent return the same request and changed intent conflicts. Multiple deliberate draft requests are possible; this is not uniqueness or capacity policy for confirmed registrations.",
+    "Every save appends a complete version with expected-revision serialization. Group/service/branch and policy-category/scope references are checked; group names, policy text/rules/revision and audit actors are derived by SQL, not supplied snapshots.",
+    "A saved mutable-policy snapshot does not become current silently after later edits or approval: current-policy metadata requires the exact saved revision and a currently effective approved version with complete rules and active service/branch. This is not operational readiness.",
+    "Currency, amount, billing model, payment choice and monthly period start unknown. Partial or unequal installment proposals show draft gaps and create no charge. Financial values use the existing minor-unit convention and the UI two-decimal convention; other currency precisions need explicit support before operational use.",
+    "An external learner receives no nursery row, invoice, payment, confirmed seat, portal resource or learner account. Private agreement terms and amounts are retained in restricted version records; broader audits receive only a digest and metadata.",
+    "Approved commercial plans, eligibility, capacity enforcement, agreement acceptance, ledger linkage to learner/service, real confirmation, collection and family runtime access remain future work. Full0D, C03/C04 and phase0 are not accepted.",
+    "Source0156 and earlier databases/profiles remain. Real user credentials were not changed. Transfer archive stays stopped; no new subagents, archive, commit or deployment."
+  ],
+  "sourceHashes": {
+    "packages/shared/src/service-requests.ts": "3d13d72d0f6fd42cdc7c339df50ff979d595b4c6075b37a7d86b5bfa46e0215f",
+    "packages/shared/src/index.ts": "fc3e88616429575abec819f2b0ef680e03a9e27a1405a37eecf7ce0205b9ba90",
+    "packages/shared/test/service-requests.test.ts": "27b311b25bf099cbb05c73655f481d1bd3f177dc25a89473a1e858fe26929c54",
+    "packages/db/migrations/0157_service_registration_requests.sql": "63034c46ba45a170e25307bd4ccc93a3232575d1845f3fbc19ba771fec9943de",
+    "packages/db/src/schema/service-requests.ts": "2214b575ef0c19fc2ddf0dd2d8dfd18f1365c9f7a0f09c42a37e6c0391c75879",
+    "packages/db/src/schema/index.ts": "6b08e1dff202c5e7b214cc93c79bf0287030e31cfc68f4afc71f63306006ab03",
+    "packages/db/test/service-requests.test.ts": "5bc85f47f95787b755309d454ccb7f09d0d4b965ab05b62a2a58eeadf2b73a69",
+    "packages/db/test/learner-identity.test.ts": "5b3095101515f2275f9a38858eda192d9edd52dab2519fadd2ea3d113335fdba",
+    "packages/db/test/structure.test.ts": "015bc240e3e2a10adfb2e18a3b39c85fd19f25f22c2addca7979130f59d574c4",
+    "apps/api/src/modules/service-requests.ts": "1b0060da7a334e810eb8b882cda2e910d7e2b293dd85556e1d797f216abdf9fa",
+    "apps/api/src/modules/index.ts": "9c070e0c92cb79aa46da963c0293c099b7f0ee44d0fef5ac1f3c03f5627ae9bf",
+    "apps/api/test/service-requests.test.ts": "0a27e9652ee40adb3daf18987489f8027b96465bb4c25f48198c0892405da569",
+    "apps/web/src/components/service-agreement-draft.tsx": "b7e58e6afe4fa4d876ab0b3ea084c7b9a03216e78a4fe16b39d10c226808078f",
+    "apps/web/src/app/(dashboard)/app/learners/[id]/service-requests/page.tsx": "b76089db738c62ba9a9bc6fc6cd0cdb2c2296cfababbbac09ff4544def2f9f29",
+    "apps/web/src/app/(dashboard)/app/learners/[id]/page.tsx": "6870dee2f8b08e9154c5a238bca9819d46fb61d288aeb0c3641949c97595688e",
+    "apps/web/src/lib/errors.ts": "b8012b2f2c0c5ebfed87f168c3786c1dabe16e057427c11a0c838fa47ce0c1a8",
+    "apps/web/e2e/service-requests.spec.ts": "36db19431daa5ebb8f4c7b5f910564d9639c15898c16ee37b4bcc09d72806a5f",
+    "tools/qa/learner-identity-rehearsal.mts": "acb1ac82493ff2fa5bce55d6d5f166e47de16979cc4fa17dd311f49ab124e43e",
+    "tools/dev-setup/select-learner-preview.mjs": "57539eb622f68356f175c2c36952cb418bf0df69adb892bdfe0b5eab12caa096",
+    "docs/service-requests-implementation.md": "6b76e53afcebb774ae75df8eae6f1a72925803e53a38ff55c4ce0f9c8d19c3a7",
+    "docs/platform-development-execution.md": "91861cb0d8bc1556add0bcd0c43192d01f45f3e88f9f6ce93e82a70843e1d535",
+    "docs/development-roadmap.md": "eaf6135ff8724d7937691275253d68bfe268313933be47b12c37c999cc6fab68",
+    "docs/subagent-register.md": "8a28c7dfa8714107959d1562dcc969db3531a6699df05e29eeeb6fc29a892585",
+    "docs/runbooks/local-development.md": "5a88caac4c3a63b2c1de56dca56f7f7db33544fb3f6341f8d42f61a4ea86e22f"
+  },
+  "evidence": {
+    "db.json": {
+      "path": ".data/qa/service-requests-20261024/db.json",
+      "sha256": "a107964b01f247cf459740f8cd9c70a7226a3fb42dc77e3778edb10a4ab8810c"
+    },
+    "api-targeted.json": {
+      "path": ".data/qa/service-requests-20261024/api-targeted.json",
+      "sha256": "a0db3233f9fc1d66fc75bdf9026c92a272c83f1b45fd48dff541183a256e4ef0"
+    },
+    "shared.json": {
+      "path": ".data/qa/service-requests-20261024/shared.json",
+      "sha256": "7639aa0285e88573f9483132744e3599d310ba12cb85f13cec717cdfbb3f8eb8"
+    },
+    "web.json": {
+      "path": ".data/qa/service-requests-20261024/web.json",
+      "sha256": "f98c105fbfaa9e2a9be5d10307433662ddf10ffda144f5335bdacde21a5198da"
+    },
+    "web.log": {
+      "path": ".data/qa/service-requests-20261024/web.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "typecheck.log": {
+      "path": ".data/qa/service-requests-20261024/typecheck.log",
+      "sha256": "0616ebf0cb5f0090018a068015f6b674e9a55dac70560a6e218b138ee29fe734"
+    },
+    "lint.log": {
+      "path": ".data/qa/service-requests-20261024/lint.log",
+      "sha256": "4c407288566c5a61661d17f072118df0787993fb848a26446091f1ab8e397813"
+    },
+    "build.log": {
+      "path": ".data/qa/service-requests-20261024/build.log",
+      "sha256": "ff08189366331d23d5914b9dd547f9c469dc9de8accffb049bff09372179d0f2"
+    },
+    "format.log": {
+      "path": ".data/qa/service-requests-20261024/format.log",
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    "diff-check.log": {
+      "path": ".data/qa/service-requests-20261024/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "e2e-prepare.log": {
+      "path": ".data/qa/service-requests-20261024/e2e-prepare.log",
+      "sha256": "9a89d6228603ddaa922eda7a1647e9e8cac3097d551299dc398dbdfb8112e0ea"
+    },
+    "service-request-320.png": {
+      "path": ".data/qa/service-requests-20261024/service-request-320.png",
+      "sha256": "72f2b6f90f3ce55372844c73fe6de3d9f2b98b5588449153244cacf1d6d24551"
+    },
+    "clone-rehearsal.json": {
+      "path": ".data/qa/service-requests-20261024/clone-rehearsal.json",
+      "sha256": "7e5a1487feaffd1bf1e9488df4b7f8af1f41d3b01648474250e56a20e2a3649b"
+    },
+    "local-readiness.json": {
+      "path": ".data/qa/service-requests-20261024/local-readiness.json",
+      "sha256": "45058e4ac95fc609511c6c43a51be26eb268f3c776d50d2c2ca21f4dc61be31a"
+    }
+  }
+}

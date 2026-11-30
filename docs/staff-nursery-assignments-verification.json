@@ -1,0 +1,242 @@
+{
+  "clientDate": "2026-10-15",
+  "clientTimezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-15T08:39:29.726Z",
+  "scope": "0C2 dated nursery staff assignments; remaining0C and batch0 not complete",
+  "status": "accepted locally",
+  "fullBatch0Complete": false,
+  "full0CComplete": false,
+  "migration": {
+    "version": "0150",
+    "sha256": "a0825c750facb03cba8f04ca07273aa24c1d2f40c2b299987ce82002a4b8f3f5",
+    "applied0149Modified": false,
+    "newSecurityDefinerFunctions": 0
+  },
+  "tests": {
+    "database": {
+      "passed": 397,
+      "total": 397,
+      "files": 27,
+      "report": ".data/qa/staff-nursery-assignments-20261015/db-full-tests.json",
+      "sha256": "f177ae8a98ae478b5093bd93b26d16483ea053cedd5286e920d75dc964510296",
+      "newAssignmentCases": 20,
+      "additionalStructureCases": 3
+    },
+    "databaseFocused": {
+      "passed": 106,
+      "total": 106,
+      "files": 4,
+      "report": ".data/qa/staff-nursery-assignments-20261015/db-focused-tests.json",
+      "sha256": "b63548fd00096f58c57df2381859b569c3ef26337afcb861a99ed56c25016cd1",
+      "includedInFull": true
+    },
+    "api": {
+      "passed": 461,
+      "total": 461,
+      "files": 41,
+      "report": ".data/qa/staff-nursery-assignments-20261015/api-tests.json",
+      "sha256": "e7b9e90cfffe17b2ae931d5541cf3c4b5b3ed805b19c6bc6906f86e754823b9c",
+      "newAssignmentCases": 15,
+      "additionalFamilyNumericRevisionCase": 1,
+      "execution": "maxWorkers1, hookTimeout30000; original assertion/test timeouts retained; no concurrent Next build or E2E browser run"
+    },
+    "apiFocused": {
+      "passed": 38,
+      "total": 38,
+      "files": 3,
+      "report": ".data/qa/staff-nursery-assignments-20261015/api-focused-tests-accepted.json",
+      "sha256": "dbcf3de31df5593f787ad7d4b47a6709a0219c0cab07886915662bc7f1e3e986",
+      "includedInFull": true
+    },
+    "apiReportsFocused": {
+      "passed": 5,
+      "total": 5,
+      "files": 1,
+      "report": ".data/qa/staff-nursery-assignments-20261015/api-reports-materialized-tests.json",
+      "sha256": "246844edefc3c1498cd541a5dc8d241ffdbd66467beffd774a092e7e7f4d131f",
+      "includedInFull": true
+    },
+    "shared": {
+      "passed": 89,
+      "total": 89,
+      "files": 17,
+      "report": ".data/qa/staff-nursery-assignments-20261015/shared-tests.json",
+      "sha256": "cee7fc16322eecb506b52cb8c099651d1d42fd490c834aa89991632b2fdcf7b5",
+      "newAssignmentCases": 5
+    },
+    "browser": {
+      "passed": 28,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "desktop": 24,
+      "mobile": 4,
+      "newAssignmentCases": 23,
+      "legacyRoleCases": 5,
+      "engine": "installed Microsoft Edge",
+      "report": ".data/qa/staff-nursery-assignments-20261015/web-tests.json",
+      "sha256": "05bc523f7d8ed940d39df7f8f80083d611e55dbdd7627bdf79aff24c4feb4200",
+      "representation": "23 staff UI cases use real teacher sign-in then mocked actor/business HTTP; five existing role journeys use the real API. Canonical assignment writes are verified in API/DB integration tests.",
+      "mobileWidths": [
+        320,
+        390
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "axeAndHorizontalOverflow": true,
+      "screenshots": ".data/qa/staff-nursery-assignments-20261015",
+      "visuallyReviewed": [
+        "staff-assignments-320-dark-dialog.png",
+        "staff-assignments-390-light-dialog.png"
+      ]
+    }
+  },
+  "checks": {
+    "typecheck": {
+      "successfulTasks": 8,
+      "total": 8,
+      "log": ".data/qa/staff-nursery-assignments-20261015/typecheck.log"
+    },
+    "lint": {
+      "successfulTasks": 8,
+      "total": 8,
+      "log": ".data/qa/staff-nursery-assignments-20261015/lint.log"
+    },
+    "build": {
+      "successfulTasks": 4,
+      "total": 4,
+      "log": ".data/qa/staff-nursery-assignments-20261015/build.log",
+      "exitCode": 0,
+      "limitation": "Windows long standalone symlink IO warning; no production standalone package certification"
+    },
+    "transferSafety": {
+      "passed": 8,
+      "total": 8,
+      "log": ".data/qa/staff-nursery-assignments-20261015/transfer-safety-tests.log"
+    },
+    "formatting": "focused source/tests/docs checked",
+    "trackedDiffWhitespace": "passed"
+  },
+  "reportQueryVerification": {
+    "profile": ".data/qa/staff-nursery-assignments-20261015/final-materialized-profile.json",
+    "sha256": "e5d0133f3361fea01070bd3d38ee65371f80b48902cacdeeb698df9bb3837c3c",
+    "finding": "Filtered attendance, visible identities and visible classes each evaluated once in materialized CTEs; original RLS/date/branch/class filters and result order retained",
+    "limit": "All filtered attendance rows and visible lookup sets are materialized before paging; no production load/memory certification"
+  },
+  "transition": {
+    "source": "futurekid_platform_20261014_0c_20261014152247",
+    "sourceVersion": "0149",
+    "migratedClone": "futurekid_platform_20261015_0c_20261015051519",
+    "baselineRestoreClone": "futurekid_restore_20261015_0c_20261015051519",
+    "expectedTargetVersion": "0150",
+    "applied": [
+      "0150_staff_nursery_assignments"
+    ],
+    "sourceUnchanged": true,
+    "completeBaselineRestore": true,
+    "comparedPublicRelations": 62,
+    "comparedRowsIncludingBalanceView": 1520,
+    "parity": {
+      "students": "60",
+      "learners": "60",
+      "nursery": "60",
+      "identity_mismatches": "0",
+      "missing_legacy_students": "0",
+      "nursery_mismatches": "0"
+    },
+    "snapshotSha256": "213ae1eb509bc1ec8894047e3189f3cba27635fc4da9e57d8648ac2f994d0d56",
+    "reportSha256": "adc40f399b175e9e0d087d5602749bd207560dfb7995393fb693e8e72b069312",
+    "existingDatabasesReset": false,
+    "sourceServicesWereAlreadyStopped": true,
+    "originalAndEarlierPreviewsRetained": true,
+    "limitations": [
+      "Public row equality and full pg_restore; no independent full ACL/RLS/catalog or physical partition certification",
+      "No clone decryption/login certification; dated assignment scenarios use API/DB fixtures, not real employee configuration on the clone"
+    ]
+  },
+  "localPreview": {
+    "database": "futurekid_platform_20261015_0c_20261015051519",
+    "version": "0150",
+    "readiness": [
+      {
+        "Url": "http://localhost:3000/api/health/ready",
+        "Status": 200
+      },
+      {
+        "Url": "http://127.0.0.1:4000/api/health/ready",
+        "Status": 200
+      },
+      {
+        "Url": "http://localhost:4100/health/ready",
+        "Status": 200
+      },
+      {
+        "Url": "http://localhost:3000/login",
+        "Status": 200
+      }
+    ],
+    "runtimeDatabaseVerification": {
+      "database": "futurekid_platform_20261015_0c_20261015051519",
+      "version": "0150",
+      "runtime_connections": 2,
+      "previous_runtime_connections": 0,
+      "verifiedAt": "2026-10-15T08:39:19.462Z"
+    },
+    "profileSelection": "select-learner-preview.mjs --staff-assignments"
+  },
+  "peerReview": {
+    "databaseOwner": "staff_db_resume",
+    "apiSharedOwner": "staff_api_resume",
+    "uiOwner": "staff_ui_resume",
+    "independentReadOnlyIntegrationAndTransitionReviewer": "staff_api_resume",
+    "rootIntegrationAccepted": true,
+    "independentReadOnlyLedgerAggregationReviewer": "staff_db_resume",
+    "outstandingMaterialFindings": [],
+    "resolved": [
+      "Common staff advisory protects first configuration against a custom class writer with no users UPDATE access",
+      "Catalog-first normal API lock order includes role/scope edits and manager-owned branches during staff deletion",
+      "Marker reads disclose only organization/user/revision, avoiding private HR history leakage",
+      "Current teacher roster/directory/dashboard separated from full compatibility binding union",
+      "Bigint revision history ordered numerically for staff and existing family rights",
+      "Ledger totals consolidated without changing visible sources, reversals, per-invoice clipping, types or empty totals"
+    ]
+  },
+  "diagnosticsResolved": [
+    "Initial focused migration/fixture failures corrected before full DB run; exact completeness and isolation assertions retained",
+    "First sandbox full DB attempt could not connect to loopback; authorized local rerun397/397",
+    "First browser run27/28 found test wrongly expecting a custom staff user to open a denied employee profile; corrected to verify denial and zero employee/assignment reads; clean rerun28/28",
+    "Initial full API451/461 exposed additive class DTO expectations and a malformed storage-key fixture; corrected without changing meaningful permission assertions; seven class failures shared the failed setup result",
+    "First full API also hit a ledger test timeout and two report SQL timeouts; isolated13/13 initially passed with original limits, but second full remained460/461 with one report timeout. Early warm profiles selected an older fixture and were insufficient to explain the failure",
+    "Live PostgreSQL samples identified the slow report rows statement with no lock wait. Materializing only lookup sets was insufficient (3/5 focused); materializing the filtered RLS-visible attendance set as well passed5/5, including5185 records and export. The exact prior planner shape was not captured during the timeout, so no speculative cause is asserted",
+    "Repeated ledger aggregates were consolidated; final full API run used one worker without a concurrent build/browser workload, retaining original assertion and SQL/test timeouts",
+    "Synthetic transfer tests required authorized access to temporary directories; rerun8/8"
+  ],
+  "compatibilityLimits": [
+    "Unconfigured staff retains legacy authorization until explicit configuration; copying old links never guesses dates",
+    "Latest snapshot replaces immediately; future/expired/empty or role/custom identity/scope mismatch grants no fallback",
+    "Configured class/branch authority uses organization-local inclusive dates; capabilities still apply independently",
+    "Compatibility links contain every period as declared employment metadata; they are not the configured actor daily authority",
+    "Only administrators manage dated snapshots; no new teacher/manager/custom-role management delegation",
+    "Staff visibility for HR/history is distinct from access granted to that staff actor",
+    "No new raw clock target eligibility, backdated payroll, shift, leave or HR approval policy",
+    "Active catalog targets required at insertion; archiving does not introduce an implicit assignment-revocation policy",
+    "No course/service scope extension; trusted server identity/role GUC boundary retained"
+  ],
+  "remaining": [
+    "0C service scopes, family outside nursery, policy versions and supervision",
+    "0D service enrollment, immutable agreement, seat and payment-state foundations",
+    "Full batch0 and nursery1A acceptance",
+    "Production environment verification"
+  ],
+  "transfer": {
+    "required": false,
+    "sourceFrozenAfterAcceptance": false,
+    "externalFinalizationReport": "E:/future-kid-main/transfer-2026-10-09/VERIFICATION.json",
+    "note": "Current source and handover were updated, but prepare_export.py and finalize_export.py were not run for this batch. Existing archives retain the preceding accepted batch. Resume packaging only on user instruction.",
+    "status": "stopped by explicit user request before regeneration",
+    "archivesRegenerated": false,
+    "lastAcceptedArchiveClientDate": "2026-10-14"
+  }
+}

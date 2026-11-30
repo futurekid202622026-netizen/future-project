@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-08",
+  "scope": "Invoice collection MVP, operation permissions and accountant privacy",
+  "status": "locally_verified",
+  "unitAndIntegration": {
+    "api": 327,
+    "database": 256,
+    "shared": 32,
+    "files": 11,
+    "worker": 15,
+    "web": 9,
+    "devSetup": 2,
+    "totalPassed": 652
+  },
+  "browsers": {
+    "existingRegressionCasesPassed": 74,
+    "financeCasesPassed": 19,
+    "financeProjects": { "desktopEdge": 9, "mobileEdge": 1, "webkit": 9 },
+    "uniqueCasesVerified": 93,
+    "initialFullRun": { "registered": 91, "passed": 80, "failed": 11 },
+    "initialFailureCause": "Exact label selectors included the required-field asterisk; corrected to accessible textbox names.",
+    "financeRerun": { "registered": 19, "passed": 19, "failed": 0 },
+    "receiptDirectionFollowup": { "registered": 5, "passed": 5, "failed": 0 },
+    "note": "93 unique cases were verified across the full regression run and corrected finance reruns; this is not a single 93-case full-suite result."
+  },
+  "staticChecks": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "format": "passed",
+    "apiWorkerDatabaseBuild": "passed",
+    "productionWebBuild": "passed"
+  },
+  "dataTargets": {
+    "test": "futurekid_test",
+    "browserTest": "futurekid_e2e",
+    "preview": "futurekid_preview_20261007",
+    "primaryLatestMigration": "0133_payroll_reversal_limits",
+    "previewLatestMigration": "0140_finance_file_privacy",
+    "primaryMigrationApplied": false
+  },
+  "previewHealth": { "web3000": 200, "api4000": 200, "worker4100": 200 },
+  "limitations": [
+    "Issued signed file URLs remain valid until their existing 60-second expiry.",
+    "An uncertain command is retained only in the current dialog memory; closing the page requires ledger review before a new collection.",
+    "Custom role creation, reconciliation and refund or discount approval workflows remain pending.",
+    "Print calls and fresh receipt DOM were checked; physical printer and production-provider acceptance remain separate."
+  ],
+  "auditFindingStatusesChanged": false
+}

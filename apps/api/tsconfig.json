@@ -1,0 +1,8 @@
+{
+  "extends": "@fk/config/tsconfig/node.json",
+  "compilerOptions": {
+    "skipLibCheck": true,
+    "strict": false
+  },
+  "include": ["src", "test", "tsup.config.ts", "vitest.config.ts"]
+}

@@ -1,0 +1,198 @@
+{
+  "clientDate": "2026-10-14",
+  "clientTimezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-14T15:39:55.899Z",
+  "scope": "0C1 nursery-specific dated guardian rights; remaining0C and batch0 not complete",
+  "status": "accepted locally",
+  "fullBatch0Complete": false,
+  "full0CComplete": false,
+  "migration": {
+    "version": "0149",
+    "sha256": "8f5e8ffee413b85ea2d555e7a248a715283f3c103b58e6d04a3ed889da717822",
+    "applied0147And0148Modified": false,
+    "newSecurityDefinerFunctions": 0
+  },
+  "tests": {
+    "database": {
+      "passed": 374,
+      "total": 374,
+      "files": 26,
+      "report": ".data/qa/family-nursery-rights-20261014/db-tests.json",
+      "sha256": "46817124adf798ebcb6fb33e33ac621023b3d7be68371ae83644f5367c3ef568",
+      "newRightsCases": 19
+    },
+    "apiFull": {
+      "passed": 445,
+      "total": 445,
+      "files": 40,
+      "report": ".data/qa/family-nursery-rights-20261014/api-tests.json",
+      "sha256": "a792e4910b50363c74e5889c68bd1fe0fae60d4162305768b66a9a32f27ebf00",
+      "newRightsCases": 13,
+      "execution": "maxWorkers2, hookTimeout30000; original assertion/test time limits retained; no concurrent Next build"
+    },
+    "apiFocused": {
+      "passed": 62,
+      "total": 62,
+      "files": 6,
+      "report": ".data/qa/family-nursery-rights-20261014/api-focused-tests.json",
+      "sha256": "2556cffa4d180138b6e939b1b30e40319c58cc3b5f6202a40c0e1fc525594000",
+      "includedInFull": true
+    },
+    "shared": {
+      "passed": 84,
+      "total": 84,
+      "files": 16,
+      "report": ".data/qa/family-nursery-rights-20261014/shared-tests.json",
+      "sha256": "88a5397664a0013a504cfc39175bd074bf8ed4ade033f04a8194f5657d8719f6",
+      "newRightsCases": 4
+    },
+    "browser": {
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "desktop": 22,
+      "mobile": 8,
+      "newRightsCases": 25,
+      "legacyRoleCases": 5,
+      "engine": "installed Microsoft Edge",
+      "representation": "25 family UI cases sign in as a real teacher, then mock actor/business HTTP. Five existing role journeys use the real API, including parent scope and family account change.",
+      "report": ".data/qa/family-nursery-rights-20261014/web-tests.json",
+      "sha256": "d4eb98e56ebac58507dc4e8cfaec251d51feebbfc08b35e0ce214b73f9764987",
+      "mobileWidths": [320, 390],
+      "themes": ["light", "dark"],
+      "axeAndHorizontalOverflow": true,
+      "screenshots": ".data/qa/family-rights-ui",
+      "visuallyReviewed": [
+        "family-rights-editor-320-dark.png",
+        "family-rights-portal-390-light.png"
+      ]
+    }
+  },
+  "checks": {
+    "typecheck": {
+      "successfulTasks": 8,
+      "total": 8,
+      "log": ".data/qa/family-nursery-rights-20261014/typecheck.log"
+    },
+    "lint": {
+      "successfulTasks": 8,
+      "total": 8,
+      "log": ".data/qa/family-nursery-rights-20261014/lint.log"
+    },
+    "build": {
+      "successfulTasks": 4,
+      "total": 4,
+      "log": ".data/qa/family-nursery-rights-20261014/build.log",
+      "exitCode": 0,
+      "limitation": "Windows long standalone symlink IO warning; no production standalone package certification"
+    },
+    "formatting": "focused owned sources/tests/docs passed",
+    "trackedDiffWhitespace": "passed"
+  },
+  "transition": {
+    "source": "futurekid_platform_20261013_0b_20261013155245",
+    "sourceVersion": "0148",
+    "migratedClone": "futurekid_platform_20261014_0c_20261014152247",
+    "baselineRestoreClone": "futurekid_restore_20261014_0c_20261014152247",
+    "applied": ["0149_guardian_nursery_rights"],
+    "expectedTargetVersion": "0149",
+    "sourceUnchanged": true,
+    "completeBaselineRestore": true,
+    "comparedPublicRelations": 61,
+    "comparedRowsIncludingBalanceView": 1520,
+    "parity": {
+      "students": "60",
+      "learners": "60",
+      "nursery": "60",
+      "identity_mismatches": "0",
+      "missing_legacy_students": "0",
+      "nursery_mismatches": "0"
+    },
+    "snapshotSha256": "cd3954d9bf48f55161868cde48240d9474c19501d4b9e3833bffaa1dc472a178",
+    "reportSha256": "82184c8b26ed4f2901f64301b9bde175a1f815b737aee779d80c909b50f84257",
+    "existingDatabasesReset": false,
+    "originalAndEarlierPreviewsRetained": true,
+    "sourceServicesWereAlreadyStopped": true,
+    "limitations": [
+      "Public row equality plus complete pg_restore; no independent full ACL/RLS/catalog or physical partition equality",
+      "No clone decryption/login certification; captured baseline had no new family-rights versions; rights scenarios covered in fixture API/DB tests"
+    ]
+  },
+  "localPreview": {
+    "database": "futurekid_platform_20261014_0c_20261014152247",
+    "version": "0149",
+    "readiness": [
+      {
+        "Url": "http://localhost:3000/api/health/ready",
+        "Status": 200
+      },
+      {
+        "Url": "http://127.0.0.1:4000/api/health/ready",
+        "Status": 200
+      },
+      {
+        "Url": "http://localhost:4100/health/ready",
+        "Status": 200
+      },
+      {
+        "Url": "http://localhost:3000/login",
+        "Status": 200
+      }
+    ],
+    "profileSelection": "select-learner-preview.mjs --family-rights"
+  },
+  "peerReview": {
+    "databaseOwner": "family_db_resume",
+    "apiSharedOwner": "family_api_resume",
+    "uiOwner": "family_ui_resume",
+    "independentPrivacyReviewer": "family_api_resume",
+    "rootIntegrationAccepted": true,
+    "outstandingMaterialFindings": [],
+    "resolved": [
+      "Parent RLS cycle through legacy staff SQL helpers: opaque role dispatch before queries",
+      "Old guardian editor must retain the base pickup flag while effective status is separate",
+      "Default teacher without exact guardian-read capability sees unknown status, not a false denial",
+      "Staff pickup also denies a deleted guardian; offline/paused child UI hides cached detail",
+      "Home/child capability changes remove cached feature/detail queries and pending lesson dialogs"
+    ]
+  },
+  "diagnosticsResolved": [
+    "Initial migration syntax failure before test cases; corrected before clone transition",
+    "Focused RLS recursion failures and fixture authorization/readonly expectations repaired without weakening access assertions",
+    "First full DB run373/374 found missing Rollback documentation; documented baseline recovery and final full run passed",
+    "Initial UI run stopped at required-field exact-label selectors; test-only regex selectors corrected",
+    "A private reuse-build config initially used import.meta in CJS; corrected before any test cases",
+    "UI run29/30 found exact-text mismatch for an offline alert containing a link; scoped alert locator corrected with remaining assertions preserved; final30/30"
+  ],
+  "compatibilityLimits": [
+    "No explicit snapshot preserves legacy nursery portal access; new configuration starts all checkboxes false",
+    "Latest version applies immediately as a replacement; outside its inclusive organization-date window there is no legacy/prior fallback",
+    "Education, attendance, meetings and pickup independently enforced; pickup also requires legacy can_pickup",
+    "Finance, health and submitWork are required false and have no new operational portal actions",
+    "Only super administrators manage snapshots; staff assignments and per-service rights remain future work",
+    "New signed URL requests are checked immediately; already issued bearer URLs retain their existing60second expiry",
+    "API minimizes child identity fields; RLS provides row scope, not per-column security for direct SQL clients",
+    "No real child handoff/recipient identity verification is implemented by a pickup grant"
+  ],
+  "transfer": {
+    "sourceFrozenAfterAcceptance": true,
+    "required": true,
+    "externalFinalizationReport": "E:/future-kid-main/transfer-2026-10-09/VERIFICATION.json",
+    "note": "Archive digests are recorded externally after source freeze, avoiding self-referential source manifests"
+  },
+  "remainingAtAcceptance": [
+    "0C family links outside nursery, staff assignments, service scopes and policy versions",
+    "0D service enrollment/immutable agreement/capacity/payment-state foundations",
+    "Full batch0 and nursery1A acceptance",
+    "Production environment verification"
+  ],
+  "followUp": {
+    "clientDate": "2026-10-15",
+    "scope": "0C2 nursery staff assignments accepted locally",
+    "verification": "staff-nursery-assignments-verification.json",
+    "previousResultsRetained": true,
+    "familyApiCorrection": "Numeric revision order fixed in the existing rights API; twelve-saves then thirteen regression included in the new full API run. Applied0149 unchanged.",
+    "remaining": "Service scopes, family outside nursery, policy versions and supervision, then0D and full batch0 acceptance"
+  }
+}

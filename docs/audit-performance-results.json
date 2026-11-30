@@ -1,0 +1,111 @@
+{
+  "date": "2026-10-07",
+  "scope": "Desktop local production build, Edge, one run per URL. No production RUM or before/after claim.",
+  "reports": [
+    {
+      "path": "/",
+      "fetchTime": "2026-10-07T10:39:22.795Z",
+      "lighthouseVersion": "12.6.1",
+      "categories": {
+        "performance": 0.99,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 1
+      },
+      "LCPms": 882.8217999999999,
+      "TBTms": 0,
+      "CLS": 0,
+      "htmlReport": ".lighthouseci/localhost--2026_10_07_10_39_22.report.html"
+    },
+    {
+      "path": "/activate",
+      "fetchTime": "2026-10-07T10:40:56.775Z",
+      "lighthouseVersion": "12.6.1",
+      "categories": {
+        "performance": 0.99,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 0.63
+      },
+      "LCPms": 922.6992,
+      "TBTms": 13.174800000000005,
+      "CLS": 0,
+      "htmlReport": ".lighthouseci/localhost-activate-2026_10_07_10_40_56.report.html"
+    },
+    {
+      "path": "/en",
+      "fetchTime": "2026-10-07T10:39:39.290Z",
+      "lighthouseVersion": "12.6.1",
+      "categories": {
+        "performance": 0.99,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 1
+      },
+      "LCPms": 847.966725,
+      "TBTms": 0,
+      "CLS": 0,
+      "htmlReport": ".lighthouseci/localhost-en-2026_10_07_10_39_39.report.html"
+    },
+    {
+      "path": "/en/contact",
+      "fetchTime": "2026-10-07T10:39:54.955Z",
+      "lighthouseVersion": "12.6.1",
+      "categories": {
+        "performance": 0.99,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 1
+      },
+      "LCPms": 864.900975,
+      "TBTms": 0,
+      "CLS": 0,
+      "htmlReport": ".lighthouseci/localhost-en_contact-2026_10_07_10_39_54.report.html"
+    },
+    {
+      "path": "/forgot-password",
+      "fetchTime": "2026-10-07T10:40:41.575Z",
+      "lighthouseVersion": "12.6.1",
+      "categories": {
+        "performance": 0.99,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 0.63
+      },
+      "LCPms": 839.1633500000003,
+      "TBTms": 7.000000000000057,
+      "CLS": 0,
+      "htmlReport": ".lighthouseci/localhost-forgot_password-2026_10_07_10_40_41.report.html"
+    },
+    {
+      "path": "/login",
+      "fetchTime": "2026-10-07T10:40:26.164Z",
+      "lighthouseVersion": "12.6.1",
+      "categories": {
+        "performance": 0.99,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 0.63
+      },
+      "LCPms": 864.9712,
+      "TBTms": 0,
+      "CLS": 0,
+      "htmlReport": ".lighthouseci/localhost-login-2026_10_07_10_40_26.report.html"
+    },
+    {
+      "path": "/programs",
+      "fetchTime": "2026-10-07T10:40:10.561Z",
+      "lighthouseVersion": "12.6.1",
+      "categories": {
+        "performance": 0.99,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 1
+      },
+      "LCPms": 860.6702,
+      "TBTms": 0,
+      "CLS": 0,
+      "htmlReport": ".lighthouseci/localhost-programs-2026_10_07_10_40_10.report.html"
+    }
+  ]
+}

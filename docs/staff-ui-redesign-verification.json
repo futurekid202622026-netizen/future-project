@@ -1,0 +1,112 @@
+{
+  "feature": "employee-directory-and-teacher-profile-ui",
+  "date": "2026-10-09",
+  "status": "verified-locally",
+  "roadmap": "ADMIN-03, employee directory and profile subset",
+  "implementation": "docs/staff-ui-redesign-implementation.md",
+  "pages": ["/app/users", "/app/users/[id]"],
+  "acceptance": {
+    "directory": "Name, email and phone search; role and active/inactive filters; branch context; actual keyboard-accessible profile links; separate account activation, status and last-login fields.",
+    "navigation": "Search, role and status survive reload. Opening an employee and returning preserves the exact list URL and scroll position.",
+    "profile": "Employee summary, contact and branch details, section navigation, and existing authorized salary, role and security controls.",
+    "teacherAssignments": "The existing /teachers/:id read displays authorized class names and identifiers. No student or payroll endpoint is required. Class links use the supported class-list name search.",
+    "privacy": "Actor and authorization scope are included in query keys. Forbidden reads remove cached directory rows, employee profiles or class assignments as appropriate. Users without employee-account access do not fetch accounts or receive creation controls.",
+    "mobile": "Contacts, branch labels, long names, activation and inactive status remain readable at 390px and 320px in both themes, with no horizontal page overflow.",
+    "mutations": "Existing salary revision checks, conflict drafts, cancellation, custom-role assignment and two-step setup remain effective. No new API, database migration, permission capability or payroll calculation was introduced."
+  },
+  "verification": [
+    {
+      "suite": "New employee UI browser acceptance",
+      "files": ["staff-ui-redesign.spec.ts", "staff-ui-redesign-mobile.spec.ts"],
+      "reproductionCommand": "pnpm --filter @fk/web exec playwright test staff-ui-redesign.spec.ts staff-ui-redesign-mobile.spec.ts --workers=1",
+      "passed": 11,
+      "total": 11,
+      "desktop": 9,
+      "mobile": 2,
+      "database": "futurekid_e2e",
+      "artifactDirectory": "apps/web/.data/qa/staff-ui-redesign-accepted-results",
+      "note": "All 11 new UI cases passed together within a mixed run. The mixed run was not fully successful: the selected existing serial admin journey lacked its required child-registration setup. Its result is not reported as 16 passing tests. The complete selected admin regression passed separately below. Initial new-test failures were corrected header and responsive-list selectors, with no weakened assertions."
+    },
+    {
+      "suite": "Existing administrator regression",
+      "command": "pnpm --filter @fk/web exec playwright test admin.spec.ts --grep 'first sign-in|registers a new child|records a payment from the child file|the new child is found by search|cancelling health and salary|all 101 users and students|health and salary conflicts|custom roles can be created' --workers=1 --output=.data/qa/staff-ui-admin-regression-accepted-results",
+      "passed": 8,
+      "total": 8,
+      "durationSeconds": 41.6,
+      "database": "futurekid_e2e",
+      "artifactDirectory": "apps/web/.data/qa/staff-ui-admin-regression-accepted-results",
+      "coverage": [
+        "Mandatory two-step setup and child enrollment prerequisites",
+        "Existing child payment and search journeys",
+        "Cancelling salary and health edits discards only the unsaved draft",
+        "101 employee and student records remain accessible without duplicate rows, including failed-page retry",
+        "Salary and health conflicts preserve drafts until explicit reload",
+        "Custom roles can be created, cloned, assigned and changed after affected-user review"
+      ],
+      "note": "The existing user-list row click was updated to the new profile link, using the seeded teacher's full name including branch. The employee table caption and no-false-empty assertion were updated to the current UI. A prior run timed out on an incomplete exact link name; this final run passed all eight cases together."
+    },
+    {
+      "suite": "Workspace typecheck",
+      "command": "pnpm typecheck",
+      "passedTasks": 8,
+      "totalTasks": 8
+    },
+    {
+      "suite": "Workspace lint",
+      "command": "pnpm lint",
+      "passedTasks": 8,
+      "totalTasks": 8,
+      "note": "Focused lint and formatting additionally cover the final test-selector and fixture-contract corrections."
+    },
+    {
+      "suite": "Production web build",
+      "status": "passed",
+      "source": "Isolated Playwright acceptance server, including TypeScript"
+    },
+    {
+      "suite": "Transfer support synthetic safety tests",
+      "command": "python -m unittest discover -s tools/transfer -p test_export_support.py",
+      "passed": 8,
+      "total": 8,
+      "note": "Synthetic temporary files only. Covers guarded staging rebuild, stale-file exclusion, consistent redaction and source-parity rejection. A separate delegated synthetic prepare/finalize pipeline smoke also passed. Real archive verification is recorded by the local exporter in transfer-2026-10-09/VERIFICATION.json."
+    },
+    {
+      "suite": "Visual review",
+      "status": "passed",
+      "images": [
+        ".data/qa/staff-ui-redesign/employee-profile-desktop.png",
+        ".data/qa/staff-ui-redesign/employee-directory-mobile-320-dark.png"
+      ],
+      "note": "Synthetic employee data. Browser cases also check other 390px/320px views, both themes and automated accessibility. This is local UI acceptance, not a comprehensive accessibility certification."
+    }
+  ],
+  "localPreview": {
+    "url": "http://localhost:3000/app/users",
+    "webStatus": 200,
+    "apiReadinessStatus": 200,
+    "workerReadinessStatus": 200,
+    "databaseAndRedis": "ok",
+    "primaryDatabase": "futurekid",
+    "primaryLatestMigration": "0133_payroll_reversal_limits",
+    "previewDatabase": "futurekid_preview_20261007",
+    "previewLatestMigration": "0145_staff_attendance_cards",
+    "inspection": "Read-only transaction against the two explicitly named loopback databases",
+    "newMigrations": []
+  },
+  "transfer": {
+    "refreshCommands": [
+      "python E:/future-kid-main/transfer-2026-10-09/prepare_export.py",
+      "python E:/future-kid-main/transfer-2026-10-09/finalize_export.py"
+    ],
+    "archive": "E:/future-kid-main/transfer-2026-10-09/Future-Kid-ChatGPT-Transfer.zip",
+    "exportVerification": "E:/future-kid-main/transfer-2026-10-09/VERIFICATION.json",
+    "policy": "After each completed batch, update project documentation and handover context, freeze sources, rebuild the transfer and verify sanitized source parity plus both archive manifests. Private local configuration and data remain in the separate local backup."
+  },
+  "limits": [
+    "Employee-account management remains restricted by the existing manager-only users resource and server authorization; this batch does not add a new read-only users capability.",
+    "Teacher class metadata contains only class identifier and name; branch and educational-stage metadata are not invented.",
+    "Payroll and reports UI, remaining internal pages, public-site redesign and production release gates remain separate roadmap work.",
+    "Shift schedules, breaks, attendance approval and payroll linkage require the separate HR-policy batch.",
+    "No original audit finding or full ADMIN-03 completion is claimed by this UI batch."
+  ]
+}

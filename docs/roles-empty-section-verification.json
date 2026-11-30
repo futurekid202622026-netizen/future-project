@@ -1,0 +1,64 @@
+{
+  "clientDate": "2026-10-30",
+  "timezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-30T05:02:33.196Z",
+  "status": "accepted locally",
+  "scope": "Hide the entire successful empty unfiltered custom-role section. Preserve QueryState loading/error/retry and filtered-empty clear. Automatically show the section after a role is created.",
+  "validation": {
+    "browser": "3/3 targeted existing cases; real teacher sign-in with explicit HTTP actor/role business fixtures",
+    "screenshotReviewed": true,
+    "scopedLint": "passed",
+    "formatting": "passed",
+    "diffCheck": "passed",
+    "productionWebBuild": "passed within Playwright server startup",
+    "priorUniqueCasesNotAdded": true,
+    "noDatabaseApiSharedChanges": true,
+    "preview": "unchanged0163",
+    "transferZip": "stopped"
+  },
+  "previousAcceptance": {
+    "path": "docs/roles-classes-work-places-verification.json",
+    "sha256": "6eb55c6caeeaf86080d3405c9ae1cf71443d0dd4b5c9af507c4365eae82bc62a",
+    "preservedHistoricalRecord": true
+  },
+  "agents": {
+    "root": "implementation, browser, screenshot and documentation",
+    "roles_edit_and_search": "read-only review of minimal visibility guard and query/error preservation"
+  },
+  "sourceHashes": {
+    "apps/web/src/app/(dashboard)/app/roles/page.tsx": "d109834d98d077cfffef4a2101810d67b50c9c437b83bf481c39c91fc3aa0b2f",
+    "apps/web/e2e/roles-edit-ui.spec.ts": "3d952468caca7fde2aed2afb2b96a33f8b44e7966e6263d75ffa16e80a254036",
+    "docs/roles-classes-work-places-implementation.md": "c1e215e092ef355bec45970122d2d1452fef638e604d7f877733cbff8da45226",
+    "docs/platform-development-execution.md": "5bebcdcc6530092b7810a08009b4504e798986f967ad0446fc05a891375a78e5",
+    "docs/development-roadmap.md": "7eba2979a30cc90cd91a29e13e5266ce98b32f87fb921f4719573b3d31b595c6",
+    "docs/subagent-register.md": "c7ae0e5d3ab5728a8fb8c80dc428799df7e884e9b12d602b0fcf2114fe57c518",
+    "docs/runbooks/local-development.md": "3d71347e39d5a38c61351f320618210cfccd5e50d76de68aa5d83430f6ddb157",
+    "account-transfer-handoff-2026-10-28.md": "16e5c457ddc1fbf407fe3faaee32dc35520f1ddd7bbe55d154da61b208c59626"
+  },
+  "evidence": {
+    "browser.json": {
+      "path": ".data/qa/roles-empty-section-20261030/browser.json",
+      "sha256": "0c338315da3b3ab9abaf87e137a127cc5c02904c41b368e18116bc6d27c6a46a"
+    },
+    "browser.log": {
+      "path": ".data/qa/roles-empty-section-20261030/browser.log",
+      "sha256": "e98e4ed4af75f30f49ee9414a9736baaedceb0aa46e2cb942eb34c27835f5787"
+    },
+    "lint.log": {
+      "path": ".data/qa/roles-empty-section-20261030/lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "format.log": {
+      "path": ".data/qa/roles-empty-section-20261030/format.log",
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    "diff-check.log": {
+      "path": ".data/qa/roles-empty-section-20261030/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "screenshot": {
+      "path": ".data/qa/roles-empty-section-20261030/roles-no-empty-section.png",
+      "sha256": "1e5895c68ff173f7fc18dc1d9d85a9178673e463fb854dbaa451e6422209eef6"
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "feature": "employee-id-cards-and-raw-attendance-movements",
+  "date": "2026-10-09",
+  "status": "verified-locally",
+  "implementation": "docs/staff-attendance-implementation.md",
+  "hrOperatingModel": "docs/attendance-hr-operating-model.md",
+  "acceptance": {
+    "cards": "Manager issues, replaces and revokes employee credentials within the current branch scope. The ID shows the employee photograph, name, role, branch and QR at 85.6 by 53.98 mm.",
+    "privacy": "The reception capability attendance.staff.scan does not require student, employee-account, class or payroll access. Staff photos use authenticated bytes and staff_photo purpose; tokens are stored as hashes and returned only at issuance.",
+    "movements": "Explicit check-in and check-out use server time and the organization timezone. Duplicate scans preserve the first movement. Overnight departure retains the original arrival date; another branch cannot close the open session.",
+    "review": "Managers see all open sessions in their branch, including prior days. A mandatory reason and expected session identifier close an orphaned session at actual server time after transfer, inactivity or card revocation without overwriting its original arrival.",
+    "payroll": "Raw events are separate from manual staff_attendance and payroll. Missing movements do not infer absence, lateness or deductions.",
+    "pagination": "Movement and open-session keyset cursors retain PostgreSQL microseconds to avoid repeated or skipped rows.",
+    "branchConcurrency": "Employee and branch advisory locks serialize scanning, card changes, staff assignment changes and branch archival. Direct projection/open-state modifications and raw-event edits are denied."
+  },
+  "verification": [
+    {
+      "suite": "API full regression",
+      "command": "pnpm --filter @fk/api exec vitest run --maxWorkers=1",
+      "passed": 402,
+      "total": 402,
+      "files": 37,
+      "durationSeconds": 384.97,
+      "database": "futurekid_test"
+    },
+    {
+      "suite": "Database full regression",
+      "command": "pnpm --filter @fk/db exec vitest run",
+      "passed": 302,
+      "total": 302,
+      "files": 22,
+      "durationSeconds": 36.31,
+      "database": "futurekid_test"
+    },
+    {
+      "suite": "Shared contracts",
+      "passed": 53,
+      "total": 53
+    },
+    {
+      "suite": "Student scanner and ID-card regression",
+      "passed": 16,
+      "total": 16,
+      "note": "All 16 existing student cases passed in the initial combined browser run; three staff cases failed and were diagnosed separately. Counts are unique cases, not the sum of reruns.",
+      "artifactDirectory": "apps/web/.data/qa/staff-attendance-final-results"
+    },
+    {
+      "suite": "Staff browser acceptance",
+      "command": "pnpm --filter @fk/web exec playwright test staff-attendance.spec.ts staff-attendance-mobile.spec.ts --workers=1 --output=.data/qa/staff-attendance-complete-results",
+      "passed": 12,
+      "total": 12,
+      "desktop": 10,
+      "mobile": 2,
+      "durationSeconds": 45.9,
+      "database": "futurekid_e2e",
+      "artifactDirectory": "apps/web/.data/qa/staff-attendance-complete-results",
+      "coverage": [
+        "Protected delayed photo, exact refreshed Blob load before print, CR80 dimensions and QR decoding on screen and at 300 DPI",
+        "Issue, revoke, missing-photo print prevention and 403 cached-photo/card removal",
+        "Explicit direction and duplicate first-time preservation with USB input",
+        "Actual ZXing decoding from synthetic video, direction-change video-track release",
+        "NFC namespace rejection and direction-change abort using a browser-interface shim",
+        "Reception with only staff scan permission and no account, student, class or payroll reads",
+        "Manager review of all open dates, expected session and mandatory reason, original arrival preservation",
+        "390px and 320px layouts, dark theme, long names and branch labels, automated accessibility"
+      ],
+      "diagnostics": "Earlier runs exposed an image replacement/decode race and link contrast issue; both were repaired in production code. Result and reason-field locators were also corrected without weakening assertions. The final 12 cases passed together; reruns do not increase the unique-case count."
+    },
+    {
+      "suite": "Workspace typecheck",
+      "command": "pnpm typecheck",
+      "passedTasks": 8,
+      "totalTasks": 8,
+      "note": "Focused web TypeScript passed after the final photo/print coordination change; the final production build also passed TypeScript."
+    },
+    {
+      "suite": "Workspace lint",
+      "command": "pnpm lint",
+      "passedTasks": 8,
+      "totalTasks": 8,
+      "note": "Additional focused ESLint passed for staff scanner and movements after link contrast repair, and for card page/component/tests after photo/print coordination."
+    },
+    {
+      "suite": "Production web build",
+      "status": "passed",
+      "note": "Built by the isolated Playwright acceptance server."
+    },
+    {
+      "suite": "Visual review",
+      "status": "passed",
+      "artifactDirectory": ".data/qa/staff-attendance",
+      "reviewed": [
+        "staff-card-desktop.png",
+        "staff-card-mobile-320-dark.png",
+        "staff-scanner-desktop.png",
+        "staff-movements-desktop.png"
+      ]
+    }
+  ],
+  "localPreview": {
+    "url": "http://localhost:3000",
+    "database": "futurekid_preview_20261007",
+    "latestMigration": "0145_staff_attendance_cards",
+    "backup": ".data/backups/preview-before-staff-20261009.dump",
+    "backupBytes": 1398261,
+    "backupVerification": "A complete local pg_dump archive was created before the owner-role forward migration and its table data was verified. The backup is ignored and private.",
+    "primaryDatabase": "futurekid",
+    "primaryLatestMigration": "0133_payroll_reversal_limits",
+    "primaryPreserved": true,
+    "health": {
+      "web": 200,
+      "api": 200,
+      "worker": 200,
+      "database": "ok",
+      "redis": "ok"
+    }
+  },
+  "limitations": [
+    "One attendance interval per employee per institutional day; shifts, breaks and multiple intervals require the next HR policy phase.",
+    "Real QR decoding uses synthetic video and NFC uses a browser-interface shim in acceptance tests. Physical camera, NFC card and external-reader commissioning is still required on each intended device.",
+    "Web NFC needs a compatible browser and NDEF card. Camera and NFC require HTTPS or localhost on the actual device.",
+    "HR schedule calculation, approval, historical correction and payroll integration are not part of raw collection."
+  ]
+}

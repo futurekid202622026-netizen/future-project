@@ -1,0 +1,192 @@
+{
+  "clientDate": "2026-10-23",
+  "timezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-23T18:18:31.033Z",
+  "status": "accepted locally",
+  "scope": "0C4 foundation: service policy documents with drafts, review, immutable approved versions and dated effectiveness",
+  "tests": {
+    "database": {
+      "passed": 420,
+      "files": 29,
+      "scope": "full DB suite"
+    },
+    "api": {
+      "passed": 21,
+      "files": 2,
+      "scope": "targeted policy and existing service-scope suites only",
+      "newPolicyCases": 8,
+      "existingServiceScopeCases": 13,
+      "fullApiSuiteRerun": false
+    },
+    "shared": {
+      "passed": 97,
+      "files": 20,
+      "scope": "full shared suite",
+      "newPolicyCases": 3
+    },
+    "browser": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "realApi": true,
+      "policyJourneys": 2,
+      "existingRoleJourneys": 5,
+      "viewports": [390, 320],
+      "coverage": "Actual administrator MFA enrollment; incomplete draft refusal, save, submit, return, approve; immutable approved snapshot, copied next version with empty date, real concurrent save conflict and local draft recovery, future approval preserving current; teacher denial without private policy requests; existing teacher, accountant and family journeys",
+      "screenshotReviewed": true
+    },
+    "typecheck": "8/8",
+    "lint": "8/8",
+    "build": "4/4"
+  },
+  "transition": {
+    "source": "futurekid_platform_20261019_0c_20261019041308",
+    "target": "futurekid_platform_20261023_0c_20261023130823",
+    "restored": "futurekid_restore_20261023_0c_20261023130823",
+    "sourceVersion": "0151",
+    "targetVersion": "0153",
+    "applied": ["0152_service_policies", "0153_service_policy_lock"],
+    "sourceUnchanged": true,
+    "baselineRestored": true,
+    "baselineRelations": 69,
+    "baselineRows": 1568,
+    "parity": {
+      "students": "60",
+      "learners": "60",
+      "nursery": "60",
+      "identity_mismatches": "0",
+      "missing_legacy_students": "0",
+      "nursery_mismatches": "0"
+    },
+    "migrationHashes": {
+      "packages/db/migrations/0152_service_policies.sql": "f925e69a8bc024244592c085e4785211d423dc43e6c1547c22545a032d082b24",
+      "packages/db/migrations/0153_service_policy_lock.sql": "060ae85d3196caf75b72c3a2c16046fc7d10f5f1316b1efda05902272a718601"
+    }
+  },
+  "runtime": {
+    "status": "passed",
+    "checkedAtUtc": "2026-10-23T18:17:55.981Z",
+    "readiness": [
+      {
+        "url": "http://localhost:3000/login",
+        "status": 200
+      },
+      {
+        "url": "http://localhost:3000/api/health/ready",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:4000/api/health/ready",
+        "status": 200
+      },
+      {
+        "url": "http://localhost:4100/health/ready",
+        "status": 200
+      }
+    ],
+    "runtime": {
+      "database": "futurekid_platform_20261023_0c_20261023130823",
+      "version": "0153",
+      "runtime_connections": 2,
+      "previous_runtime_connections": 0
+    }
+  },
+  "diagnostics": {
+    "migration": "0152 was kept unchanged after first application; 0153 replaces the header row lock with a transaction advisory lock, preserving immutable header grants. Migration documentation test accepts Recovery as well as Rollback for full-snapshot recovery instructions.",
+    "api": "Redis initially unavailable; corrected two test assertions for canonical cross-org FK conflict status and the existing universal super_admin permission model. Live role-change revocation is tested. Final targeted result is 21/21; earlier failed reports are retained separately.",
+    "browser": "First run: 5/7. Redis had stopped and was restored using its existing local configuration. Fixed a real UI race by preventing saves during conflict reload; corrected the denial assertion to distinguish the Next route announcer. Final run uses freshly prepared isolated E2E data; no response mocks or increased timeouts.",
+    "build": "All 4 build tasks succeeded. Turbo reported a Windows long-link-name IO warning inside Next standalone output; retained in build.log. No deployment or standalone package acceptance is implied."
+  },
+  "boundaries": [
+    "This is policy document configuration, not typed operational rules or automatic enforcement on fees, registration, family rights, agreements or seats.",
+    "Service and branch policy documents are independent; no inheritance or merging is inferred.",
+    "Administrator-only workflow; a second independent approver is not required.",
+    "Per-document retirement, typed business policy configuration, family rights outside nursery and oversight remain future work. Full 0C, S05 and phase 0 are not accepted by this record.",
+    "Approved text is retained; audit metadata includes the reason and content digest, not the policy text. Prior unpublished draft edits are not fully reconstructable from the audit log.",
+    "No actual user password was chosen or changed by the agent. Existing MFA and prior preview databases were preserved.",
+    "Transfer archive remains stopped at user request; no archive, external deployment or new subagents in this batch."
+  ],
+  "sourceHashes": {
+    "packages/shared/src/service-policies.ts": "e74eb9651f9b14c96aa0bbd8f3dbe0ed509bb19a2ad1ef358802bb56b2c5f825",
+    "packages/shared/test/service-policies.test.ts": "eef10cb0026a4bafae68b9fdceef904dbee48b864464690d62cf2f7f71b4d358",
+    "packages/shared/src/index.ts": "eeaf391c741e6f124e9e69d72b9b60040c136f92cbb6e70979cc36fef35d540e",
+    "packages/db/src/schema/index.ts": "3c4b55d54afaa8fc99655564a9bc0487276fbc72973160d48b140e1fbff3de0d",
+    "packages/db/src/schema/service-policies.ts": "3866510e769c8ac79bcf356f21227097cd43fdf3dab508be0fd58be380631e43",
+    "packages/db/test/service-policies.test.ts": "a8fc15d9807e8114b50682de04cb9628bdac49e749d22c0d1dd8a65a9cc952b6",
+    "packages/db/test/migrate-runner.test.ts": "8cc4f89dc95ef244bba5988db8438622124f33eb3c4f2fa050b925372ed6aeb2",
+    "packages/db/test/structure.test.ts": "0924482961d7548c4048c884f2c189af112712ebc4eb12af427f30011331e44f",
+    "apps/api/src/modules/service-policies.ts": "42734bc7031ca00a24d52d303732a560d9f1b04640c7a6c2321bd3a705aeba00",
+    "apps/api/src/modules/index.ts": "abde19cdf7d0435187c2bd5945657e69e7bb532c453389cf394b8d095cdb874c",
+    "apps/api/test/service-policies.test.ts": "11600ddfdadec79d5ed24fef0ef72ae2d9500d1f39d03ca0a6dfbff1006a4238",
+    "apps/web/e2e/service-policies.spec.ts": "b81b2767ea9aa6e0003b85709a166d9e251fdc8897cc2ddd1eade843f907142d",
+    "apps/web/src/app/(dashboard)/app/services/[id]/policies/page.tsx": "d35fb38c629de95688dfa91c20d9107f8dce366708315bf98e27eb223586a4b7",
+    "apps/web/src/app/(dashboard)/app/services/page.tsx": "af933cc07628ca97d71839a04c54cd7905d58301cf29dd70d2b74f899570fcc5",
+    "apps/web/src/lib/errors.ts": "8e00ecefd7673346caea4920a23309c7886341a13eb07ffbe8beeb46694f4c5b",
+    "tools/qa/learner-identity-rehearsal.mts": "9a416f02a7431145b48b66c2b31f1c7963d5f522e67a5ac0cfbfae188ef4199b",
+    "tools/dev-setup/select-learner-preview.mjs": "9f7c84e5dee020f37d558c7ae0dd2e19a81c7ebfddbea223b8bbe40e2a93d793",
+    "docs/service-policies-implementation.md": "d673311b2bc204c4bd887079e590547376ff683ed4a1bd9a24072cbf8ecdae7c",
+    "docs/platform-development-execution.md": "014a62471186511a81140dfa840c68a1980cc068725fcaae52d81d6b0b00e073",
+    "docs/development-roadmap.md": "d737f0abc321f630f23f919f579cb9adc8b3ac7c905800052d6285ead47e5af9",
+    "docs/runbooks/local-development.md": "4bc346a32345dcad9a362531ab85e4c82033b7fb3117d2bdc97e658607b54cac",
+    "docs/subagent-register.md": "73e77aa02830f628711ac42a13bcf237d6f888c140780e752fb7f1988a7ac87c"
+  },
+  "evidence": {
+    "db.json": {
+      "path": ".data/qa/service-policies-20261023/db.json",
+      "sha256": "a3658e0f583963f0ab7dc1e5423e643915573370107f3b3c93d64bda1173c73c"
+    },
+    "api-focused.json": {
+      "path": ".data/qa/service-policies-20261023/api-focused.json",
+      "sha256": "6d526dee5587e08cba9ab596cc95c79f590371dca1ba81b968fbc14b1ec9a95d"
+    },
+    "shared.json": {
+      "path": ".data/qa/service-policies-20261023/shared.json",
+      "sha256": "8a94212d595c0eaf6b0ffa2477f8ef9a2e8ecda12e3a609f9257e81102f1575e"
+    },
+    "web.json": {
+      "path": ".data/qa/service-policies-20261023/web.json",
+      "sha256": "f97b9033a4d4e0c8436006f5cae121a7a9bb28745ba51b7a8c01468810e6e7e2"
+    },
+    "web.log": {
+      "path": ".data/qa/service-policies-20261023/web.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "typecheck.log": {
+      "path": ".data/qa/service-policies-20261023/typecheck.log",
+      "sha256": "0497f0ff10f50dd2db9cb4fa80489d9208c6bd2f32858c2eb1bf1a776e70725e"
+    },
+    "lint.log": {
+      "path": ".data/qa/service-policies-20261023/lint.log",
+      "sha256": "7be7a285c1914ba521eb963be1677b65d78f7ccaaf30faecacdb67a40f86430c"
+    },
+    "build.log": {
+      "path": ".data/qa/service-policies-20261023/build.log",
+      "sha256": "0368e6c011eb3c42bc688625cba091a5560f899ba2b415bca3f70f3b17bdbd34"
+    },
+    "format.log": {
+      "path": ".data/qa/service-policies-20261023/format.log",
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    "diff-check.log": {
+      "path": ".data/qa/service-policies-20261023/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "e2e-prepare.log": {
+      "path": ".data/qa/service-policies-20261023/e2e-prepare.log",
+      "sha256": "9a89d6228603ddaa922eda7a1647e9e8cac3097d551299dc398dbdfb8112e0ea"
+    },
+    "policy-320.png": {
+      "path": ".data/qa/service-policies-20261023/policy-320.png",
+      "sha256": "95308d343214761b2113c9d2375105f1b65ff47672cc418a59c1bcf7399854d5"
+    },
+    "clone-rehearsal.json": {
+      "path": ".data/qa/service-policies-20261023/clone-rehearsal.json",
+      "sha256": "4917ad1bd43899d2cf63f59d214377af3525614491d5abf795477315286638cb"
+    },
+    "local-readiness.json": {
+      "path": ".data/qa/service-policies-20261023/local-readiness.json",
+      "sha256": "c0f8a0aca525a05c38a782b1712f9f032275a35bc52e42b561041cbc61a442cc"
+    }
+  }
+}

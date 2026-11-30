@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "express",
+  "installCommand": "npm install --prefix ..",
+  "buildCommand": "echo skip",
+  "outputDirectory": null,
+  "fluid": true,
+  "functions": {
+    "src/app.ts": {
+      "maxDuration": 60,
+      "includeFiles": "assets/**"
+    }
+  }
+}

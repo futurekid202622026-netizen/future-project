@@ -1,0 +1,35 @@
+import { bigint, boolean, date, jsonb, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core'
+import { auditColumns, id, organizationId } from './core'
+export const timetableSessions = pgTable('timetable_sessions', {
+  id: id(),
+  organizationId: organizationId(),
+  branchId: uuid('branch_id').notNull(),
+  targetKind: text('target_kind').notNull(),
+  classId: uuid('class_id'),
+  groupId: uuid('group_id'),
+  teacherId: uuid('teacher_id').notNull(),
+  title: text('title').notNull(),
+  startsAt: timestamp('starts_at', { withTimezone: true, mode: 'date' }).notNull(),
+  endsAt: timestamp('ends_at', { withTimezone: true, mode: 'date' }).notNull(),
+  status: text('status').notNull().default('draft'),
+  revision: bigint('revision', { mode: 'number' }).notNull().default(1),
+  previousStartsAt: timestamp('previous_starts_at', { withTimezone: true, mode: 'date' }),
+  previousEndsAt: timestamp('previous_ends_at', { withTimezone: true, mode: 'date' }),
+  planId: uuid('plan_id'),
+  planSlotId: uuid('plan_slot_id'),
+  planWeekStart: date('plan_week_start'),
+  planGeneration: bigint('plan_generation', { mode: 'number' }),
+  planException: boolean('plan_exception').notNull().default(false),
+  supersededByPlanRevision: bigint('superseded_by_plan_revision', { mode: 'number' }),
+  ...auditColumns(),
+})
+export const timetableSessionHistory = pgTable('timetable_session_history', {
+  id: id(),
+  organizationId: organizationId(),
+  sessionId: uuid('session_id').notNull(),
+  revision: bigint('revision', { mode: 'number' }).notNull(),
+  beforeState: jsonb('before_state'),
+  afterState: jsonb('after_state').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+  createdBy: uuid('created_by'),
+})

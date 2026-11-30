@@ -1,0 +1,173 @@
+{
+  "date": "2026-10-08",
+  "scope": "Finance subset of ADMIN-03 plus requested receipt printing",
+  "status": "verified_local",
+  "implementation": {
+    "invoiceSearch": ["normalized Arabic student name", "financial ST code", "invoice description"],
+    "invoiceFilters": ["branch scope", "status", "inclusive due date from/to"],
+    "filterAndFinancialReturnContextPersisted": true,
+    "invoiceSummary": {
+      "fields": ["invoiceCount", "billedMinor", "paidMinor", "outstandingMinor", "overdueMinor"],
+      "allFilteredRowsUnderRls": true,
+      "cursorDoesNotLimitTotals": true,
+      "firstPageAndTotalsShareSqlSnapshot": true,
+      "paidMeansSignedInvoiceAllocations": true,
+      "requestedOnFirstPageOnly": true
+    },
+    "desktopTableAndCompleteMobileCards": true,
+    "partialAndOverdueShownTogether": true,
+    "financialAccountStatementNeedsNoPrivateStudentProfile": true,
+    "printLinks": ["payments", "financial statement payments"],
+    "explicitPrintLinkQuery": "print=1",
+    "normalReceiptVisitDoesNotAutoPrint": true,
+    "manualPrintReadsFreshReceiptBeforePrinting": true,
+    "autoPrintRequiresSuccessfulFreshReadAndReadyDom": true,
+    "reprintingSubmitsNoFinancialCommand": true,
+    "whiteA4PrintWithoutApplicationChrome": true,
+    "reversalWarningsPreserved": true,
+    "serverGeneratedPdf": false,
+    "newDatabaseMigrations": []
+  },
+  "verification": {
+    "apiIntegration": {
+      "status": "passed",
+      "uniqueCases": 30,
+      "newInvoiceFilterCases": 7,
+      "database": "futurekid_test",
+      "files": [
+        "apps/api/test/finance-invoice-filters.test.ts",
+        "apps/api/test/finance.test.ts",
+        "apps/api/test/finance-workflow.test.ts"
+      ],
+      "covered": [
+        "Arabic/code/description search",
+        "combined filters",
+        "all-result totals beyond cursor",
+        "signed allocations and reversals",
+        "cross-tenant and branch privacy",
+        "custom-role finance read revocation",
+        "invalid due date range"
+      ]
+    },
+    "sharedSchemaTests": {
+      "status": "passed",
+      "passed": 3,
+      "file": "packages/shared/test/invoice-filters.test.ts"
+    },
+    "browser": {
+      "status": "all_unique_cases_passed_after_targeted_test_fixes",
+      "uniquePassed": 22,
+      "desktopUnique": 19,
+      "mobileUnique": 3,
+      "existingWorkflowCases": 10,
+      "newRedesignCases": 8,
+      "newPrintCases": 4,
+      "browser": "Microsoft Edge via Playwright, desktop and Pixel 7 projects",
+      "database": "futurekid_e2e",
+      "ports": {
+        "web": 3300,
+        "api": 4300
+      },
+      "initialRedesignRun": {
+        "passed": 17,
+        "failed": 1,
+        "total": 18,
+        "failure": "Read fixture callback continued after browser context disposal. Specs now await unrouteAll({behavior:'wait'}); no errors swallowed."
+      },
+      "combinedRun": {
+        "command": "pnpm --filter @fk/web e2e finance-workflow.spec.ts finance-mobile.spec.ts finance-redesign.spec.ts finance-redesign-mobile.spec.ts finance-receipt-print.spec.ts",
+        "passed": 20,
+        "failed": 2,
+        "total": 22,
+        "failure": "Two new print test alert locators also matched Next route announcer. Fixed by selecting the actual error message; no production defect.",
+        "redesignedCasesAllPassed": 8,
+        "existingWorkflowCasesAllPassed": 10
+      },
+      "finalPrintRerun": {
+        "command": "pnpm --filter @fk/web e2e finance-receipt-print.spec.ts",
+        "passed": 4,
+        "total": 4,
+        "durationSeconds": 30.7,
+        "resultsDirectory": ".data/qa/finance-receipt-print-final-results-20261008"
+      },
+      "countsDoNotDoubleCountReruns": true,
+      "syntheticReadCases": "Genuine accountant authentication; financial UI read DTOs explicitly synthetic, all financial writes blocked. Read-only custom-role identity is a presentation fixture, not API authorization proof.",
+      "genuineFinancialBehavior": [
+        "Selected invoice partial collection",
+        "Older debt preserved",
+        "Repeat-click and lost-response idempotency",
+        "Receipt reprint has no duplicate payment",
+        "Private student endpoint denied to accountant"
+      ],
+      "accessibility": "Existing axe serious/critical financial helper on invoice/statement/receipt screens in tested light/dark states; no full WCAG or manual screen-reader claim."
+    },
+    "typecheck": {
+      "status": "passed",
+      "successfulTasks": 8,
+      "finalWebTypecheck": "passed"
+    },
+    "lint": {
+      "status": "passed",
+      "successfulTasks": 8,
+      "finalPrintSpecFocusedLint": "passed"
+    },
+    "focusedFormatCheck": {
+      "status": "passed"
+    },
+    "productionBuild": {
+      "status": "passed",
+      "runner": "Playwright local production webServer builder"
+    },
+    "visualReview": {
+      "status": "inspected",
+      "directory": ".data/qa/finance-redesign",
+      "syntheticContentOnly": true,
+      "screenshots": [
+        "invoices-desktop.png",
+        "invoices-desktop-dark.png",
+        "invoices-mobile.png",
+        "invoices-mobile-dark.png",
+        "statement-desktop.png",
+        "statement-mobile.png",
+        "accounts-mobile.png",
+        "receipt-dark-screen.png",
+        "receipt-print-paper.png",
+        "receipt-print-a4-rendered.png"
+      ],
+      "pdf": {
+        "file": ".data/qa/finance-redesign/receipt-print-a4.pdf",
+        "generatedBy": "Chromium page.pdf from actual receipt print CSS",
+        "pages": 1,
+        "pageSizePoints": [594.96, 841.92],
+        "size": "A4",
+        "renderedWith": "Bundled Poppler at 120dpi",
+        "finalPageVisuallyInspected": true
+      }
+    }
+  },
+  "localPreview": {
+    "url": "http://localhost:3000/app/finance?tab=invoices",
+    "sourceDatabase": "futurekid",
+    "sourceLatestMigration": "0133_payroll_reversal_limits",
+    "previewDatabase": "futurekid_preview_20261007",
+    "previewLatestMigration": "0142_custom_role_policy_guards",
+    "sourceSchemaUnchanged": true,
+    "previewOrSourceReset": false,
+    "resetTargetOnly": "futurekid_e2e",
+    "servicesRestoredAfterStoppedLocalProcesses": true,
+    "newMigrationsApplied": [],
+    "finalServiceChecks": {
+      "web": 200,
+      "apiReady": 200,
+      "workerReady": 200
+    }
+  },
+  "limits": [
+    "Local user review remains pending",
+    "No physical printer output verified",
+    "No staging or production rollout",
+    "No new full-platform regression, WebKit, manual screen-reader or production performance claim",
+    "Students/classes and other ADMIN-03 inner pages remain pending; this does not close phase 3 or original audit findings",
+    "Historical finance, custom-role and dashboard verification counts remain separate"
+  ]
+}

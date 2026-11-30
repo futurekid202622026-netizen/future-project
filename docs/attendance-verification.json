@@ -1,0 +1,190 @@
+{
+  "feature": "student-attendance-cards-and-onsite-monthly-register",
+  "date": "2026-10-09",
+  "status": "verified-locally",
+  "implementation": "docs/attendance-implementation.md",
+  "hrOperatingModel": "docs/attendance-hr-operating-model.md",
+  "acceptance": {
+    "scan": "Authenticated QR, NDEF NFC and text-emitting external readers record student arrival using the organization's date and server time.",
+    "duplicate": "Repeated scans preserve the first arrival, existing late status, note and checkout; arrival never toggles to departure.",
+    "cards": "Scoped manager issuance, compare-and-swap replacement, hash-only persistence and revocation, including inactive, withdrawn or unassigned children.",
+    "privacy": "Scan and attendance permissions work without student-profile access. Database identity projection and API results contain only the attendance identity.",
+    "conflicts": "Per-student and class locks serialize scans, manual saves and transfers. Stale manual baselines return 409 atomically and retain the browser draft.",
+    "monthlyRegister": "Onsite monthly grid with explicit print, open PDF, download PDF or Excel; current and authorized historical students are included, including soft-deleted historical students.",
+    "blankDays": "Unrecorded cells stay distinct from absence; no automatic lateness, absence or payroll inference.",
+    "revocation": "Forbidden reads hide cached card identity and monthly grids; exports and print require fresh permission checks. Pending report actions cancel when leaving their scope."
+  },
+  "verification": [
+    {
+      "suite": "API full regression",
+      "command": "pnpm --filter @fk/api exec vitest run --maxWorkers=2",
+      "passed": 381,
+      "total": 381,
+      "files": 36,
+      "durationSeconds": 226.12,
+      "database": "futurekid_test"
+    },
+    {
+      "suite": "Database full regression",
+      "command": "pnpm --filter @fk/db exec vitest run",
+      "passed": 284,
+      "total": 284,
+      "files": 21,
+      "durationSeconds": 44.32,
+      "database": "futurekid_test"
+    },
+    {
+      "suite": "Shared contracts",
+      "passed": 49,
+      "total": 49,
+      "note": "Verified during this implementation before final API and browser acceptance; no subsequent shared-source changes."
+    },
+    {
+      "suite": "Attendance browser acceptance",
+      "command": "pnpm --filter @fk/web exec playwright test attendance-scan.spec.ts attendance-scan-mobile.spec.ts attendance-sheet.spec.ts attendance-sheet-mobile.spec.ts --output=.data/qa/attendance-accepted-results-20261009",
+      "passed": 27,
+      "total": 27,
+      "desktop": 25,
+      "mobile": 2,
+      "database": "futurekid_e2e",
+      "artifactDirectory": "apps/web/.data/qa/attendance-accepted-results-20261009",
+      "coverage": [
+        "Actual ZXing decoding from synthetic video",
+        "NFC browser-interface shim, validation and abort lifecycle",
+        "Card issue, revoke, paging, unassigned withdrawn child and 403 cache removal",
+        "Scoped reception without student-profile access",
+        "Monthly onsite view, authorized PDF and Excel choices, printing and delayed-action cancellation",
+        "390px and 320px layout, both themes and automated accessibility checks"
+      ]
+    },
+    {
+      "suite": "Strengthened monthly mobile reachability",
+      "command": "pnpm --filter @fk/web exec playwright test attendance-sheet-mobile.spec.ts --output=.data/qa/attendance-mobile-final-results-20261009",
+      "passed": 1,
+      "total": 1,
+      "durationSeconds": 21,
+      "note": "Repeat of the existing mobile case after adding real wheel scrolling and hit-testing that proves day 31 is exposed beside the sticky student-name column at 390px and 320px. This is not an additional unique test.",
+      "artifactDirectory": "apps/web/.data/qa/attendance-mobile-final-results-20261009"
+    },
+    {
+      "suite": "Existing admin regression",
+      "passed": 5,
+      "total": 5,
+      "note": "Passed in the initial combined run before scanner test-locator repairs: first-sign-in MFA, branch cache isolation, staff paging, ten attendance draft cases and sign-out. Ten draft cases are subcases, not ten additional top-level tests."
+    },
+    {
+      "suite": "Workspace typecheck",
+      "command": "pnpm typecheck",
+      "passedTasks": 8,
+      "totalTasks": 8
+    },
+    {
+      "suite": "Workspace lint",
+      "command": "pnpm lint",
+      "passedTasks": 8,
+      "totalTasks": 8
+    },
+    {
+      "suite": "Production web build",
+      "status": "passed",
+      "note": "Built by the final Playwright acceptance server."
+    },
+    {
+      "suite": "Arabic PDF visual QA",
+      "status": "passed",
+      "landscapeA4": true,
+      "samplePages": 3,
+      "sampleStudents": 40,
+      "emptyPages": 1,
+      "artifacts": [
+        ".data/qa/attendance-sheet/preview.pdf",
+        ".data/qa/attendance-sheet/preview-1.png",
+        ".data/qa/attendance-sheet/preview-2.png",
+        ".data/qa/attendance-sheet/preview-3.png",
+        ".data/qa/attendance-sheet/empty.pdf",
+        ".data/qa/attendance-sheet/empty-1.png"
+      ],
+      "checks": [
+        "Repeated headers, class, month and legend",
+        "All 31 days",
+        "Long Arabic and mixed Latin names",
+        "Continuous rows, no clipping and explicit empty state"
+      ]
+    }
+  ],
+  "idCardUpdate": {
+    "date": "2026-10-09",
+    "status": "verified-locally",
+    "sizeMm": { "width": 85.6, "height": 53.98 },
+    "fields": [
+      "Child photo",
+      "Full student name",
+      "Attendance QR",
+      "Class",
+      "Branch",
+      "Education stage"
+    ],
+    "photo": "Authenticated manager-only image response with tenant, branch, attachment, purpose, clean status and MIME checks. No public bearer URL or file identifier is returned. A missing photo blocks printing and can be added through the existing student-photo upload flow when the actor has student-write and file-write permissions.",
+    "printing": "A4 with one ID at fixed physical dimensions, actual-size/100% scaling. Current card and identity are revalidated and image decoding finishes before printing.",
+    "api": {
+      "passed": 19,
+      "total": 19,
+      "command": "pnpm --filter @fk/api exec vitest run test/attendance-cards.test.ts --maxWorkers=1",
+      "database": "futurekid_test",
+      "durationSeconds": 24.75
+    },
+    "browser": {
+      "uniqueCasesPassed": 16,
+      "runs": [
+        {
+          "artifactDirectory": "apps/web/.data/qa/student-id-card-final-results-20261009",
+          "passed": 15,
+          "total": 16,
+          "note": "Mobile QR assertion downsampled to CSS pixels rather than actual device pixels; full layout bounds and printed size passed."
+        },
+        {
+          "artifactDirectory": "apps/web/.data/qa/student-id-card-accepted-results-20261009",
+          "passed": 2,
+          "total": 2,
+          "durationSeconds": 24.7,
+          "note": "Focused desktop printing and mobile ID rerun after correcting device pixel density. QR decodes at actual screen density and at 300 DPI print density; full card content stays inside the ID bounds at 390px and 320px."
+        }
+      ],
+      "counting": "The focused desktop case repeats a passing case. These runs cover 16 unique cases and overlap the earlier attendance browser suite; they are not additive."
+    },
+    "quality": {
+      "workspaceTypecheck": "8/8 tasks passed",
+      "workspaceLint": "8/8 tasks passed",
+      "productionBuild": "passed",
+      "formatting": "passed"
+    },
+    "migration": "None; preview remains 0144 and primary remains 0133. Existing QR tokens and card revocation behavior are preserved."
+  },
+  "localPreview": {
+    "url": "http://localhost:3000/app/attendance",
+    "database": "futurekid_preview_20261007",
+    "migration": "0144_attendance_cards",
+    "method": "Forward migration only; no reset or simulated attendance writes to preview.",
+    "preservedPrimary": {
+      "database": "futurekid",
+      "latestMigration": "0133_payroll_reversal_limits"
+    },
+    "services": {
+      "web": 200,
+      "api": 200,
+      "worker": 200
+    },
+    "checks": {
+      "database": "ok",
+      "redis": "ok"
+    }
+  },
+  "limits": [
+    "Physical NFC card reading and writing have not been tested. NFC tests exercise the browser API through a shim.",
+    "Camera and direct NFC require a secure context; accessing the computer over a phone's plain HTTP LAN URL requires HTTPS setup.",
+    "External readers that emit only a hardware UID need device-specific integration; current external-reader flow accepts the issued card text.",
+    "The current phase records student arrival. Student departure and authorized handover, staff clock-in/clock-out, policy approval and payroll integration are separate phases.",
+    "The default date in the manual attendance editor still starts from the user's device date. The API rejects future attendance days according to the organization timezone."
+  ],
+  "counting": "Suite counts overlap earlier verification runs and are not additive with the historical audit, finance, roles or education-stage delivery counts."
+}

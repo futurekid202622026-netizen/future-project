@@ -1,0 +1,11 @@
+# gitleaks configuration: default rules plus project allow-list.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Example files and test fixtures contain no real secrets"
+paths = [
+  '''infra/compose\.env\.example''',
+  '''backend/\.env\.example''',
+  '''pnpm-lock\.yaml''',
+]

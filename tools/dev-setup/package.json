@@ -1,0 +1,13 @@
+{
+  "name": "@fk/dev-setup",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node setup-local.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.0"
+  }
+}

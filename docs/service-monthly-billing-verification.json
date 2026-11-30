@@ -1,0 +1,250 @@
+{
+  "clientDate": "2026-10-28",
+  "implementationAndTestsDate": "2026-10-26",
+  "timezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-28T04:14:02.791Z",
+  "status": "accepted locally",
+  "scope": "Explicit monthly service invoice preview and manual sequential issuance over the existing ledger, immutable agreement price, calendar/original subscription-day periods, explicit first/final partial-period rule, and monthly enrollment confirmation including ongoing seats. Unassigned-group registration and cancellation/transfer remain pending.",
+  "approvedDecision": {
+    "source": "Direct human reply in this chat",
+    "decision": "For payment-conditioned monthly registration, confirm after the first monthly invoice is fully paid; later monthly invoices remain separate obligations. The full/prorated policy for first and final partial periods is selected explicitly in the approved plan, never silently defaulted."
+  },
+  "tests": {
+    "database": {
+      "passed": 496,
+      "files": 38,
+      "scope": "full DB suite after final financial-read RLS hardening; completed before API suite used futurekid_test",
+      "newDomainCases": 12,
+      "newSchemaMirrorCases": 2
+    },
+    "api": {
+      "passed": 117,
+      "files": 13,
+      "scope": "finance-prefixed suites plus audit-finance, custom-roles, service-requests, service-offers, service-invoices, service-enrollments and service-monthly-invoices",
+      "newCases": 13,
+      "focusedPassed": 13,
+      "focusedIncludedInTotal": true,
+      "fullApiSuiteRerun": false
+    },
+    "shared": { "passed": 130, "files": 28, "scope": "full shared suite", "newCases": 7 },
+    "browser": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "realApi": true,
+      "newMonthlyJourney": 1,
+      "regressionJourneys": 7,
+      "viewports": [390, 320],
+      "screenshotsReviewed": 3,
+      "separateFreshFixturePerRun": true,
+      "coverage": "Real administrator MFA, explicit partial-period choice and plan approval, calculated preview and explicit due date, one invoice across retry, accountant collection and printable receipt without private profile calls, first-invoice cash threshold and ongoing confirmed seat, independent later full-month debt. Existing fixed agreements, nursery finance and roles journeys also pass."
+    },
+    "typecheck": "8/8",
+    "lint": "8/8",
+    "build": "4/4",
+    "buildOutputDirectory": ".next-verify"
+  },
+  "transition": {
+    "source": "futurekid_platform_20261026_0d_20261026064842",
+    "target": "futurekid_platform_20261026_0d_20261026145837",
+    "restored": "futurekid_restore_20261026_0d_20261026145837",
+    "sourceVersion": "0161",
+    "targetVersion": "0162",
+    "applied": ["0162_service_monthly_billing"],
+    "sourceUnchanged": true,
+    "baselineRestored": true,
+    "baselineRelations": 84,
+    "baselineRows": 1744,
+    "parity": {
+      "students": "60",
+      "learners": "60",
+      "nursery": "60",
+      "identity_mismatches": "0",
+      "missing_legacy_students": "0",
+      "nursery_mismatches": "0"
+    },
+    "ledgerParity": {
+      "invoices": "60",
+      "invoice_links": "60",
+      "payments": "40",
+      "payment_links": "40",
+      "invoice_context_mismatches": "0",
+      "payment_context_mismatches": "0"
+    },
+    "migrationSha256": "5a3ff4c2b3ebd605a54c41e96f59333157c4cb86ed25fd4360cbb91ab48f9a1a",
+    "preselectionRecheck": {
+      "status": "passed",
+      "checkedAtUtc": "2026-10-28T04:08:52.471Z",
+      "source": "futurekid_platform_20261026_0d_20261026064842",
+      "target": "futurekid_platform_20261026_0d_20261026145837",
+      "baselineRelations": 84,
+      "sourceAndTargetBaselineStillMatch": true,
+      "runtimeConnectionsBeforeSelection": 0
+    }
+  },
+  "runtime": {
+    "status": "passed",
+    "checkedAtUtc": "2026-10-28T04:09:40.524Z",
+    "readiness": [
+      { "url": "http://localhost:3000/login", "status": 200 },
+      { "url": "http://localhost:3000/api/health/ready", "status": 200 },
+      { "url": "http://127.0.0.1:4000/api/health/ready", "status": 200 },
+      { "url": "http://localhost:4100/health/ready", "status": 200 }
+    ],
+    "runtime": {
+      "database": "futurekid_platform_20261026_0d_20261026145837",
+      "version": "0162",
+      "runtime_connections": 2,
+      "previous_runtime_connections": 0
+    }
+  },
+  "diagnostics": {
+    "database": "An initial focused fixture requested RETURNING id from a version table without id; corrected fixture returning:false. Focused152/152 then full496/496 passed. Root tightened period read policy to require financial read and added a restricted-context assertion before final full suite.0162 and prior migrations are unchanged after successful clone rehearsal.",
+    "api": "Focused13/13 and targeted117/117 passed sequentially after the DB suite. No execution fixes were needed. A previous monthly-negative fixed-invoice fixture now supplies its required explicit partial-period choice.",
+    "restrictedFinancialContext": "HTTP super_admin resolves all built-in permissions. A deliberately narrowed DB context validates unavailable financial state and period RLS; this is not a claim that the actual HTTP super_admin role can be narrowed by an employee override.",
+    "browser": "Monthly1/1 and prior regression7/7 passed on separate freshly prepared futurekid_e2e fixtures, preserving real MFA setup. Three320px screenshots inspected. Initial sandbox connection EACCES was resolved by approved local-service test execution.",
+    "build": "Default .next build failed twice when a Turbopack child process exited before connecting. All4 build tasks then passed using the already supported isolated NEXT_DIST_DIR=.next-verify. No source change, deletion or deployment. The existing Windows standalone long-link-name warning remains; this is not deployment-package acceptance.",
+    "resume": "Implementation, tests and rehearsal ran26October. After resumption28October, source and target baseline fingerprints were rechecked unchanged with zero runtime connections before selection. The rehearsed target was selected, services restarted and readiness passed on28October.",
+    "agents": "Architecture reviewer, database implementer, API implementer and UI implementer contributed. Database implementer ended at model capacity with work preserved; a later UI build-diagnosis follow-up hit a usage limit and produced no diagnosis. Root completed review, browser checks, aggregate gates, build recovery, rehearsal, resumed parity check, runtime selection and evidence recording. Architecture reviewer prepared and finalized documentation. No model or approval bypass.",
+    "runtime": "Existing Redis5 minimum6.2 recommendation remains in worker logs; all four readiness checks pass."
+  },
+  "boundaries": [
+    "Invoices are issued manually, one next canonical period at a time, with preview and explicit current/future due date. No automatic monthly billing scheduler or payment mandate is added.",
+    "Calendar or original-day anniversary intervals use integer minor-unit half-up proration. Explicit full/prorated choice covers first and final partial periods. Rounded-zero or out-of-range periods are rejected.",
+    "Activation requires the latest eligible approved plan; renewals use the immutable saved agreement price/rules and retain active service/group/branch checks. Plan price changes do not rewrite existing agreements.",
+    "After-payment monthly confirmation requires actual net cash allocations fully covering original period0, including its prorated amount. Credits do not substitute cash. Later debt/refunds do not automatically cancel registration or release seats.",
+    "Ongoing monthly seats treat NULL end as infinity consistently for capacity and duplicate overlaps. Confirmation is an explicit authorized administrator action and remains concurrency protected.",
+    "Requests show only the latest12 periods, explicitly labelled when truncated, with whole-request totals and a link to the complete financial ledger.",
+    "Accountants use the existing scoped financial account, collection and receipt without private learner/student profile access. No new identity grants, SECURITY DEFINER functions or nursery enrollment are introduced.",
+    "Unassigned-group registration, cancellation, transfer, suspension, seat release and full0D/phase0 closure remain pending. Issuance/confirmation does not automatically enable learner logins, family access, content or attendance.",
+    "Source0161, restored baseline and previous runtime profiles are retained.0162 is frozen after rehearsal. Protect later writes before rollback; use compatible code/profiles or a forward correction.",
+    "Credentials and MFA are unchanged. Transfer packaging remains stopped by the user. No new ZIP, commit, push, email or deployment."
+  ],
+  "sourceHashes": {
+    "packages/shared/src/service-monthly-invoices.ts": "8223d435d24c51a2062acd5763b9d49fa427be8d461faaf3ae9c3a517b62d70e",
+    "packages/shared/src/service-requests.ts": "0f7b42cd87f8ffa0996ad362948b3bdf702db5688042b1764a72ef841541e27f",
+    "packages/shared/src/service-enrollments.ts": "766b369e8e1cfb8fba616c718b8433c7c465ad3f9e3ed5a7adc1d8f6496ba848",
+    "packages/shared/src/index.ts": "8f2a41df8adff9b5a723818cc8728bfb92d782919e5e9b5cb913840a31a92ea9",
+    "packages/shared/test/service-monthly-invoices.test.ts": "a8713f37047dd12576b42287f0f473769d6fc2638503861780d89fbde3f6ddb5",
+    "packages/db/migrations/0162_service_monthly_billing.sql": "5a3ff4c2b3ebd605a54c41e96f59333157c4cb86ed25fd4360cbb91ab48f9a1a",
+    "packages/db/src/schema/service-monthly.ts": "865b11b8d8480af931c3f80f124daeaee4c5db45039697d7ef035d7fa1e497bd",
+    "packages/db/src/schema/finance.ts": "10b02979483c21c383a7dd13a4b8952e230aa97fa4ee1eda3e2bb1dd5cd1df19",
+    "packages/db/src/schema/service-enrollments.ts": "b3856b6a35069dcb4f4b4fc9e8a13f0f1cc3fe3bf1dc53cd179adad9a4e06f7d",
+    "packages/db/src/schema/index.ts": "3e2b7395ab1492712a1115cd4e54ae773024fd2602dd97e591c404ce3bba759a",
+    "packages/db/test/service-monthly.test.ts": "dc90890e23963a7b4563bc68887c5910bdea72d6cf78c3f48a792e058ce7efe8",
+    "packages/db/test/learner-identity.test.ts": "86d0890626a540a383f8546978a3b45651c087b715252d1a3e0fc00eeb66094b",
+    "packages/db/test/structure.test.ts": "1039de47d5e79eff3a8c33cf5aa05deee28dd277e812ac59ced6d53cbdee1d49",
+    "apps/api/src/modules/service-monthly-invoices.ts": "24fd8553f30ca96313cf5670ef6afd2d0f9411ac4304613e32024743219a3638",
+    "apps/api/src/modules/index.ts": "a1c860ba483bd8f09021aed44818e95f25233ba3dab97c0338e5ef551f2aca43",
+    "apps/api/src/modules/service-requests.ts": "227414cd90696193b9c3803c41be6d5faf98610322ad94914ddfc96508c0e9a7",
+    "apps/api/src/modules/service-enrollments.ts": "89aa87ad83b2892845d6c1ed3e4583a9edda145d466f9a46885d21f7a905e07b",
+    "apps/api/src/modules/finance.ts": "5bad2fd2500ab2d5909acf51f491b2f5a6872483c9a7b5b8b212b7a08923137c",
+    "apps/api/test/service-monthly-invoices.test.ts": "d897973f85dd34539da9ec6332e2547a5cce25d6bfebd1286b89f625ce3c19ba",
+    "apps/api/test/service-invoices.test.ts": "0cd64ec8530c7c744b5c2ff72f751cc91e5761264f9193b6754040cdb2458399",
+    "apps/web/src/components/service-agreement-draft.tsx": "cfae2f4383af69004915a536c6f54f8116a3c827468a9b4b332c977a4b1d9a07",
+    "apps/web/src/components/service-monthly-invoices.tsx": "09e1d7cfba4346babb78131fcc6f738bfecd6bbf3b60cb2cbe048a5d2f4989e5",
+    "apps/web/src/components/service-invoice-issue.tsx": "c22e70af7492d6e30b4d2acf9a8b4530105a6f26fee8d65bb2e794a287685da7",
+    "apps/web/src/components/service-enrollment-confirmation.tsx": "ef1897cdac15e51e76d7f3e8c0283ce4cf022f976042fb8309b62ffa283694db",
+    "apps/web/src/app/(dashboard)/app/learners/[id]/service-requests/page.tsx": "f7eb6591aa6e92e874587156a03f7c2cff3523b9c183f747b6c575822da138a3",
+    "apps/web/src/lib/errors.ts": "5522b5a949215c063665bc8ead9cc71281ee20660379cf86fcc840185e231317",
+    "apps/web/e2e/service-monthly-billing.spec.ts": "e44f07fd64a997cf72a3e7d824373814e572d4ffeb633a016a778ea381e7b75f",
+    "tools/qa/learner-identity-rehearsal.mts": "c18684d1f74b3df6e6bad7a940dbebf19be087594173375302d9ba55b65b2828",
+    "tools/dev-setup/select-learner-preview.mjs": "7c94c45ba22fb85bce917c0830b2cb48305fcdc7dc784c77de0ed0f6a00b762a",
+    "docs/service-monthly-billing-implementation.md": "54471580609f2f5330c083e89ef7cf2dd5df01131c9229346da9cc6330f8c828",
+    "docs/platform-development-execution.md": "2b9e669bb3c1ea5a215083d19bcf80358b61013f5072c8e22302026adcf1e504",
+    "docs/development-roadmap.md": "1df2cddf26bd7eeeced1a89d2751ea29ca69df94c5c51de17eead4779763d534",
+    "docs/subagent-register.md": "6646b451a712b17ec958b4968ae8d124cca452b65fd0115092fde5a5b3e5e0da",
+    "docs/runbooks/local-development.md": "7ec5c87a8af1286053f3c9962046659c3638f57d609c1120406dfa0d3c5138b7"
+  },
+  "evidence": {
+    "db.json": {
+      "path": ".data/qa/service-monthly-billing-20261026/db.json",
+      "sha256": "3092bd11e77e4ec491d58e8ef8da83a6cbd14c1d64eb75321eb5ebb3471b8564"
+    },
+    "api-targeted.json": {
+      "path": ".data/qa/service-monthly-billing-20261026/api-targeted.json",
+      "sha256": "c0634ecedfd91ca23f8de4a1c6efe3204bb82deb004a451dcba85585b5abf238"
+    },
+    "api-focused.json": {
+      "path": ".data/qa/service-monthly-billing-20261026/api-focused.json",
+      "sha256": "524d15843ee4463d2f41ddb10e195946e3c3dcc7c566e745550a26997c253301"
+    },
+    "shared.json": {
+      "path": ".data/qa/service-monthly-billing-20261026/shared.json",
+      "sha256": "f348f568a7e96cccfe0acff84b600f88d8a2b1a73601c209359f3722fced5408"
+    },
+    "web-monthly.json": {
+      "path": ".data/qa/service-monthly-billing-20261026/web-monthly.json",
+      "sha256": "111368bb314a323875e87c6ad2ca5432202e0c531c6cc0872d5dd37813878c02"
+    },
+    "web-regressions.json": {
+      "path": ".data/qa/service-monthly-billing-20261026/web-regressions.json",
+      "sha256": "585146996a634f11ffa09a083aea74bcc1056da2720e327fc6ad83852141aeb7"
+    },
+    "typecheck.log": {
+      "path": ".data/qa/service-monthly-billing-20261026/typecheck.log",
+      "sha256": "0805d32a8fe9b3b8b271ec9bc2e91e99a532087dcecba17f79d87bd7ee06a95a"
+    },
+    "lint.log": {
+      "path": ".data/qa/service-monthly-billing-20261026/lint.log",
+      "sha256": "889afe98cd31c79752fba07e6911d7a943b561c26a8baf92867b57d2b228b832"
+    },
+    "build.log": {
+      "path": ".data/qa/service-monthly-billing-20261026/build.log",
+      "sha256": "3e72bc2db218b658fa1588c9f6d509bd943078134e868a00de0e7e07f2731c8c"
+    },
+    "format.log": {
+      "path": ".data/qa/service-monthly-billing-20261026/format.log",
+      "sha256": "495516173e33ad157c5ab416b72f3f2f16bda746faf448b90a0158fe15a5781d"
+    },
+    "diff-check.log": {
+      "path": ".data/qa/service-monthly-billing-20261026/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "e2e-monthly-prepare.log": {
+      "path": ".data/qa/service-monthly-billing-20261026/e2e-monthly-prepare.log",
+      "sha256": "9a89d6228603ddaa922eda7a1647e9e8cac3097d551299dc398dbdfb8112e0ea"
+    },
+    "e2e-regressions-prepare.log": {
+      "path": ".data/qa/service-monthly-billing-20261026/e2e-regressions-prepare.log",
+      "sha256": "9a89d6228603ddaa922eda7a1647e9e8cac3097d551299dc398dbdfb8112e0ea"
+    },
+    "clone-rehearsal.json": {
+      "path": ".data/qa/service-monthly-billing-20261026/clone-rehearsal.json",
+      "sha256": "1f9ae90260fcbc079b09bdd70e2f3764ddc3b6ca050456cf8536c62b8a5494bd"
+    },
+    "preselection-recheck.json": {
+      "path": ".data/qa/service-monthly-billing-20261026/preselection-recheck.json",
+      "sha256": "904c8b10a68cdc6ccca9cad869fefe6c96ba8bba33b3ced457f2c347c9409578"
+    },
+    "local-readiness.json": {
+      "path": ".data/qa/service-monthly-billing-20261026/local-readiness.json",
+      "sha256": "eda2fdc0cbd463696ff387c9362d16bcc448857a557c85171cae4adc26f01abd"
+    },
+    "local-processes.json": {
+      "path": ".data/qa/service-monthly-billing-20261026/local-processes.json",
+      "sha256": "a3a7783a193ded2f4a75e7c5b3a1dbaf8f24c4587ae8ecf665ffd38bc48854bf"
+    },
+    "monthly-invoice-preview-320.png": {
+      "path": ".data/qa/service-monthly-billing-20261026/monthly-invoice-preview-320.png",
+      "sha256": "4ad547cc939147c15c3edecc6bd935dde2b3b8ba1b1c4c8e2c1e3486df16b842"
+    },
+    "monthly-receipt-320.png": {
+      "path": ".data/qa/service-monthly-billing-20261026/monthly-receipt-320.png",
+      "sha256": "651e609f3bc7748ea2521c77c41b643e818a8c04d8298d6f15774583f3c5fa65"
+    },
+    "monthly-billing-history-320.png": {
+      "path": ".data/qa/service-monthly-billing-20261026/monthly-billing-history-320.png",
+      "sha256": "a16e2890cd711ca639c50c74acd0270a57bb6b5c5b3e231241025fb8c39ba61f"
+    },
+    "build-sandbox-diagnostic.log": {
+      "path": ".data/qa/service-monthly-billing-20261026/build-sandbox-diagnostic.log",
+      "sha256": "ff0b229f91087a5d78282e7e46cf24f2a361dec63eab4fd69e69ba6de34357d9"
+    },
+    "build-retry-diagnostic.log": {
+      "path": ".data/qa/service-monthly-billing-20261026/build-retry-diagnostic.log",
+      "sha256": "ae3f825c8979792770dd99f778a878468db49cf4fc1b691a1683d83a2ce774f1"
+    }
+  }
+}

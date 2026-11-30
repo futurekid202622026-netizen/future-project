@@ -1,0 +1,47 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "stream",
+  "globalEnv": [
+    "APP_ENV",
+    "NODE_ENV",
+    "PORT",
+    "DATABASE_URL",
+    "MIGRATION_DATABASE_URL",
+    "DATA_ENCRYPTION_KEY",
+    "JWT_ACCESS_SECRET",
+    "REDIS_URL",
+    "LOG_LEVEL"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "env": [
+        "NEXT_DIST_DIR",
+        "PUBLIC_BASE_URL",
+        "API_INTERNAL_URL",
+        "FILES_ORIGIN",
+        "NEXT_PUBLIC_*"
+      ],
+      "outputs": [
+        "dist/**",
+        ".next/**",
+        ".next-verify/**",
+        "!.next/cache/**",
+        "!.next-verify/cache/**"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"]
+    },
+    "lint": {},
+    "test": {
+      "dependsOn": ["^test"],
+      "cache": false,
+      "passThroughEnv": ["DATABASE_URL", "TEST_DATABASE_URL", "REDIS_URL", "MONGOMS_*"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

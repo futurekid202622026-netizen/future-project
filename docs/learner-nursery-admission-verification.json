@@ -1,0 +1,204 @@
+{
+  "clientDate": "2026-10-13",
+  "clientTimezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-13T16:07:01.214Z",
+  "scope": "0B completion: same-UUID nursery registration of an existing independent learner",
+  "status": "accepted locally for legacy-compatible registration",
+  "fullBatch0Complete": false,
+  "fullNursery1AComplete": false,
+  "migration": {
+    "version": "0148",
+    "sha256": "8b70bec1160c77bae465e94aee3873b97b8b6dc7a329ad470f3c329bdc5e5a6c",
+    "previous0147Modified": false
+  },
+  "tests": {
+    "database": {
+      "passed": 354,
+      "total": 354,
+      "pending": 0,
+      "files": 25,
+      "report": ".data/qa/learner-nursery-admission-20261013/db-tests.json",
+      "sha256": "bc86da312a39f79eb89afcb268731de904f25881bdf195300cebe529e257cf13",
+      "newAdmissionCases": 12
+    },
+    "apiFull": {
+      "passed": 431,
+      "total": 431,
+      "pending": 0,
+      "files": 39,
+      "report": ".data/qa/learner-nursery-admission-20261013/api-tests.json",
+      "sha256": "fdb9c0d0a129956439e63fc1d9360b26586cac15765dbe7510e60cbf2282ba07",
+      "execution": "maxWorkers=2, hookTimeout=30000, original test/assertion time limits retained",
+      "newAdmissionCasesAtRun": 11
+    },
+    "apiAdmissionFocused": {
+      "passed": 12,
+      "total": 12,
+      "pending": 0,
+      "files": 1,
+      "report": ".data/qa/learner-nursery-admission-20261013/api-focused-tests.json",
+      "sha256": "a95136983cc5fe7e3c5f85dc362651424c90bfde25361f053bfe347caedeb73f",
+      "includesOneAddedRaceRegressionAfterFullRun": true
+    },
+    "apiUniqueAcceptedCases": 432,
+    "apiCountExplanation": "431 full + 12 focused, with 11 overlapping; 432 unique accepted case names",
+    "shared": {
+      "passed": 80,
+      "total": 80,
+      "pending": 0,
+      "files": 15,
+      "report": ".data/qa/learner-nursery-admission-20261013/shared-tests.json",
+      "sha256": "ffb633852d1d4737d7e224db6a21450e8e002dad1030f145c381776fa5b7b6ed",
+      "newAdmissionCases": 5,
+      "runner": "Vitest 5.0.2"
+    },
+    "browser": {
+      "passed": 39,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "engine": "installed Microsoft Edge",
+      "desktop": 31,
+      "mobile": 8,
+      "newAdmissionCases": 19,
+      "previousIdentityCases": 17,
+      "relevantLegacyCases": 3,
+      "mobileWidths": [320, 390],
+      "themes": ["light", "dark"],
+      "coverage": [
+        "readonly canonical identity; identity-free registration payload",
+        "same UUID and stable command retry",
+        "concurrent existing registration and uncertain response recovery",
+        "403 removes cached identity/form/class choices",
+        "409 keeps full draft and requires explicit identity refresh",
+        "scope draft guard",
+        "nullable class without class-read grant; all class choice pages",
+        "axe checks and no horizontal overflow",
+        "real administrator MFA and legacy child registration; mocked server-error focus regression"
+      ],
+      "representation": "36 learner UI cases use real teacher sign-in with mocked actor/learner/branch/class HTTP. Legacy administrator setup and child POST are real; server-error regression uses mocked validation response.",
+      "report": ".data/qa/learner-nursery-admission-20261013/web-tests.json",
+      "sha256": "6422e8c843112aaa3c7fadfe2008aa07b299d20b9f0965e3c68bb7c23eabb1d4",
+      "screenshots": ".data/qa/learner-identity-ui",
+      "visuallyReviewed": ["learner-nursery-application-320-dark.png"]
+    }
+  },
+  "checks": {
+    "typecheck": {
+      "successfulTasks": 8,
+      "total": 8
+    },
+    "lint": {
+      "successfulTasks": 8,
+      "total": 8
+    },
+    "build": {
+      "successfulTasks": 4,
+      "total": 4,
+      "exitCode": 0,
+      "limitation": "Windows long standalone symlink IO warning; no production standalone packaging certification"
+    },
+    "formatting": "focused owned code/tests and docs passed",
+    "trackedDiffWhitespace": "passed"
+  },
+  "transition": {
+    "source": "futurekid_platform_20261013_0b_20261013062320",
+    "migratedClone": "futurekid_platform_20261013_0b_20261013155245",
+    "baselineRestoreClone": "futurekid_restore_20261013_0b_20261013155245",
+    "applied": ["0148_learner_nursery_admission"],
+    "expectedTargetVersion": "0148",
+    "sourceUnchanged": true,
+    "completeBaselineRestore": true,
+    "previousPreviewVersion": "0147",
+    "selectedPreviewVersion": "0148",
+    "comparedPublicRelations": 60,
+    "comparedRowsIncludingBalanceView": 1520,
+    "parity": {
+      "students": "60",
+      "learners": "60",
+      "nursery": "60",
+      "identity_mismatches": "0",
+      "missing_legacy_students": "0",
+      "nursery_mismatches": "0"
+    },
+    "snapshotSha256": "e54e2fc6bf7b76dbe72072f44424b9ae3c49b1b202abe85bfd7f4ed9af5ba963",
+    "reportSha256": "5f7a56fccbae94d21aaae060d2f769d7330da69be81efe995458a8f7d3cf774f",
+    "originalAndPreviousDatabasesRetained": true,
+    "resetExistingDatabase": false,
+    "sourceServicesPausedDuringCapture": true,
+    "previousProfilesBackedUp": true,
+    "limitations": [
+      "Public row equality and full pg_restore execution; no independent full ACL/RLS/catalog equality",
+      "No physical partition or clone decryption/login certification",
+      "No extra standalone/course records existed in captured preview; multi-learner scenarios covered in fixture API/DB tests"
+    ]
+  },
+  "localPreview": {
+    "database": "futurekid_platform_20261013_0b_20261013155245",
+    "version": "0148",
+    "readiness": [
+      {
+        "Endpoint": "http://localhost:3000/api/health/ready",
+        "Status": 200
+      },
+      {
+        "Endpoint": "http://127.0.0.1:4000/api/health/ready",
+        "Status": 200
+      },
+      {
+        "Endpoint": "http://localhost:4100/health/ready",
+        "Status": 200
+      },
+      {
+        "Endpoint": "http://localhost:3000/login",
+        "Status": 200
+      }
+    ],
+    "profileSelection": "select-learner-preview.mjs --admission",
+    "original0133AndEarlier0145And0147Preserved": true
+  },
+  "peerReview": {
+    "databaseOwner": "learner_admission_db",
+    "apiSharedOwner": "learner_admission_api",
+    "uiOwner": "learner_ui_resume",
+    "apiUiPrivacyReviewer": "learner_admission_db",
+    "transitionAndReplayReviewer": "learner_rehearsal_review",
+    "rootIntegrationAccepted": true,
+    "resolved": [
+      "DOB PATCH waits for admission: recheck nursery after canonical lock and deterministic regression",
+      "admission without class read: allow null class; read all pages when authorized",
+      "legacy server errors: focus first invalid input after disabled fields re-enable"
+    ],
+    "outstandingMaterialFindings": []
+  },
+  "diagnosticsResolved": [
+    "First browser launch used repo root/default config; guards refused it and no accepted cases counted",
+    "Correct-config run passed 38/39 and found a real focus regression; fixed behavior, retained assertion, reset only E2E MFA fixture, final 39/39"
+  ],
+  "compatibilityLimits": [
+    "Legacy nursery registration semantics, including future enrollment dates, retained",
+    "No new age-fit/capacity/last-seat/application-acceptance/document-stage policy guarantee",
+    "No invoice/payment/allocation/login/card is created by this operation",
+    "Current super-admin permission model still gives full permissions; partial-grant UI cases are synthetic contracts",
+    "Independent creation provenance is immutable and does not imply absence of an actual nursery enrollment"
+  ],
+  "transfer": {
+    "sourceFrozenAfterAcceptance": true,
+    "required": true,
+    "externalFinalizationReport": "E:/future-kid-main/transfer-2026-10-09/VERIFICATION.json",
+    "note": "Archive checksums are recorded externally after source freeze, avoiding a self-referential source manifest"
+  },
+  "remainingAtAcceptance": [
+    "0C dated family rights, staff assignments, service scopes and policy versions",
+    "0D enrollment/agreement/capacity/payment-state foundations",
+    "Nursery1A application/acceptance/activation and document policies",
+    "Full batch0 acceptance; production environment validation"
+  ],
+  "followUp": {
+    "clientDate": "2026-10-14",
+    "implementation": "docs/family-nursery-rights-implementation.md",
+    "verification": "docs/family-nursery-rights-verification.json",
+    "scope": "Nursery family rights only; remaining0C not complete",
+    "historicalAcceptanceAndTestCountsPreserved": true
+  }
+}

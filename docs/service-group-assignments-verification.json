@@ -1,0 +1,238 @@
+{
+  "clientDate": "2026-10-29",
+  "implementationStarted": "2026-10-28",
+  "timezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-29T16:28:32.398Z",
+  "status": "accepted locally",
+  "scope": "Explicit source-priced service registration awaiting first administrative group assignment; fixed and monthly invoices, saved cash conditions, zero waiting capacity, compatible first assignment without repricing or new debt, immutable retry and shared direct/assignment seat concurrency.",
+  "approvedDecisions": [
+    "Saved staff_assignment rules alone permit deferral.",
+    "Payment-conditioned installments confirm after installment1; one-time payment after the complete invoice; monthly payment after the complete first monthly invoice. Later monthly debt remains independent."
+  ],
+  "tests": {
+    "database": {
+      "passed": 510,
+      "files": 39,
+      "scope": "full DB suite; completed before API used the shared futurekid_test"
+    },
+    "api": {
+      "passed": 129,
+      "files": 14,
+      "scope": "targeted finance, role and service suites; not the complete API suite"
+    },
+    "shared": { "passed": 132, "files": 29, "scope": "full shared suite" },
+    "typecheck": "8/8",
+    "lint": "8/8",
+    "build": "4/4",
+    "browser": {
+      "passed": 9,
+      "realApi": true,
+      "runs": { "browser": 1, "browser-monthly": 1, "browser-regression": 7 },
+      "separateFreshFixtures": true,
+      "screenshotsReviewed": 3
+    }
+  },
+  "transition": {
+    "source": "futurekid_platform_20261026_0d_20261026145837",
+    "target": "futurekid_platform_20261028_0d_20261029162302",
+    "restored": "futurekid_restore_20261028_0d_20261029162302",
+    "sourceVersion": "0162",
+    "targetVersion": "0163",
+    "applied": ["0163_service_group_assignments"],
+    "sourceUnchanged": true,
+    "baselineRestored": true,
+    "baselineRelations": 86,
+    "baselineRows": 1746,
+    "parity": {
+      "students": "60",
+      "learners": "60",
+      "nursery": "60",
+      "identity_mismatches": "0",
+      "missing_legacy_students": "0",
+      "nursery_mismatches": "0"
+    },
+    "ledgerParity": {
+      "invoices": "60",
+      "invoice_links": "60",
+      "payments": "40",
+      "payment_links": "40",
+      "invoice_context_mismatches": "0",
+      "payment_context_mismatches": "0"
+    },
+    "migrationSha256": "be771e4fcb513966081ac044c6379c0f11443d3570a3099bb310fcdc53182f7a",
+    "preselectionRecheck": {
+      "status": "passed",
+      "checkedAtUtc": "2026-10-29T16:23:49.591Z",
+      "source": "futurekid_platform_20261026_0d_20261026145837",
+      "target": "futurekid_platform_20261028_0d_20261029162302",
+      "baselineRelations": 86,
+      "sourceAndTargetBaselineStillMatch": true,
+      "runtimeConnectionsBeforeSelection": 0
+    }
+  },
+  "runtime": {
+    "status": "passed",
+    "checkedAtUtc": "2026-10-29T16:25:18.286Z",
+    "readiness": [
+      { "url": "http://localhost:3000/login", "status": 200 },
+      { "url": "http://localhost:3000/api/health/ready", "status": 200 },
+      { "url": "http://127.0.0.1:4000/api/health/ready", "status": 200 },
+      { "url": "http://localhost:4100/health/ready", "status": 200 }
+    ],
+    "runtime": {
+      "database": "futurekid_platform_20261028_0d_20261029162302",
+      "version": "0163",
+      "runtime_connections": 2,
+      "previous_runtime_connections": 0
+    }
+  },
+  "invariants": [
+    "Pricing source group is explicit and separate from the actual group; source fullness cannot block waiting registration.",
+    "Saved groupSelection must be staff_assignment. Old snapshots are never backfilled or guessed.",
+    "Pending confirmation reserves zero seats and still participates in overlapping learner/service registration protection.",
+    "The destination must match service, branch, level, delivery, age, dates and current capacity. Assignment rechecks first-invoice net cash after waiting refunds.",
+    "First assignment preserves the original agreement, invoices, payment history, dates and price. The original immutable enrollment remains group-null.",
+    "Direct confirmations and assignments share group locks and peak occupancy. Exact retry returns one fact/audit; changed intent conflicts.",
+    "Monthly renewals retain the saved financial agreement while checking activity of the actual assigned group.",
+    "Narrowed financial contexts display an unavailable seat instead of falsely asserting it awaits assignment; actual HTTP super_admin permissions are unchanged.",
+    "Cancellation, transfer, reassignment, suspension, release, family self-service and automatic content/attendance/access remain pending. This does not close full0D or phase0.",
+    "Migration0162/source restore and previous profiles retained. Migration0163 is frozen after clone rehearsal. Protect later writes before any rollback.",
+    "User credentials/MFA are unchanged. No ZIP, commit, push or deployment."
+  ],
+  "diagnostics": {
+    "infrastructure": "PostgreSQL was stopped between sessions and performed normal crash recovery after restart. Initial ECONNREFUSED and sandbox EACCES evidence retained. No user database was reset.",
+    "approval": "An E2E preparation approval review initially could not execute because of usage limits. The user explicitly requested another approval attempt; subsequent execution used the normal approval path.",
+    "database": "Initial fixture duplicate group names and invalid world role keys corrected. Race assertions require actual seat-full or already-assigned failure, not an arbitrary error.",
+    "api": "Fixture default-parameter syntax and stale-capacity intent corrected before runtime tests.",
+    "build": "Build uses the existing isolated .next-verify directory. Existing Windows standalone long-link warning remains."
+  },
+  "sourceHashes": {
+    "packages/shared/src/service-group-assignments.ts": "7b94f5e760fec1602cf41dea2a26d24921c103eda0b5f4fab21c473016092e43",
+    "packages/shared/src/service-enrollments.ts": "7ca757c9dafc446b815262af59d8662555259e3938fcd3b8a30bd40b660a6e2d",
+    "packages/shared/src/service-offers.ts": "2c91c94bfcd09c0ffab94656a1d3e28e0b8268a67063b8deb02be77682bef305",
+    "packages/shared/src/service-requests.ts": "2ff9f595a970464eac05ccfcb26cb653606e6f69ce510243a1c909f7946fe73b",
+    "packages/shared/src/index.ts": "03e4f0194d1be7db3114720b5b0eef8b2f82db68941d24e1df565d7f9c4a4b49",
+    "packages/shared/test/service-group-assignments.test.ts": "71cf2a9628aeca16f183600b2e640738856971aade45c911d85dc44536dded5e",
+    "packages/db/migrations/0163_service_group_assignments.sql": "be771e4fcb513966081ac044c6379c0f11443d3570a3099bb310fcdc53182f7a",
+    "packages/db/src/schema/service-group-assignments.ts": "d6f47dd72052c6b9f5ce47f5d909cf91e6845001f10515c2e63bfcc532c9e407",
+    "packages/db/src/schema/service-enrollments.ts": "585786f8ddca9ed375d35c979650fded5450419a9d819b0c3ed843354768391a",
+    "packages/db/src/schema/index.ts": "5ecb3e3d598382d8f4ad200ad61b40e94c68037b933adf1eb4cf7eb498d662af",
+    "packages/db/test/service-group-assignments.test.ts": "e70462759705d6e24e9a418af7a50ab36c886055c38376d1648a0d007543e1b4",
+    "packages/db/test/structure.test.ts": "af5c84a15e2a4cd31493920406857b0205d9ca960d93e666506aa67ad4717299",
+    "packages/db/test/learner-identity.test.ts": "dde72242b305a1c34890430a2377d17ee755474d867a44936ff533756b07c54f",
+    "apps/api/src/modules/service-group-assignments.ts": "186025443f3ffa588b9c724e49434c0369a139aea2e39bdf04f6759135c400dd",
+    "apps/api/src/modules/service-enrollments.ts": "447287bc74746528446269e787b3555546d1cf1a407ed04ccbe1a2a7087862a9",
+    "apps/api/src/modules/service-requests.ts": "9e07508a7ab16811e6fb9379ea4a893f231086f2c174f36996981f8d89977ad0",
+    "apps/api/src/modules/service-monthly-invoices.ts": "91bcb0c2dbfc69403ccb9ca4685984008ad748d2d994d83045eb82400675ea55",
+    "apps/api/test/service-group-assignments.test.ts": "5ad630752bd54e7670a584a4ce2cf154e6739d77b81b4d9f0d63161b8d4e4c65",
+    "apps/web/src/components/service-group-assignment.tsx": "9a6d8adebbc8cf85f00c1ac959da3888b53f3c3a6585e10c7dabf613f57a3f79",
+    "apps/web/src/components/service-enrollment-confirmation.tsx": "a44d349396bd5fcb5f2eea5f36731aee44ad0b1645683d1a75aec318644675f6",
+    "apps/web/src/components/service-invoice-issue.tsx": "10119875bea46ab0e712c1ca1a604d2b442810b9ad7c3e59e4699cc9adcfa23c",
+    "apps/web/src/app/(dashboard)/app/learners/[id]/service-requests/page.tsx": "568e5223fb2a9acd03687fc537ace96a5a665132d37ef29e7b80ef9e8d3e0022",
+    "apps/web/src/lib/errors.ts": "38c739e7551ae3cb0fa99e9d45d318d7c880c1f4c47359106d599e99588bd9c1",
+    "apps/web/e2e/service-group-assignments.spec.ts": "7279e7b62e0cd13f69bd509e2680bb3b5a76f9976cbf7b6dc5040ab0a047d433",
+    "apps/web/e2e/service-requests.spec.ts": "5efd8bc1efcd6685bccc8ad2b0c41344feee28c7b00fb2a48c4781a22d49e9d0",
+    "tools/qa/learner-identity-rehearsal.mts": "ed8869f6f2e4ec10a5102053268d64d933e46a149d7ed69ea5bfb0e91f5383dd",
+    "tools/dev-setup/select-learner-preview.mjs": "13e81eac2e56890d9cc31f700ac3d1a1b7b4270f684295f39f8944e471260675",
+    "docs/service-group-assignments-implementation.md": "7ea9f2703a653f691443a2fa2818e7c2ba0b3b54f19519b37fbd17112c496997",
+    "docs/platform-development-execution.md": "e8bed1bc4fd462c1aedc0439dd7293976382334ae128f1b3e6ece3783e73912d",
+    "docs/development-roadmap.md": "62a19963683dccd9a59ba357ca5ca6c7035fbcdce2f5b00788cdeb003353b753",
+    "docs/subagent-register.md": "273faa5460473dd96911fdb2f5da929aeabc703d55852c1936a5549ec6d300b9",
+    "docs/runbooks/local-development.md": "7844f458b57c7427bb1cb479a9349c3994c7efb3175aa2e7e6823c72052444a9",
+    "account-transfer-handoff-2026-10-28.md": "c2e14a4a11b88fdd82dc1821d254fdf5817d1b3c4c7820388d3d86e4cd7d2623"
+  },
+  "evidence": {
+    "db-focused.json": {
+      "path": ".data/qa/service-group-assignments-20261028/db-focused.json",
+      "sha256": "3bb882eda87e0bd51f65dfa45068d236e443bf9f2942ed2bc4e0761f1e89a532"
+    },
+    "db-full.json": {
+      "path": ".data/qa/service-group-assignments-20261028/db-full.json",
+      "sha256": "43ade9bd1ff6dd7852329f7fd50de331d5a6125858913fd06a487c0468568c24"
+    },
+    "api-focused.json": {
+      "path": ".data/qa/service-group-assignments-20261028/api-focused.json",
+      "sha256": "37a30a57a3a039d6f1aa6a32bcc6cc6fb92ccccc5283274ace86b0402af365cd"
+    },
+    "api-targeted.json": {
+      "path": ".data/qa/service-group-assignments-20261028/api-targeted.json",
+      "sha256": "8d8e4f99f9cb9b682f1504bf3ec165bf0a6bf5b39f70efd65783aac3d4a1acd1"
+    },
+    "shared.json": {
+      "path": ".data/qa/service-group-assignments-20261028/shared.json",
+      "sha256": "26674cff621b6760712db2295190221884a641f6cf1ff68281f15f807a5ce788"
+    },
+    "web-assignment.json": {
+      "path": ".data/qa/service-group-assignments-20261028/web-assignment.json",
+      "sha256": "3b241878b7685103514c43a4879db690ec5327798872f29220dae91054371ede"
+    },
+    "web-monthly.json": {
+      "path": ".data/qa/service-group-assignments-20261028/web-monthly.json",
+      "sha256": "2ceb42d4231932a3684b2e9099f301ffdbb572bcbb8f9a3d5d08d1eb237f19f0"
+    },
+    "web-regressions.json": {
+      "path": ".data/qa/service-group-assignments-20261028/web-regressions.json",
+      "sha256": "06699127e44128068e8d870dce77b14af4498e401f8c6733f593aeddc90432f2"
+    },
+    "e2e-assignment-prepare.log": {
+      "path": ".data/qa/service-group-assignments-20261028/e2e-assignment-prepare.log",
+      "sha256": "9a89d6228603ddaa922eda7a1647e9e8cac3097d551299dc398dbdfb8112e0ea"
+    },
+    "e2e-monthly-prepare.log": {
+      "path": ".data/qa/service-group-assignments-20261028/e2e-monthly-prepare.log",
+      "sha256": "9a89d6228603ddaa922eda7a1647e9e8cac3097d551299dc398dbdfb8112e0ea"
+    },
+    "e2e-regression-prepare.log": {
+      "path": ".data/qa/service-group-assignments-20261028/e2e-regression-prepare.log",
+      "sha256": "9a89d6228603ddaa922eda7a1647e9e8cac3097d551299dc398dbdfb8112e0ea"
+    },
+    "typecheck.log": {
+      "path": ".data/qa/service-group-assignments-20261028/typecheck.log",
+      "sha256": "a9e6a3cbab61b55ae7b673dc7a8b2d73bca01adf83fb020463fdf20197d17493"
+    },
+    "lint.log": {
+      "path": ".data/qa/service-group-assignments-20261028/lint.log",
+      "sha256": "8f8795b7be2c73bf6edf8fb83d2cdc0dd64492758885a46de0a199c2cfbbd419"
+    },
+    "build.log": {
+      "path": ".data/qa/service-group-assignments-20261028/build.log",
+      "sha256": "aaf2d5d480398d08b56dd096ea9827d4338e0fd60148afa0c14f26d0d769d8f0"
+    },
+    "format.log": {
+      "path": ".data/qa/service-group-assignments-20261028/format.log",
+      "sha256": "3934890a6b80457fdda400fe9d97fed7b670c965ef35890e5403375baa6e5622"
+    },
+    "diff-check.log": {
+      "path": ".data/qa/service-group-assignments-20261028/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clone-rehearsal.json": {
+      "path": ".data/qa/service-group-assignments-20261028/clone-rehearsal.json",
+      "sha256": "a4bf371d003fc88b6727b5caed0b41109652c8ce483484f570e39f3e8e16e885"
+    },
+    "preselection-recheck.json": {
+      "path": ".data/qa/service-group-assignments-20261028/preselection-recheck.json",
+      "sha256": "49487d33626730a07f322fd351d02798df4722dd89155c04c96f1b090b8cc3a5"
+    },
+    "local-readiness.json": {
+      "path": ".data/qa/service-group-assignments-20261028/local-readiness.json",
+      "sha256": "0848bb032cea85308efc66b2641b79f1b7ca2a5eeb74ac47152b2d13d21543e9"
+    },
+    "local-processes.json": {
+      "path": ".data/qa/service-group-assignments-20261028/local-processes.json",
+      "sha256": "ac055a7ee85c6d625918d9d418492918975733cdc0b3efc69161f3fadd0739a7"
+    },
+    "service-registration-awaiting-320.png": {
+      "path": ".data/qa/service-group-assignments-20261028/service-registration-awaiting-320.png",
+      "sha256": "285af5fe201173f0c2afc6696185ef1e336c755b70079d3f9f70f37d0e5d6aa7"
+    },
+    "service-group-assignment-320.png": {
+      "path": ".data/qa/service-group-assignments-20261028/service-group-assignment-320.png",
+      "sha256": "9d6fd93c3532163f5df22b4bad92b0f5bbaa77bfa8b62b5f1d286e490848009c"
+    },
+    "service-group-assigned-320.png": {
+      "path": ".data/qa/service-group-assignments-20261028/service-group-assigned-320.png",
+      "sha256": "ed142e1ba9140ed92c7d59c05e2c1a9690ca0be6761735939341ea21fe53cd2f"
+    }
+  }
+}

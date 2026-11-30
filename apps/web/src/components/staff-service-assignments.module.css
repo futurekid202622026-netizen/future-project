@@ -1,0 +1,13 @@
+.date {
+  color-scheme: light;
+}
+
+:global(:root[data-theme='dark']) .date {
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme='light'])) .date {
+    color-scheme: dark;
+  }
+}

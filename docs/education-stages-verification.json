@@ -1,0 +1,121 @@
+{
+  "date": "2026-10-08",
+  "scope": "Configurable organization education stages independent of class names, child-age/stage/vacancy class filters",
+  "status": "verified_local",
+  "userAgeClarification": "Each educational stage has an age range; a separate child-age filter is required.",
+  "implementation": {
+    "migration": "0143_education_stages",
+    "defaults": ["Pre", "KG1", "KG2"],
+    "defaultAges": null,
+    "existingClassStagesInferred": false,
+    "stageManagement": "super_admin with classes write access",
+    "assignment": "existing class write authority within tenant/branch/class scope",
+    "classStageId": "omitted PATCH retains, null clears",
+    "filters": ["q", "status", "stageId", "availability", "age"],
+    "effectiveAge": "complete stage range, otherwise preserved class range",
+    "availability": "active classes only and authorized student-row counts only",
+    "stageRevisionRequired": true,
+    "assignmentCatalogTransactionLock": true,
+    "linkedStageRemovalBlockedIncludingDeletedClasses": true,
+    "archivedClassAssociationsRetained": true
+  },
+  "verification": {
+    "database": {
+      "status": "passed",
+      "passed": 114,
+      "newStageCases": 9,
+      "database": "futurekid_test",
+      "command": "pnpm --filter @fk/db test test/education-stages.test.ts test/structure.test.ts test/schema-drift.test.ts test/rls-roles.test.ts test/organization-roles.test.ts"
+    },
+    "shared": {
+      "status": "passed",
+      "passed": 46,
+      "newStageCases": 5,
+      "command": "pnpm --filter @fk/shared test"
+    },
+    "api": {
+      "status": "passed",
+      "passed": 28,
+      "newStageCases": 7,
+      "database": "futurekid_test",
+      "command": "pnpm --filter @fk/api test test/education-stages.test.ts test/classes.test.ts test/custom-roles.test.ts",
+      "environmentRepair": "Initial run returned 503 while local Redis was stopped; restarted Redis, then all 28 passed."
+    },
+    "typecheck": { "status": "passed", "command": "pnpm typecheck" },
+    "lint": {
+      "status": "passed",
+      "command": "pnpm lint",
+      "finalWebCheckAfterCatalogGuard": "pnpm --filter @fk/web lint passed"
+    },
+    "format": {
+      "status": "passed",
+      "scope": "All stage implementation, tests and documentation files"
+    },
+    "productionBuild": {
+      "status": "passed",
+      "source": "Isolated Playwright production builds including final web TypeScript check"
+    },
+    "browser": {
+      "status": "passed",
+      "uniquePassed": 56,
+      "desktopCases": 53,
+      "mobileCases": 3,
+      "existingAdminCases": 26,
+      "existingRoleCases": 5,
+      "existingEducationCases": 15,
+      "newStageCases": 10,
+      "database": "futurekid_e2e",
+      "browser": "Microsoft Edge via Playwright, desktop and Pixel 7",
+      "ports": { "web": 3300, "api": 4300 },
+      "realBackendJourney": "Administrator stage CRUD, class assignment, archive/restore, linked removal and original-age preservation",
+      "syntheticReadFixtures": "Presentation filters, catalog failures, read-only controls, unknown occupancy and narrow-screen accessibility",
+      "initialRun": {
+        "command": "pnpm --filter @fk/web exec playwright test admin.spec.ts roles.spec.ts education-redesign.spec.ts education-redesign-mobile.spec.ts education-stages.spec.ts education-stages-mobile.spec.ts --output ../../.data/qa/education-stages-results-20261008",
+        "passed": 53,
+        "failed": 2,
+        "didNotRun": 1,
+        "total": 56,
+        "durationMinutes": 5.1,
+        "testOnlyCorrection": "Two exact text selectors failed because the age definition also contains the stage-range hint. Assertions now target the age definition and verify the hint separately; no production change was needed. Failed administrator trace teardown also timed out."
+      },
+      "targetedFinalRun": {
+        "command": "pnpm --filter @fk/web exec playwright test admin.spec.ts education-stages.spec.ts education-stages-mobile.spec.ts --grep 'first sign-in|education stages can|signing out|education-stages' --output ../../.data/qa/education-stages-final-results-20261008",
+        "passed": 12,
+        "failed": 0,
+        "durationSeconds": 54.4,
+        "freshGuardedE2EPrepare": true,
+        "covered": "All new stage cases plus mandatory administrator MFA setup and previously skipped sign-out. The 56 unique cases are the union of successful initial and final runs, not a single 56/56 run."
+      },
+      "catalogDraftGuards": {
+        "503": "Retains typed draft, disables save, inline retry restores it without any write",
+        "403": "Closes and clears pending draft; successful retry does not reopen it; explicit edit performs fresh real stage GET",
+        "actor": "Genuine administrator MFA session",
+        "readFailureFixturesOnly": true
+      },
+      "accessibility": "No serious or critical axe WCAG A/AA violations in checked catalog, filtered classes and permission-gated views; 320px/390px no horizontal overflow; light/dark mobile checks passed",
+      "screenshots": {
+        "directory": ".data/qa/education-stages",
+        "count": 9,
+        "visuallyReviewed": 9,
+        "data": "Synthetic educational DTOs or disposable E2E catalog/editor records"
+      }
+    }
+  },
+  "localPreview": {
+    "url": "http://localhost:3000/app/classes",
+    "database": "futurekid_preview_20261007",
+    "migration": "0143_education_stages",
+    "forwardMigrationApplied": true,
+    "primaryDatabase": "futurekid",
+    "primaryMigration": "0133_payroll_reversal_limits",
+    "primaryPreservedReadOnlyCheck": true,
+    "webStatus": 200,
+    "apiStatus": 200,
+    "workerStatus": 200
+  },
+  "limits": [
+    "Local verification does not establish staging or production release acceptance.",
+    "Institution defines stage age policy; seeded stage names have no inferred range.",
+    "Existing classes require explicit stage assignment when appropriate."
+  ]
+}

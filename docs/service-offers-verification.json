@@ -1,0 +1,183 @@
+{
+  "clientDate": "2026-10-25",
+  "timezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-25T04:47:47.400Z",
+  "status": "accepted locally",
+  "scope": "0D2 administrator group commercial price/payment/age/capacity configuration and approved references in0D1 request drafts; no seat allocation, issued charge or confirmed registration",
+  "tests": {
+    "database": {
+      "passed": 451,
+      "files": 34,
+      "scope": "full DB suite",
+      "newDomainCases": 5,
+      "newSchemaMirrorCases": 2
+    },
+    "api": {
+      "passed": 30,
+      "files": 3,
+      "scope": "targeted service-offers, service-requests and service-policies suites",
+      "newCases": 9,
+      "existingCases": 21,
+      "fullApiSuiteRerun": false
+    },
+    "shared": { "passed": 115, "files": 24, "scope": "full shared suite", "newCases": 4 },
+    "browser": {
+      "passed": 7,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "realApi": true,
+      "expandedExistingJourneys": 2,
+      "existingRoleJourneys": 5,
+      "viewports": [390, 320],
+      "screenshotReviewed": true,
+      "coverage": "Real administrator MFA, external learner and existing request draft regression, blank group-plan creation, incomplete submission rejection, real competing save with preserved local price and capacity, submitted/approved locking, full payment selected from approved installment plan, reference-linked disabled price fields, age/period evaluation, unchanged request and current plan while future approval exists; ungranted teacher denial without business API requests; five existing role journeys. Final rerun includes corrected linked-plan guidance and screenshots after transient toasts. No business-response mocks."
+    },
+    "typecheck": "8/8",
+    "lint": "8/8",
+    "build": "4/4"
+  },
+  "transition": {
+    "source": "futurekid_platform_20261024_0d_20261024134957",
+    "target": "futurekid_platform_20261025_0d_20261025043621",
+    "restored": "futurekid_restore_20261025_0d_20261025043621",
+    "sourceVersion": "0157",
+    "targetVersion": "0158",
+    "applied": ["0158_service_group_offers"],
+    "sourceUnchanged": true,
+    "baselineRestored": true,
+    "baselineRelations": 77,
+    "baselineRows": 1568,
+    "parity": {
+      "students": "60",
+      "learners": "60",
+      "nursery": "60",
+      "identity_mismatches": "0",
+      "missing_legacy_students": "0",
+      "nursery_mismatches": "0"
+    },
+    "migrationSha256": "05b84d389efde4bc40eb56a1f729a77853fe8cb94e01b7138fb56a5d72d706c4"
+  },
+  "runtime": {
+    "status": "passed",
+    "checkedAtUtc": "2026-10-25T04:47:46.287Z",
+    "readiness": [
+      { "url": "http://localhost:3000/login", "status": 200 },
+      { "url": "http://localhost:3000/api/health/ready", "status": 200 },
+      { "url": "http://127.0.0.1:4000/api/health/ready", "status": 200 },
+      { "url": "http://localhost:4100/health/ready", "status": 200 }
+    ],
+    "runtime": {
+      "database": "futurekid_platform_20261025_0d_20261025043621",
+      "version": "0158",
+      "runtime_connections": 2,
+      "previous_runtime_connections": 0
+    }
+  },
+  "diagnostics": {
+    "database": "Initial0158 SQL syntax and UPDATE privilege required by FOR UPDATE on an append-only head were corrected before clone rehearsal. Five targeted cases and full451/451 passed.0157 unchanged;0158 unchanged after clone rehearsal.",
+    "api": "Initial setup and13 existing cases returned503 while Redis was down; restarted the existing local configuration, then30/30 passed. No password or database reset on preview.",
+    "browser": "Initial6/7: the teacher test counted page navigation as a business API call. Restricted the listener to /api/services paths;7/7 passed. Visual review corrected already-linked plan guidance and waited for toast dismissal before screenshots. Its new text locator initially failed because the containing paragraph had a prefix; partial matching fixed the test and final7/7 passed. Never double-counted.",
+    "lint": "Changed one test locator declaration to const; no safety rule disabled.",
+    "build": "All4 build tasks passed with the existing Windows long-link-name warning in Next standalone output. No deployment package accepted."
+  },
+  "boundaries": [
+    "One immutable offer head per organization/group; versioned drafts, returned/submitted workflow, CAS serialization, complete explicit choices and current registration policy required before approval. Approved versions are immutable. No age, money, capacity or payment defaults.",
+    "Tenant RLS and composite references apply. Only super_admin with services.read reads/writes commercial configuration; request access still requires learner registry operations. No accountant, teacher, parent or learner grants added.",
+    "The effective plan is the latest currently dated approved version for its group, conditional on current policy rules, active service/group/branch and organization currency. Future versions do not hide the current one, including paginated historical reads. A later effective plan never silently rewrites a saved request snapshot.",
+    "Pinned request price, terms and schedule must exactly match the approved reference and offered payment mode. SQL derives snapshots and rejects tampering. Omitted offerVersionId preserves existing references for old clients; explicit null detaches to a free proposal.",
+    "Age uses completed calendar months at an explicit reference date with clamped month anniversaries; leap birthdays and before-birth evaluation are tested. Evaluation uses current date of birth; final enrollment must validate again.",
+    "Fixed-total proposals require the plan period for a positive period check; monthly dates must lie within its operating period. Mismatches can remain in a clearly evaluated draft and are not confirmation.",
+    "Capacity is configured only. No remaining-seat count, capacity consumption, enrollment acceptance, charge, collection, nursery admission, family portal resource or account is created. Request states remain draft/unreserved/not_issued.",
+    "Currency must equal the organization currency. Existing minor units and two-decimal UI convention remain; no conversion or new currency precision support. Monthly plans collect a full period amount, not installments of an unspecified term.",
+    "Full0D, C03/C04 and phase0 are not accepted. Learner/service ledger linkage, atomic seat allocation, actual agreement acceptance and confirmation, collection and family runtime linkage remain future work.",
+    "Source0157 and earlier databases/profiles retained; real user credentials unchanged. No new subagents, archive, commit, push or deployment. Transfer packaging stays stopped."
+  ],
+  "sourceHashes": {
+    "packages/shared/src/service-offers.ts": "f3b32134a590f1214f879d4934359225c673cc392e7312b04a83edb0f7554ae5",
+    "packages/shared/src/service-requests.ts": "077bf7d0c41cb4ed55729fe953bf59fe278f365d643114815f04ed5508ccca85",
+    "packages/shared/src/index.ts": "17dcabad723cb02aaebe0994a79764deb1585cf1d0d2056a3f2474cb63cf4cfb",
+    "packages/shared/test/service-offers.test.ts": "470601a2079e7fa9617abfe1d213fc7f022a4dbc777706e265c807bbc8716b69",
+    "packages/db/src/schema/service-offers.ts": "1957e0833a2fa346c11a33eee80e847775b922d2a569a8e6a7404f4ac979f8be",
+    "packages/db/src/schema/service-requests.ts": "8eb9ac88d0f56c3056b7e7c2af1abbf817eea415782f07f73e226d6f97cde2ff",
+    "packages/db/src/schema/index.ts": "e574ada864c4374d0bab18d3eb635e89e526b1161aec0e67062207b5a08622a5",
+    "packages/db/test/service-offers.test.ts": "50b3bbdb6107a50275376b6dba033faa8c2779a8f7b5b986a842e8189f1542ab",
+    "packages/db/test/structure.test.ts": "017a076b7b1293f66d1a1d7973366900d5eb34df5d7eea6eb1b8c9420aebcaa9",
+    "apps/api/src/modules/service-offers.ts": "f3e9c3ca4995702888a24d85b3a98efc02dddb95eb0528fe146cd3977420643f",
+    "apps/api/src/modules/service-requests.ts": "a137ca9fcc8d391ebfb186ec1b9e0ae05941b8405e012606d67672239e8c0e10",
+    "apps/api/src/modules/index.ts": "76320b258935828cbc51f3f9b5743e36d90aa2d4a013701d351beb7b6b47f300",
+    "apps/api/test/service-offers.test.ts": "85a4c8e3d6f63ce70f9fdf10296bf3c8e8b5391c4e4a0240e4e0f0f41eddcd6d",
+    "apps/web/src/app/(dashboard)/app/services/[id]/groups/[groupId]/offer/page.tsx": "fb9ae725151cc555ea587740246f52d5f0ff6b4d18dbf3ee0f61d4814dadfb0c",
+    "apps/web/src/app/(dashboard)/app/services/page.tsx": "b2435e22c793a3dc7c3243e9a021026709d346c2fa2017249a7834e4c7655b9c",
+    "apps/web/src/app/(dashboard)/app/learners/[id]/service-requests/page.tsx": "f01018c7637978d734bbaceecfdd1255612b0e09d1fff795ae0020d69a276cc0",
+    "apps/web/src/lib/errors.ts": "ebe401d8eb19860b9eefce4ca9617889550f33ce7fbcaee3c62165fea7a1bfc0",
+    "apps/web/e2e/service-offer-cases.ts": "7f7b8566957cb05bbf5ceb64caec82a70efd7f2b38941a40f28d92f1be1b965e",
+    "apps/web/e2e/service-requests.spec.ts": "e1fc20ce9c0308a56bdfc27daeb99889cbfe05bd6d8adf3e0ed4b982ecfcc0e4",
+    "tools/qa/learner-identity-rehearsal.mts": "5574c2659286246aa7e6117c42bc02e3cf76fb898fb8978240ddfa2fac6ffd4c",
+    "tools/dev-setup/select-learner-preview.mjs": "d82212e829da513c56dbb3f6c779bc19c9f8a072a42d15be0f04e66111f2386b",
+    "packages/db/migrations/0158_service_group_offers.sql": "05b84d389efde4bc40eb56a1f729a77853fe8cb94e01b7138fb56a5d72d706c4",
+    "docs/service-offers-implementation.md": "bcf74f84c677a18a09a9408b8d56b9eb4b4c0eb8f21257f7e2d6bc6d6e4c83bc",
+    "docs/platform-development-execution.md": "74f69641b5291cb4a71ff27270e918af18cad788d16da1a25ce80a43c670fb9a",
+    "docs/development-roadmap.md": "a4fd7a83932909c0f320d7363865e7219446a63ebf7dcd93bca6613a58318578",
+    "docs/subagent-register.md": "072ff425e489ba106e0271dae35a17fd263949a0df7b13c8207720e1062e672d",
+    "docs/runbooks/local-development.md": "60b835c6028e511c104ac5cf1c792840749b79073492283e78f8f7c31ff4da90"
+  },
+  "evidence": {
+    "db.json": {
+      "path": ".data/qa/service-offers-20261025/db.json",
+      "sha256": "f6d6cda003c9f6ce1b7ef8dfe6372f43e902dddfc4857ac0bf956ea270ad0638"
+    },
+    "api-targeted.json": {
+      "path": ".data/qa/service-offers-20261025/api-targeted.json",
+      "sha256": "10ebf19953469ae7d84b4d326d6c720ac81b63e577c0ba4c889b2604f55339b4"
+    },
+    "shared.json": {
+      "path": ".data/qa/service-offers-20261025/shared.json",
+      "sha256": "77909730a6729ba8e2f36f1ec8d6328eeaad10d417d4d2424bdd3587841cbb70"
+    },
+    "web.json": {
+      "path": ".data/qa/service-offers-20261025/web.json",
+      "sha256": "bab885a3025b86cee26a31fd5f97eb0304e47c918ebfdc9b4f049c42eedc05e0"
+    },
+    "typecheck.log": {
+      "path": ".data/qa/service-offers-20261025/typecheck.log",
+      "sha256": "d1aeb0ce70e9136cf1eb47efeba66076ee23bb01a3d18128c21cca49eec1ae27"
+    },
+    "lint.log": {
+      "path": ".data/qa/service-offers-20261025/lint.log",
+      "sha256": "54fb25764ddb9ee4b7d25e69defe510980c1584b9043bbc2ac8d23d0db34e7f7"
+    },
+    "build.log": {
+      "path": ".data/qa/service-offers-20261025/build.log",
+      "sha256": "c290bfe97ba7b6c0c12b86a680aa458c724feec643ba446af54d9bebfeb0caf8"
+    },
+    "format.log": {
+      "path": ".data/qa/service-offers-20261025/format.log",
+      "sha256": "34ddaa00fc27ef7c04bb5f26ab8e06a8f13ecb9fdaf66bdd260ad70b3bae0b36"
+    },
+    "diff-check.log": {
+      "path": ".data/qa/service-offers-20261025/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "e2e-prepare.log": {
+      "path": ".data/qa/service-offers-20261025/e2e-prepare.log",
+      "sha256": "9a89d6228603ddaa922eda7a1647e9e8cac3097d551299dc398dbdfb8112e0ea"
+    },
+    "service-offer-320.png": {
+      "path": ".data/qa/service-offers-20261025/service-offer-320.png",
+      "sha256": "52ec3babbbc6e5dae354ec457736f74bfd5691a19f2baa06e3b507d67f57562b"
+    },
+    "service-offer-request-320.png": {
+      "path": ".data/qa/service-offers-20261025/service-offer-request-320.png",
+      "sha256": "401f772c7a4105b0dbe26c65ce9fe75cb15474112a546b29f3b002271e708162"
+    },
+    "clone-rehearsal.json": {
+      "path": ".data/qa/service-offers-20261025/clone-rehearsal.json",
+      "sha256": "68a48aa2a797846ca4f8135f6619b9b154d978b61a02b3419f1f6034dc348d73"
+    },
+    "local-readiness.json": {
+      "path": ".data/qa/service-offers-20261025/local-readiness.json",
+      "sha256": "01968f408f967579ef38951aec466ac660e4d9e9beb296fa4c666e227ba0ec2d"
+    }
+  }
+}

@@ -1,0 +1,201 @@
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 32rem;
+  aspect-ratio: 85.6 / 53.98;
+  container-type: inline-size;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  border-radius: 3% / 4.8%;
+  background: #fff;
+  color: #16233f;
+  text-align: right;
+  box-shadow: 0 8px 24px rgb(22 35 63 / 8%);
+}
+
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 19%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4.2%;
+  border-bottom: 0.8cqw solid #ff7d43;
+  background: #16233f;
+  color: #fff;
+}
+
+.brand {
+  font-size: 4.1cqw;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin-top: 0.3cqw;
+  font-size: 2.2cqw;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.logo {
+  width: 12%;
+  height: 88%;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.body {
+  position: absolute;
+  inset: 23% 4.2% 8%;
+  display: grid;
+  grid-template-columns: 25% minmax(0, 1fr);
+  gap: 4%;
+  align-items: start;
+}
+
+.portrait {
+  height: 88%;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  border: 0.35cqw solid #dce1e9;
+  border-radius: 1.8cqw;
+  background: #f2f4f7;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.emptyPhoto {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2cqw;
+  font-size: 2.7cqw;
+  color: #55647d;
+}
+
+.emptyPhoto svg {
+  width: 10cqw;
+  height: 10cqw;
+}
+
+.identity {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2cqw;
+}
+
+.name {
+  margin: 0;
+  font-size: 4.1cqw;
+  font-weight: 800;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.longName {
+  font-size: 3.4cqw;
+}
+
+.details {
+  display: grid;
+  min-height: 0;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) 43%;
+  align-items: start;
+  gap: 5%;
+}
+
+.fields {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  flex-direction: column;
+  gap: 1.2cqw;
+  font-size: 3cqw;
+  line-height: 1.45;
+}
+
+.fields dt {
+  display: inline;
+  font-size: 2.2cqw;
+  line-height: 1.35;
+  color: #52627b;
+}
+
+.fields dd {
+  display: inline;
+  margin: 0 0.7cqw 0 0;
+  font-size: 3cqw;
+  font-weight: 650;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.longDetails,
+.longDetails dd {
+  font-size: 2.45cqw;
+}
+
+.qr {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background: #fff;
+  object-fit: contain;
+}
+
+.emptyQr {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px dashed #cbd5e1;
+  border-radius: 1.5cqw;
+  padding: 2cqw;
+  font-size: 2.5cqw;
+  text-align: center;
+  color: #52627b;
+}
+
+.footer {
+  position: absolute;
+  inset: auto 4.2% 2.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 2.05cqw;
+  line-height: 1;
+  color: #52627b;
+}
+
+.footer span:last-child {
+  color: #16233f;
+  letter-spacing: 0.12em;
+}
+
+@media print {
+  .card {
+    width: 85.6mm !important;
+    height: 53.98mm !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    border-radius: 3mm !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

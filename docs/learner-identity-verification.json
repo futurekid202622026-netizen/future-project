@@ -1,0 +1,172 @@
+{
+  "clientDate": "2026-10-13",
+  "clientTimezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-13T15:16:45.667Z",
+  "scope": "0B canonical identity and independent learner creation; existing nursery compatibility",
+  "status": "accepted locally for this subset",
+  "fullBatch0Complete": false,
+  "migration": {
+    "version": "0147",
+    "sha256": "f6d3d79c4538d9806e4e798967d128f08953c87fff5bc2239480e6f7c00a4374"
+  },
+  "tests": {
+    "database": {
+      "passed": 341,
+      "total": 341,
+      "newIdentityCases": 21,
+      "files": 24,
+      "report": ".data/qa/learner-identity-20261013/db-tests.json",
+      "reportSha256": "8643ca2a21a4112d4a2f19becd4f70f03b0c203927b7be55776adfee2c285b41"
+    },
+    "api": {
+      "passed": 420,
+      "total": 420,
+      "pending": 0,
+      "newIdentityCases": 18,
+      "files": 38,
+      "execution": "root, maxWorkers=1, hookTimeout=30000; original assertion/test limits retained",
+      "report": ".data/qa/learner-identity-20261013/api-tests.json",
+      "reportSha256": "b7257ccae0541b55f90c2c3f688beac6ce28482bff66f6b073657a4b99d20909"
+    },
+    "shared": {
+      "passed": 75,
+      "total": 75,
+      "newIdentityCases": 8,
+      "executedBy": "learner_api_resume",
+      "rootReviewed": true
+    },
+    "browser": {
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "desktop": 13,
+      "mobile": 4,
+      "widths": [320, 390],
+      "themes": ["light", "dark"],
+      "engine": "installed Microsoft Edge",
+      "accessibility": "axe checks and horizontal overflow assertions",
+      "representation": "real teacher authentication; mocked actor/identity/branch HTTP responses for UI scenarios; no real canonical browser CRUD claim",
+      "report": ".data/qa/learner-identity-20261013/web-tests.json",
+      "reportSha256": "8f4da49c6d8634c98950d0cb6bfbf1f275a93371b68661342435aaa90685c6f4",
+      "screenshots": ".data/qa/learner-identity-ui",
+      "visuallyReviewed": ["learners-desktop.png", "learner-profile-320-dark.png"]
+    },
+    "transferSynthetic": {
+      "passed": 8,
+      "total": 8,
+      "execution": "root; temporary files allowed by sandbox escalation"
+    }
+  },
+  "checks": {
+    "typecheck": {
+      "successfulTasks": 8,
+      "total": 8
+    },
+    "lint": {
+      "successfulTasks": 8,
+      "total": 8
+    },
+    "build": {
+      "successfulTasks": 4,
+      "total": 4,
+      "exitCode": 0,
+      "limitation": "Windows long standalone symlink IO warning; production standalone packaging not certified"
+    },
+    "formatting": "owned source/tests and updated docs passed focused Prettier",
+    "trackedDiffWhitespace": "passed"
+  },
+  "migrationRehearsal": {
+    "source": "futurekid_preview_20261007",
+    "migratedClone": "futurekid_platform_20261013_0b_20261013062320",
+    "baselineRestoreClone": "futurekid_restore_20261013_0b_20261013062320",
+    "applied": ["0146_learner_foundation_snapshot", "0147_learner_identity"],
+    "sourceUnchanged": true,
+    "fullBaselineRestore": true,
+    "originalRelations": 57,
+    "originalRows": 1397,
+    "parity": {
+      "students": "60",
+      "learners": "60",
+      "nursery": "60",
+      "identity_mismatches": "0",
+      "nursery_mismatches": "0"
+    },
+    "reportSha256": "5983149afb51425f8cbd450aeec6bd009a1e87e704c9b4814b937f7d136a0d66",
+    "guardReview": "local protocol/authority only, no query/hash; actual database name checked; inherited PG overrides scrubbed",
+    "limitations": [
+      "Public relation row hashes including invoice balances; schema_migrations excluded",
+      "No independent equality proof for full ACL/RLS/catalog definitions or physical partition placement",
+      "No clone login or decryption verification; fixture APIs cover encryption behavior on isolated test data"
+    ],
+    "existingDatabasesReset": false,
+    "originalDatabase": {
+      "name": "futurekid",
+      "recordedVersion": "0133"
+    },
+    "previousPreview": {
+      "name": "futurekid_preview_20261007",
+      "recordedVersion": "0145"
+    },
+    "newCloneVersion": "0147",
+    "allRehearsalDatabasesRetained": true
+  },
+  "localPreview": {
+    "database": "futurekid_platform_20261013_0b_20261013062320",
+    "servicesReady": [
+      {
+        "Endpoint": "http://localhost:3000/api/health/ready",
+        "Status": 200
+      },
+      {
+        "Endpoint": "http://127.0.0.1:4000/api/health/ready",
+        "Status": 200
+      },
+      {
+        "Endpoint": "http://localhost:4100/health/ready",
+        "Status": 200
+      },
+      {
+        "Endpoint": "http://localhost:3000/login",
+        "Status": 200
+      }
+    ],
+    "selectedWithOriginalProfileBackup": true,
+    "newRedisNamespace": true,
+    "modifiedOriginalDatabase": false
+  },
+  "diagnosticsResolved": [
+    "DB rehearsal setup retained student bridge policies; test-only cleanup corrected, migration checksum unchanged",
+    "Initial API/browser attempt lacked Redis; local service restarted and acceptance rerun",
+    "Concurrent full API and Next build hit fixture and heavy-report timeouts; final full API ran serially",
+    "Receipt test used null actor and correctly saw zero private receipts; corrected test actor context",
+    "Browser required-field/branch selectors and immediate reload were incorrect; fixtures corrected",
+    "Preview Redis prefix initially exceeded existing 40-character bound; stable short digest used and readiness confirmed",
+    "Synthetic transfer tests initially lacked temporary-directory access; passed with authorized escalation"
+  ],
+  "peerReview": {
+    "databaseImplementation": "learner_db_resume",
+    "apiSharedImplementation": "learner_api_resume",
+    "uiImplementation": "learner_ui_resume",
+    "independentApiSharedUiReview": "learner_db_resume",
+    "cloneAndSelectorReview": "learner_rehearsal_review",
+    "outstandingMaterialFindings": []
+  },
+  "followUp": {
+    "implementation": "learner-nursery-admission-implementation.md",
+    "verification": "learner-nursery-admission-verification.json",
+    "note": "This report preserves the first identity subset acceptance; following remaining items describe that historical moment."
+  },
+  "remainingAtAcceptance": [
+    "Link an existing independent learner to a new nursery admission without duplicate identity",
+    "0C family rights with effective dates, service scopes, staff assignments and policy versions",
+    "0D service enrollment, immutable agreement, capacity and payment state separation",
+    "Full batch 0 acceptance and production environment validation"
+  ],
+  "transfer": {
+    "required": true,
+    "sourceFrozenAfterAcceptance": true,
+    "verificationLocation": "E:/future-kid-main/transfer-2026-10-09/VERIFICATION.json",
+    "note": "Archive checksum belongs to external finalization report; not embedded into the source archive itself"
+  }
+}

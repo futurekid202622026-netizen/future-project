@@ -1,0 +1,252 @@
+{
+  "clientDate": "2026-10-31",
+  "timezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-30T22:16:51.112Z",
+  "feature": "NOTIFY-01 phase1",
+  "status": "accepted locally",
+  "migration": "0165",
+  "tests": {
+    "db-full": { "passed": 546, "failed": 0, "files": 41, "scope": "Full suite." },
+    "api": {
+      "passed": 65,
+      "failed": 0,
+      "files": 6,
+      "scope": "Targeted six files; not the full API suite."
+    },
+    "worker": { "passed": 20, "failed": 0, "files": 6, "scope": "Full suite." },
+    "shared": { "passed": 140, "failed": 0, "files": 30, "scope": "Full suite." },
+    "webNode": { "passed": 25, "failed": 0, "newCases": 0 },
+    "browser": {
+      "passed": 8,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "realApiCases": 6,
+      "httpFixtureCases": 2,
+      "newCases": 3,
+      "screenshotsReviewed": 6,
+      "dispatcher": "Real worker dispatcher invoked by the guarded E2E harness; actual worker startup lifecycle tested separately."
+    },
+    "typecheck": "8/8",
+    "lint": "8/8",
+    "build": "4/4",
+    "buildDirectory": ".next-verify"
+  },
+  "rehearsal": {
+    "source": "futurekid_platform_20261030_0c_20261030200739",
+    "target": "futurekid_platform_20261030_0c_20261030214846",
+    "restored": "futurekid_restore_20261030_0c_20261030214846",
+    "baselineRelations": 87,
+    "baselineRows": 1775,
+    "parity": {
+      "students": "60",
+      "learners": "61",
+      "nursery": "60",
+      "identity_mismatches": "0",
+      "missing_legacy_students": "0",
+      "nursery_mismatches": "0"
+    },
+    "ledgerParity": {
+      "invoices": "60",
+      "invoice_links": "60",
+      "payments": "40",
+      "payment_links": "40",
+      "invoice_context_mismatches": "0",
+      "payment_context_mismatches": "0"
+    },
+    "sourceUnchanged": true,
+    "baselineRestored": true,
+    "noInitialRecipientsSettingsOrAlerts": true
+  },
+  "runtime": {
+    "status": "passed",
+    "checkedAtUtc": "2026-10-30T22:03:40.716Z",
+    "readiness": [
+      { "url": "http://localhost:3000/login", "status": 200 },
+      { "url": "http://localhost:3000/api/health/ready", "status": 200 },
+      { "url": "http://127.0.0.1:4000/api/health/ready", "status": 200 },
+      { "url": "http://localhost:4100/health/ready", "status": 200 }
+    ],
+    "runtime": {
+      "database": "futurekid_platform_20261030_0c_20261030214846",
+      "version": "0165",
+      "runtime_connections": 2,
+      "previous_runtime_connections": 0
+    },
+    "notificationOrganizationsConfigured": 1
+  },
+  "invariants": [
+    "Explicit one-guardian billing consent, current relationship/account; raw finance APIs and identity remain closed and reserved family finance=false unchanged.",
+    "Nursery and independent-service invoice projections validated; ending the independent family link hides them.",
+    "Commit-coupled reference-only events, no external channel dependency; idempotent scoped recipients and retryable transactional dispatch.",
+    "Published nursery homework only, current educational rights, assignment occurrence supersession and reminder-head binding prevent republish/A-to-B-to-A resurrection.",
+    "Global reminder schedules begin disabled, stop pending/current reminders when disabled, recheck balances/source dates; personal opt-outs do not grant access.",
+    "Actual administrator configuration/read checks, revision conflicts, owner-only projections with fixed search_path and private helper ACLs.",
+    "No historical migration fanout, implicit primary guardian selection, password/MFA reset, external messages, transfer staging/ZIP, commit, push or deployment.",
+    "Direct request links ignore a previous closed/kind filter and provide an explicit return to all enquiries; final real browser journey covers this."
+  ],
+  "diagnostics": [
+    "Initial SQL-state tests accidentally passed a function rather than a Promise to the shared assertion helper; corrected before acceptance.",
+    "Initial API run62/65 exposed a missing required enrollment field in test fixture; completed fixture then65/65 passed.",
+    "Final homework-reminder probe found an ambiguous PL/pgSQL e alias; renamed and full546 passed.",
+    "Earlier successful browser runs were repeated for final supersession/privacy and mobile-header changes; unique8counted once.",
+    "A redundant PowerShell DateTime.Parse guard produced nonterminating conversion errors after the three preview command lines and start times were independently verified. The intended processes were stopped, typed DateTime conversion validated, then final ports/database-connections and full fingerprints were checked before selection.",
+    "Existing Redis5 minimum-version and Windows standalone long-link warnings remain.",
+    "Final request-link UI adjustment reran the same8 browser cases and lint/build/typecheck successfully. Repeated cases are counted once."
+  ],
+  "remaining": [
+    "Payment/receipt, meetings, registrations, announcements, attendance, reports, staff assignments and escalation events",
+    "External channels, provider delivery states, quiet hours and digests/grouping",
+    "Course education-resource rights and homework submission workflows",
+    "Remaining platform0D/phase0 work"
+  ],
+  "evidence": {
+    "db-full.json": {
+      "path": ".data/qa/notification-center-20261030/db-full.json",
+      "sha256": "2664961b593e1e81e4107dd847c4196280c6cfc74081ac9b727d35aa594ee246"
+    },
+    "db-full.log": {
+      "path": ".data/qa/notification-center-20261030/db-full.log",
+      "sha256": "9593022a37687b207fa732543b14b70018a9c927250add8d329e12d149ffeb0c"
+    },
+    "api.json": {
+      "path": ".data/qa/notification-center-20261030/api.json",
+      "sha256": "084772ec80c6d2f52cc3e8885b0378cf39d67660c757b6d8dbe6bb51d46f38bb"
+    },
+    "api.log": {
+      "path": ".data/qa/notification-center-20261030/api.log",
+      "sha256": "08c0ce6737b3ad4a1690fd1a73215b5974323c7caae2b0d62939e06497fe8b8e"
+    },
+    "worker.json": {
+      "path": ".data/qa/notification-center-20261030/worker.json",
+      "sha256": "e09e9e0671b4baed57b2b06740682db5701e0c0a08374f71a5c450c5d9ca1717"
+    },
+    "worker.log": {
+      "path": ".data/qa/notification-center-20261030/worker.log",
+      "sha256": "1232107e4d1689cc6c8408c6a489b91bb30e4f7039f6419d341f6e99b8dc9bcd"
+    },
+    "shared.json": {
+      "path": ".data/qa/notification-center-20261030/shared.json",
+      "sha256": "c84e0f24c49bb9f284b2d164cb1b6749ea292ae141b43ed2bc4f0a5395851bab"
+    },
+    "browser.json": {
+      "path": ".data/qa/notification-center-20261030/browser.json",
+      "sha256": "b822e0bf150bbab20a5dd57daf63bd649072334744069fe9f784faa740817e5a"
+    },
+    "browser.log": {
+      "path": ".data/qa/notification-center-20261030/browser.log",
+      "sha256": "2e57293eddfb9dbc83bb018584ee9b9a69289d9f9a870f8abddec960434f0ed4"
+    },
+    "e2e-prepare.log": {
+      "path": ".data/qa/notification-center-20261030/e2e-prepare.log",
+      "sha256": "9a89d6228603ddaa922eda7a1647e9e8cac3097d551299dc398dbdfb8112e0ea"
+    },
+    "typecheck.log": {
+      "path": ".data/qa/notification-center-20261030/typecheck.log",
+      "sha256": "bde58ac80063ec0c475f0e79b64ac3e05e9afd3784e98c086f5d53f62bb11946"
+    },
+    "lint.log": {
+      "path": ".data/qa/notification-center-20261030/lint.log",
+      "sha256": "57604d6e56ffe5aaa9c35c41866dac69cf9a8f45ab50b9f9bd668a8433da6cc5"
+    },
+    "build.log": {
+      "path": ".data/qa/notification-center-20261030/build.log",
+      "sha256": "cf7140d91fbefabf49296062c4495bdee197f0e5939888827e3094514cf0fc3f"
+    },
+    "web-node.log": {
+      "path": ".data/qa/notification-center-20261030/web-node.log",
+      "sha256": "a08644b5feb92826a383199b46c79e783f58f0c5312a5211639568a895f7217d"
+    },
+    "runtime-check.mjs": {
+      "path": ".data/qa/notification-center-20261030/runtime-check.mjs",
+      "sha256": "45aadecee987e3313ec139c691dfc7ebdacaecdd19e958e9b7e92ec86aff60a7"
+    },
+    "clone-rehearsal.json": {
+      "path": ".data/qa/notification-center-20261030/clone-rehearsal.json",
+      "sha256": "775c51eb5af2f7e5e50ea0d3ef25d2b37b514811d363388e75fa1343c85822ef"
+    },
+    "preselection.json": {
+      "path": ".data/qa/notification-center-20261030/preselection.json",
+      "sha256": "2105c2b7bbad45b1e5a8ead308dfd1dcd0f72e5d997d70c8ed6d3d1ade446692"
+    },
+    "local-readiness.json": {
+      "path": ".data/qa/notification-center-20261030/local-readiness.json",
+      "sha256": "d5f6371fb6c6c8a6e960d4bee61fa3323a7baede55db9886a00c128a5c2cf455"
+    },
+    "preview-processes.json": {
+      "path": ".data/qa/notification-center-20261030/preview-processes.json",
+      "sha256": "ade8c057192d88005284beeaa2a0f0b8c3e17a4453b48baf204213a44480e1b0"
+    },
+    "notification-bell-320.png": {
+      "path": ".data/qa/notification-center-20261030/notification-bell-320.png",
+      "sha256": "bf67e6107d2d7a108e30b1b56fa354d0481405658239f82046acb4ebb0461bbf"
+    },
+    "notification-homework-320.png": {
+      "path": ".data/qa/notification-center-20261030/notification-homework-320.png",
+      "sha256": "bc37a0d29d81a246faca675a6530683a690a4054a0aa78ac4f49957f4a172ee9"
+    },
+    "notification-billing-contact-320.png": {
+      "path": ".data/qa/notification-center-20261030/notification-billing-contact-320.png",
+      "sha256": "5b6e3e92823d41b9e4bdc86603ec45aa2e8038861b2e93ca354ba5af8b2e0be1"
+    },
+    "notification-billing-320.png": {
+      "path": ".data/qa/notification-center-20261030/notification-billing-320.png",
+      "sha256": "84b061369920f8d44045a0c7a017d3f6e9ba5ad0d8b96d612ce5f77db8b672b1"
+    },
+    "notification-fixture-light-320.png": {
+      "path": ".data/qa/notification-center-20261030/notification-fixture-light-320.png",
+      "sha256": "a2c6e7a0ce5c9447435c68e5115034cf151afc5fd76f0275307feac2527375ee"
+    },
+    "notification-fixture-dark-320.png": {
+      "path": ".data/qa/notification-center-20261030/notification-fixture-dark-320.png",
+      "sha256": "78cb930121c2d49807f76c8b1a0dc9239e1588b5107c6091549546091c9cc680"
+    }
+  },
+  "sourceHashes": {
+    "packages/shared/src/notification-center.ts": "28d2d7bcabe9d34aed080596e7122118d96eba0ef97887a4156683e093c15111",
+    "packages/shared/src/index.ts": "4abbd21fc543481da02ebcb9989b5c21292d2510865b29c70160d10b5831040b",
+    "packages/shared/src/site.ts": "7bcec57e347c75c8910ea28ee6bc71e2bd910bf2906d8980bb57564af4db676d",
+    "packages/shared/test/notification-center.test.ts": "dfa7592601060a8f81bb93c79bad548aefa8d45c9f492c88046582adcb368f0c",
+    "packages/db/src/schema/notification-center.ts": "690b971cf3da0a33dffb59adaa931e1b989c93cfddd4ce8ee166f91a1f8f71bb",
+    "packages/db/src/schema/index.ts": "f6555ce5420c66e8325f75da5847d0b2dbc1366f528b50ce03a4bb04e27e3d48",
+    "packages/db/test/notification-center.test.ts": "590f68aa549159a0850c9acb71b0672c6f8c93c946ee660993595674e311f6d7",
+    "packages/db/test/structure.test.ts": "941fe0ae0f5b0745f03bb41f6498b0fc088797aa84b037d68b07541e7f17ec19",
+    "apps/api/src/modules/notification-center.ts": "a8046a4454cbc83e68473650ef50b71c867fffd5c680fc56de28967e4dd51295",
+    "apps/api/src/modules/index.ts": "77936b1456f419047a6c0a9096f0961c20e863a8b0314bd315b0ca685eff5ee5",
+    "apps/api/src/modules/site.ts": "8f41b37150f718fa87786a6949c8c06d8c774e136629690d163309c18cc069c8",
+    "apps/api/test/notification-center.test.ts": "55d9ee457eedce20881465f1fd341ffbf4c1ffa477f62034c17cf574fae4b0a0",
+    "apps/worker/src/in-app-notifications.ts": "c495036f27c664dfbd4b3d0ba7d5f653ae7ac7840e9835bdd33a2e9501e95768",
+    "apps/worker/src/worker.ts": "c4d8c1ad5cf8001738a0be9d02e0a664527c86327b1941d90f78a268bff43cb4",
+    "apps/worker/src/main.ts": "eeba0f9dc747bb88c3e722b6846844d37d07139737d35b015de35b1e902cf25b",
+    "apps/worker/src/config.ts": "539f0321079ec564cbb93c25a03a447be044c02fec381ccede358eefd8651ae3",
+    "apps/worker/test/in-app-notifications.test.ts": "e6ca96426026d83cd73623858c5feed9bf898d4fecbeebcdf7e876413e5261a1",
+    "apps/worker/test/config.test.ts": "9439b70207457dfaee2083895dec1a4f09c0ef6e507efc4d1424e0cecf7d92ad",
+    "apps/web/src/components/notification-center.tsx": "9222f867cfb9984a99d54d847b8cea20c9ef6a132e92e1946c48901526f0fbce",
+    "apps/web/src/components/billing-notification-contact.tsx": "f19104dea1ad0deb3c64379487700c9e478157f3c56a602e15f688de7339f902",
+    "apps/web/src/components/app-shell.tsx": "57125c5a14a4e4212db1d16dd5d3e3bea24f4245622671f71d2b99a4a057476e",
+    "apps/web/src/app/(portal)/portal/layout.tsx": "1fed21ee110b62557af0201dde1e983d184d56bc2a22138fc02f91be19a45497",
+    "apps/web/src/app/(portal)/portal/notifications/page.tsx": "24d48dd4b9a7d9d05cb81ba22fe0430f31900b7033c8ca5d49dbe42ed788e961",
+    "apps/web/src/app/(portal)/portal/children/[id]/page.tsx": "7cd1d8c30f93934c0150961884c211745c5f31fcfb52944742b3495cb06e7d3c",
+    "apps/web/src/app/(dashboard)/app/notifications/page.tsx": "24d48dd4b9a7d9d05cb81ba22fe0430f31900b7033c8ca5d49dbe42ed788e961",
+    "apps/web/src/app/(dashboard)/app/enquiries/page.tsx": "3d09f6dbfab2db1bd89d3053af258a4bffad9719f8d25225c718c28b190caae1",
+    "apps/web/src/app/(dashboard)/app/learners/[id]/page.tsx": "4b43f890701e8c5068a9858aa160bbe08235284b774caa7dd814d5febf45dae6",
+    "apps/web/src/app/(dashboard)/app/students/[id]/page.tsx": "07707537155ab8b8364997d5a1280a8dd8dfa21008b8cdd06efdb4c5007a48a1",
+    "apps/web/e2e/notification-center.spec.ts": "f4d2ba29f61f39211708749a16230e480340a0355c98f0f717af5b5f1fbd7c72",
+    "apps/web/e2e/notification-center-ui.spec.ts": "3e2e93277b87194dd2f73ca43ead80de8d79fd0b04d31c9de1f26a6a782f12a4",
+    "tools/qa/learner-identity-rehearsal.mts": "53073d245f35524e4f472dc49ddfeed65a0ed526300e60a0df1185f0bd0a47c7",
+    "tools/dev-setup/select-learner-preview.mjs": "4afa0f13746fc13c2d28c3e7d5e466137f3ab0400660da40f74c6d2630233aa1",
+    "packages/db/test/service-invoices.test.ts": "9548b5d2154bdc1c2de148bbd1e4d44207dce7ec2a5d2b29f5e07a4ba2d67ed3",
+    "packages/db/migrations/0165_notification_center.sql": "7aca06aaa5a4633d3c62fa8402043f22246ea3adb2443458612f42c4abca873b",
+    "docs/notification-center-implementation.md": "5c32d376048d84f89e3af5c6c27046c24662a777528bb9481aa29493e6725444",
+    "docs/notifications-development-plan.md": "0ab2ab451225e8a1d057b193ec46f83f9e5cdbe5670428a4bc5d5250d644a08e",
+    "docs/platform-development-execution.md": "9884d490fa6bf120f199685230a722db0de8b066714c2f807825f33f45d69ceb",
+    "docs/development-roadmap.md": "ac23476ae5a2314ef0b09e55c15bc6addf380e435a9e494dbcff2b1a49c95d21",
+    "docs/subagent-register.md": "4b7b75605f958b8721c0794ac9c96a53cff899ace3fc1e4fbd8d78c5c0af6575",
+    "docs/runbooks/notifications.md": "dfd03d8f1952097ba5f7aa5c7ef0e7ea3374708de9f131bf4030def6d5b37e71",
+    "docs/runbooks/local-development.md": "25cffb2b4e1b54d10fa39579f5e7a835f14b96bf8f4f7fc7c5855e4a72bec145",
+    "docs/DECISIONS.md": "dee75c5808dcf620115ac6aa9f48356c5ff68a6ce6986b45acb64e7900933c52"
+  },
+  "implementationStartedOn": "2026-10-30",
+  "acceptedOn": "2026-10-31",
+  "folderDateMeaning": "Implementation start; local selection first occurred30October, final documentation/readiness audit completed31October Cairo."
+}

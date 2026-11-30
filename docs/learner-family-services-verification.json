@@ -1,0 +1,193 @@
+{
+  "clientDate": "2026-10-24",
+  "startedClientDate": "2026-10-23",
+  "timezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-24T01:32:10.869Z",
+  "status": "accepted locally",
+  "scope": "0C5 configuration foundation: independent learner/guardian links and complete dated service/branch rights snapshots; no course runtime authorization yet",
+  "tests": {
+    "database": {
+      "passed": 426,
+      "files": 30,
+      "scope": "full DB suite",
+      "newDomainCases": 4,
+      "newSchemaMirrorCases": 2
+    },
+    "api": {
+      "passed": 40,
+      "files": 3,
+      "scope": "targeted learner family, existing guardian nursery rights and learner identity suites",
+      "newCases": 8,
+      "existingCases": 32,
+      "fullApiSuiteRerun": false
+    },
+    "shared": {
+      "passed": 100,
+      "files": 21,
+      "scope": "full shared suite",
+      "newCases": 3
+    },
+    "browser": {
+      "passed": 7,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "realApi": true,
+      "newJourneys": 2,
+      "existingRoleJourneys": 5,
+      "viewports": [390, 320],
+      "screenshotReviewed": true,
+      "coverage": "Real administrator MFA and HTTP writes; contact creation with no account, external learner link and explicit rights, actual concurrent save conflict with local draft recovery, immutable previous snapshot and revocation with no nursery enrollment; teacher denial without private HTTP requests; five existing teacher, accountant and family journeys"
+    },
+    "typecheck": "8/8",
+    "lint": "8/8",
+    "build": "4/4"
+  },
+  "transition": {
+    "source": "futurekid_platform_20261023_0c_20261023130823",
+    "target": "futurekid_platform_20261023_0c_20261023183901",
+    "restored": "futurekid_restore_20261023_0c_20261023183901",
+    "sourceVersion": "0153",
+    "targetVersion": "0154",
+    "applied": ["0154_learner_family_services"],
+    "sourceUnchanged": true,
+    "baselineRestored": true,
+    "baselineRelations": 71,
+    "baselineRows": 1568,
+    "parity": {
+      "students": "60",
+      "learners": "60",
+      "nursery": "60",
+      "identity_mismatches": "0",
+      "missing_legacy_students": "0",
+      "nursery_mismatches": "0"
+    },
+    "migrationSha256": "24d8d709d620598a2fe8bb15178bcbaad7d48937de46b8f4d7efcf17f0c6fdba"
+  },
+  "runtime": {
+    "status": "passed",
+    "checkedAtUtc": "2026-10-24T01:29:33.226Z",
+    "readiness": [
+      {
+        "url": "http://localhost:3000/login",
+        "status": 200
+      },
+      {
+        "url": "http://localhost:3000/api/health/ready",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:4000/api/health/ready",
+        "status": 200
+      },
+      {
+        "url": "http://localhost:4100/health/ready",
+        "status": 200
+      }
+    ],
+    "runtime": {
+      "database": "futurekid_platform_20261023_0c_20261023183901",
+      "version": "0154",
+      "runtime_connections": 2,
+      "previous_runtime_connections": 0
+    }
+  },
+  "diagnostics": {
+    "api": "Initial21-case targeted run20/21: incorrect fixture service UUID and expected validation status. Corrected tests; final targeted40/40 includes8 new cases and32 existing cases. Contract errors remain400; database domain check failures422. Oversized history cursor is rejected before PostgreSQL.",
+    "shared": "Restricted initial run could not read Vitest temporary SSR files; final approved execution100/100.",
+    "browser": "Initial6/7: exact label locator on a required field. Corrected locators, preserved original120s journey timeout, then final7/7 on fresh E2E data with no business-response mocks. History pagination is tied to the latest server revision while the local draft stays independent.",
+    "build": "All4 tasks succeeded; Turbo retained the Windows long-link-name IO warning inside Next standalone output. No deployment or standalone package acceptance is implied."
+  },
+  "boundaries": [
+    "Configuration only. Service enrollment0D and course resources do not yet exist. These snapshots must be combined with an actual registration and current account authority before any future read, write, file or export access.",
+    "Only super_admin manages contacts and independent links; all new tables are tenant-bound and administrator-only under forced RLS.",
+    "No automatic link from name or phone, no contact overwrite when choosing an existing guardian, and no automatic parent account or invitation.",
+    "Existing nursery family links, rights, accounts and portal visibility are unchanged; external configuration creates no nursery enrollment, seat, fee or invoice.",
+    "Finance, health, work submission and pickup are fixed false in contracts and SQL until their operational rules and resources are implemented.",
+    "Latest complete snapshot replaces the prior one; future, expired, revoked and empty snapshots never fall back to an older grant.",
+    "Parent operational access to courses, independent account linkage/activation, oversight and typed operational policies remain future work. Full0C, S05 and phase0 are not accepted.",
+    "No actual user credentials were chosen or changed; previous databases and profiles were retained. Transfer archive remains stopped; no new subagents, archive, commit or deployment."
+  ],
+  "sourceHashes": {
+    "packages/shared/src/learner-family.ts": "824be7dc5345d151caa42973203c0ccf6a486631381b420fa684a1e64116b866",
+    "packages/shared/test/learner-family.test.ts": "ef55c9badf6f581d38b10f7d637a7b10ddca9e7ff9a8a9d0687c889424413ebf",
+    "packages/shared/src/index.ts": "32cc357bf8b183dab32d0d133ed13d87a61466aaae3886ad1937966515119de3",
+    "packages/db/migrations/0154_learner_family_services.sql": "24d8d709d620598a2fe8bb15178bcbaad7d48937de46b8f4d7efcf17f0c6fdba",
+    "packages/db/src/schema/learner-family.ts": "d9aeaebc80a27748aea8a1c6487d5cdc0bea5ac481440523fe07d7facf3b15dc",
+    "packages/db/src/schema/index.ts": "4ee167c37e824e91a3f7bacf708c61a83ebcc92e5fd66ae554db85eb85bc9250",
+    "packages/db/test/learner-family.test.ts": "e656ebe3a1754680b7e0f217d0c9a430ab417718056ab91b7b908ca9dc16030f",
+    "packages/db/test/structure.test.ts": "49ec8d79c7cdaa13a457ff4a6515aa6b009dac0f82b6a15c9a87581831c6d970",
+    "apps/api/src/modules/learner-family.ts": "9549f3628340661fadcd2ccdb026ee6ca67ba7a6b56ddfe7bc18f208092f4644",
+    "apps/api/src/modules/index.ts": "1ec13be15fdad7c7f13bacbd26992c265ca7f0b2219514a610ac6403a628b670",
+    "apps/api/test/learner-family.test.ts": "af5f08d657a22c7bcad16d91f9ee575b9c5d73597288bbfb933b872b0b4ab082",
+    "apps/web/src/app/(dashboard)/app/learners/[id]/family/page.tsx": "0b67bb9f5ec301c6f9cc85998ad3ecc59c23d9b5b3dd315f1b4b6984f4c16e26",
+    "apps/web/src/app/(dashboard)/app/learners/[id]/page.tsx": "64559cad4aaa07958ea4df2fcc8a5f3b5e4c3944aeeb08e9c4019d6052994b82",
+    "apps/web/src/lib/errors.ts": "32f15586a5de944769a52242ed27575911ffd7f3dc9e0a5a40fa1262f44d0e06",
+    "apps/web/e2e/learner-family.spec.ts": "c4c5d16e0b1be821ddf4e598945cdcc309eb2c9c372df9b0036fc24fd506ff4d",
+    "tools/qa/learner-identity-rehearsal.mts": "273b3b35dce5189d12a72e6021fe3a3d5af47547c5fef351396e6fcf3732ec14",
+    "tools/dev-setup/select-learner-preview.mjs": "4680d4af93b06d897d64f8e08060011c61eea41064aa986a450edd10bc50f058",
+    "docs/platform-development-execution.md": "c93d0f9fe81c4d600906f80d3ec36a0ede24f0fb4aa402f0cfa6cab6ac895121",
+    "docs/development-roadmap.md": "e11f082a638461d9ecb672806c3575357db5f7cc77fd7bf5b52f5d787b1793f1",
+    "docs/subagent-register.md": "d88859098c88dc427acb7d3d5dd776918d7893ccfa56399b8cd7ebb0d0b2d94b",
+    "docs/runbooks/local-development.md": "8af4c4b307bfa2652c3aab5709727326fcfb9f6b23be6c8f7410ddea0da17181",
+    "docs/learner-family-services-implementation.md": "bf3346a8db04136a7caff709588e45e9d93a019fb898858066c23a2c1991b745"
+  },
+  "evidence": {
+    "db.json": {
+      "path": ".data/qa/learner-family-services-20261023/db.json",
+      "sha256": "8dafa82ccc73e1fd644ae5fcd73e492c980c7b6ab45c50163800f44184c3750d"
+    },
+    "api-targeted.json": {
+      "path": ".data/qa/learner-family-services-20261023/api-targeted.json",
+      "sha256": "1f93a7764130d4cf9ab5dbde7b99cb65d88adc780a520bd93ca0be183b33df4e"
+    },
+    "shared.json": {
+      "path": ".data/qa/learner-family-services-20261023/shared.json",
+      "sha256": "99d0a3cd97d068d580bdebf32da278de4f47cc56636fcd128fc0c737cf20407a"
+    },
+    "web.json": {
+      "path": ".data/qa/learner-family-services-20261023/web.json",
+      "sha256": "7e979d275d95f15f83081ad280cfbf3eaa2f37bdbd8c7516f86e24f180c0d5e3"
+    },
+    "web.log": {
+      "path": ".data/qa/learner-family-services-20261023/web.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "typecheck.log": {
+      "path": ".data/qa/learner-family-services-20261023/typecheck.log",
+      "sha256": "48b5bd2e42d681ac9ba83a265cb79587b62c9b5c810fadf051fccf7ab6b75f05"
+    },
+    "lint.log": {
+      "path": ".data/qa/learner-family-services-20261023/lint.log",
+      "sha256": "fc5f1c72d194db24b3aed179c7d0d104ff0068ccaaeb17e2ad37d66b70233b7e"
+    },
+    "build.log": {
+      "path": ".data/qa/learner-family-services-20261023/build.log",
+      "sha256": "68d17b2aa3107033a43677db6ff99bcfa5b43b425d6d255216720cd1979ab291"
+    },
+    "format.log": {
+      "path": ".data/qa/learner-family-services-20261023/format.log",
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    "diff-check.log": {
+      "path": ".data/qa/learner-family-services-20261023/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "e2e-prepare.log": {
+      "path": ".data/qa/learner-family-services-20261023/e2e-prepare.log",
+      "sha256": "9a89d6228603ddaa922eda7a1647e9e8cac3097d551299dc398dbdfb8112e0ea"
+    },
+    "family-320.png": {
+      "path": ".data/qa/learner-family-services-20261023/family-320.png",
+      "sha256": "79a098b3e0d51a95bb0aaedbe4a4c16755eaa4da4a5065666935d37cda719a66"
+    },
+    "clone-rehearsal.json": {
+      "path": ".data/qa/learner-family-services-20261023/clone-rehearsal.json",
+      "sha256": "13d43a66abcb2e3792dc9f8255ead3f38af4bf691a6b3b3921f1767c9c0a4b81"
+    },
+    "local-readiness.json": {
+      "path": ".data/qa/learner-family-services-20261023/local-readiness.json",
+      "sha256": "6fc648f655b15d9f5229760608523a252fa6a2a07bbd454801ecb5b32675cea1"
+    }
+  }
+}

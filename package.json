@@ -1,0 +1,36 @@
+{
+  "name": "future-kid",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Future Kid Academy — nursery website, staff dashboard, parent portal, API and workers",
+  "packageManager": "pnpm@12.6.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=@fk/api --filter=@fk/worker --filter=@fk/web",
+    "build": "turbo run build --filter=./apps/* --filter=./packages/*",
+    "typecheck": "turbo run typecheck --filter=./apps/* --filter=./packages/*",
+    "lint": "turbo run lint --filter=./apps/* --filter=./packages/*",
+    "test": "turbo run test --filter=./apps/* --filter=./packages/* --filter=./tools/*",
+    "test:coverage": "node tools/qa/coverage.mjs",
+    "verify:legacy": "turbo run build lint test --filter=@future-kid/*",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "setup:local": "pnpm --filter @fk/dev-setup run setup",
+    "dev:legacy": "turbo run dev --filter=@future-kid/website --filter=@future-kid/dashboard --filter=@future-kid/backend",
+    "db:migrate": "pnpm --filter @fk/db run db:migrate",
+    "db:status": "pnpm --filter @fk/db run db:status",
+    "db:reset": "pnpm --filter @fk/db run db:reset",
+    "db:seed": "pnpm --filter @fk/db run db:seed",
+    "site:seed": "pnpm --filter @fk/db run site:seed",
+    "db:partitions": "pnpm --filter @fk/db run db:partitions"
+  },
+  "devDependencies": {
+    "@fk/config": "workspace:*",
+    "@vitest/coverage-v8": "5.0.2",
+    "prettier": "^3.9.9",
+    "turbo": "^2.11.0",
+    "typescript": "~6.0.3"
+  }
+}

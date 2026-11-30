@@ -1,0 +1,133 @@
+{
+  "feature": "learner-foundation-0a",
+  "clientDate": "2026-10-13",
+  "clientTimezone": "Africa/Cairo",
+  "status": "verified-locally-isolated-subset",
+  "implementation": "docs/platform-development-execution.md",
+  "handoff": {
+    "directory": "docs/platform-handoff-2026-10-12",
+    "archive": "future-kid-developer-handoff-2026-10-12.zip",
+    "sha256": "3d2e2f80759d4f997f8e32b2895256b6c795e132337d5d2c9f9089d575c66070",
+    "originalEntries": 18,
+    "sourceFilesPreserved": true
+  },
+  "scope": {
+    "migration": "0146_learner_foundation_snapshot",
+    "schema": "app_foundation",
+    "tables": ["learners", "nursery_enrollments", "guardian_links"],
+    "source": "legacy_snapshot",
+    "liveApiOrUiChanges": false,
+    "canonicalIdentityTransition": false,
+    "automaticBackfill": false,
+    "sourceTriggersOrForeignKeys": false,
+    "databaseAppliedTo": "futurekid_test only during isolated tests",
+    "snapshotHelper": "packages/db/src/foundation-snapshot.ts; absent from live DB exports/ORM"
+  },
+  "acceptance": {
+    "identity": "Existing student UUID retained; same names/shared guardian do not merge siblings. Withdrawn/soft-deleted rows retained.",
+    "nursery": "Legacy nursery facts separate from identity. Unknown dates/enrollment facts stay unknown, without a course or new enrollment inferred.",
+    "family": "canPickup and relationship metadata are historical evidence, not new family rights. Normalized snapshot contract accepts null new rights only.",
+    "privacy": "FORCE RLS and restrictive tenant isolation also bind app_owner. PUBLIC/app_user/app_readonly have no schema usage or current table access, even with forged application-role settings.",
+    "retries": "Retry preserves rows/timestamps. First concurrent captures using lower/uppercase organization UUID serialize using the canonical UUID.",
+    "drift": "Identity, enrollment fee and family changes tested independently. Additions, partial links and modified snapshot metadata reject without repair.",
+    "precision": "Raw JSONB text preserves enrollment fee bigint beyond Number.MAX_SAFE_INTEGER without numerical conversion.",
+    "sourceIntegrity": "Identity, enrollment, guardians, attendance, invoices, payments, allocations and invoice-balance row fingerprints match before/after capture.",
+    "rollback": "Isolated transactional DROP SCHEMA preserves public source/ledger rows; ROLLBACK restores schema. Not a full database restore test.",
+    "contracts": "Offline drafts separate registration/seat/payment and reject missing, unapproved or cross-organization policy. Not live authorization."
+  },
+  "verification": {
+    "database": {
+      "command": "node node_modules/vitest/vitest.mjs run --reporter=default --reporter=json --outputFile.json=E:/future-kid-main/future-kid-main/.data/qa/platform-foundation-20261013/db-tests-accepted.json",
+      "workingDirectory": "packages/db",
+      "database": "futurekid_test",
+      "report": ".data/qa/platform-foundation-20261013/db-tests-accepted.json",
+      "status": "passed",
+      "files": 23,
+      "passed": 317,
+      "total": 317,
+      "newFoundationCases": 15,
+      "existingCases": 302,
+      "durationSeconds": 286.33,
+      "diagnostics": "Initial 314/317: two test setup errors corrected (name[] cast to text[]; trusted owner fixture finance read context), plus an expired fixed due date in an existing capability test changed to PostgreSQL organization_today. Snapshot and financial rules unchanged by these corrections. Full rerun also proves reset removes app_foundation before migration. Reruns do not increase unique counts."
+    },
+    "shared": {
+      "command": "pnpm --filter @fk/shared test",
+      "source": "Completed foundation_spec_review report on frozen files; no PostgreSQL access",
+      "status": "passed",
+      "files": 13,
+      "passed": 67,
+      "total": 67,
+      "newFoundationCases": 14
+    },
+    "typecheck": {
+      "command": "pnpm typecheck",
+      "status": "passed",
+      "successfulTasks": 8,
+      "totalTasks": 8,
+      "cachedTasks": 2,
+      "note": "Focused DB/shared TypeScript also passed after final changes."
+    },
+    "lint": {
+      "command": "pnpm lint",
+      "status": "passed",
+      "successfulTasks": 8,
+      "totalTasks": 8,
+      "cachedTasks": 5,
+      "note": "Final focused lint is checked before export, including the repaired finance fixture."
+    },
+    "build": {
+      "command": "pnpm build",
+      "status": "passed",
+      "successfulTasks": 4,
+      "totalTasks": 4,
+      "cachedTasks": 0,
+      "warning": "Exit 0 with IO warning for overlong standalone node_modules link on Windows. Deployment artifact/CI/Docker release not certified."
+    },
+    "securityReview": {
+      "agent": "foundation_security_review",
+      "status": "passed-readonly-review",
+      "fixes": [
+        "Canonical UUID lock",
+        "Real runtime connections in ACL probe, without extra role memberships"
+      ],
+      "databaseExecutedByReviewer": false
+    },
+    "transferSupport": {
+      "command": "python -m unittest discover -s tools/transfer -p test_export_support.py",
+      "passed": 8,
+      "total": 8,
+      "scope": "Synthetic temporary files; launcher Python syntax compilation passed"
+    },
+    "browser": {
+      "run": false,
+      "reason": "No UI/operational API added in 0A. Prior browser results remain historical."
+    }
+  },
+  "liveDatabases": {
+    "inspection": "READ ONLY transactions against named loopback databases; no migration/backfill invoked",
+    "report": ".data/qa/platform-foundation-20261013/live-databases.json",
+    "primary": {
+      "name": "futurekid",
+      "latestMigration": "0133_payroll_reversal_limits",
+      "foundationSchemaPresent": false
+    },
+    "preview": {
+      "name": "futurekid_preview_20261007",
+      "latestMigration": "0145_staff_attendance_cards",
+      "foundationSchemaPresent": false
+    }
+  },
+  "transfer": {
+    "archive": "E:/future-kid-main/transfer-2026-10-09/Future-Kid-ChatGPT-Transfer.zip",
+    "verification": "E:/future-kid-main/transfer-2026-10-09/VERIFICATION.json",
+    "policy": "Freeze source/handover, prepare with client date/timezone, finalize and verify source parity/manifests/ZIPs. Export script does not rerun application tests."
+  },
+  "limits": [
+    "Isolated snapshot, not live canonical registry or full batch0/S01-S05.",
+    "External learner creation, live service registration, family entitlements, assignments, versioned agreements and policy/scope migration remain.",
+    "Full owner wipe looks like first capture without run manifest; no tamper-proof/full-wipe claim.",
+    "Per-schema default revokes do not subtract global grants; current ACL/schema denial verified, future objects need explicit review.",
+    "Raw metadata retained without silently repairing every historical date; normalized drafts are not raw SQL parsers.",
+    "No real-data transition, full restore, integration or production release accepted; original audit status unchanged."
+  ]
+}

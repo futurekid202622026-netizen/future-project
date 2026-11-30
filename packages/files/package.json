@@ -1,0 +1,30 @@
+{
+  "name": "@fk/files",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1145.0",
+    "@aws-sdk/s3-request-presigner": "^3.1145.0",
+    "@fk/db": "workspace:*",
+    "file-type": "^22.1.1",
+    "pdf-lib": "1.17.1",
+    "pino": "^10.3.1",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@fk/config": "workspace:*",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.11.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.2"
+  }
+}

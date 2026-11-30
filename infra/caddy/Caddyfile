@@ -1,0 +1,38 @@
+# One origin: /api/* → API replicas, everything else → Next.js.
+# SITE_ADDRESS: "futurekid.com" in production (automatic HTTPS),
+# "http://localhost" for local/CI runs.
+{$SITE_ADDRESS:http://localhost} {
+	encode zstd gzip
+
+	# Never trust a client-supplied request id; generate one per request.
+	request_header X-Request-Id {http.request.uuid}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+		-Via
+	}
+
+	@attendanceCamera path /app/attendance/scan /app/attendance/staff-scan /app/attendance/pickup
+	header @attendanceCamera Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+	@noAttendanceCamera not path /app/attendance/scan /app/attendance/staff-scan /app/attendance/pickup
+	header @noAttendanceCamera Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+	handle /api/* {
+		reverse_proxy {
+			# Re-resolves the compose service name so scaled replicas join automatically.
+			dynamic a api 4000 {
+				refresh 5s
+			}
+			lb_policy round_robin
+			lb_retries 2
+			fail_duration 10s
+		}
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+}

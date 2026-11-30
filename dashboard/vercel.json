@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "cd .. && npm install",
+  "buildCommand": "cd .. && npm run build --workspace=@future-kid/dashboard",
+  "outputDirectory": "dist",
+  "env": {
+    "VITE_API_URL": "https://backend-five-jet-99.vercel.app/api"
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

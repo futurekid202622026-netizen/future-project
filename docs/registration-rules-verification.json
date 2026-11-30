@@ -1,0 +1,173 @@
+{
+  "clientDate": "2026-10-24",
+  "timezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-24T08:03:35.882Z",
+  "status": "accepted locally",
+  "scope": "0C7 explicit course-registration choices in existing policy versions: group selection, seat-confirmation timing and learner-account allowance; no enrollment or account activation",
+  "tests": {
+    "database": {
+      "passed": 437,
+      "files": 32,
+      "scope": "full DB suite",
+      "newDomainCases": 4,
+      "existingSchemaMirrorUpdated": true
+    },
+    "api": {
+      "passed": 26,
+      "files": 2,
+      "scope": "targeted policy and service-scope suites",
+      "newCases": 5,
+      "existingCases": 21,
+      "fullApiSuiteRerun": false
+    },
+    "shared": { "passed": 106, "files": 22, "scope": "full shared suite", "newCases": 3 },
+    "browser": {
+      "passed": 7,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "realApi": true,
+      "newJourneys": 0,
+      "expandedPolicyJourneys": 1,
+      "existingTeacherDenialJourney": 1,
+      "existingRoleJourneys": 5,
+      "viewports": [390, 320],
+      "screenshotReviewed": true,
+      "coverage": "Existing real policy journey expanded for initially unspecified choices, incomplete draft and blocked submission, completion, return/reapproval, cloned choices, real concurrent conflict preserving local choice edits, immutable previous approval and future effective date; existing teacher denial with no private request; five role journeys. No business-response mocks."
+    },
+    "typecheck": "8/8",
+    "lint": "8/8",
+    "build": "4/4"
+  },
+  "transition": {
+    "source": "futurekid_platform_20261024_0c_20261024073104",
+    "target": "futurekid_platform_20261024_0c_20261024075805",
+    "restored": "futurekid_restore_20261024_0c_20261024075805",
+    "sourceVersion": "0155",
+    "targetVersion": "0156",
+    "applied": ["0156_course_registration_rules"],
+    "sourceUnchanged": true,
+    "baselineRestored": true,
+    "baselineRelations": 75,
+    "baselineRows": 1568,
+    "parity": {
+      "students": "60",
+      "learners": "60",
+      "nursery": "60",
+      "identity_mismatches": "0",
+      "missing_legacy_students": "0",
+      "nursery_mismatches": "0"
+    },
+    "migrationSha256": "5162bfd28ce63174e1609dd34e55d8753f284ca46e4b549f38724eece9050be8"
+  },
+  "runtime": {
+    "status": "passed",
+    "checkedAtUtc": "2026-10-24T08:02:31.701Z",
+    "readiness": [
+      { "url": "http://localhost:3000/login", "status": 200 },
+      { "url": "http://localhost:3000/api/health/ready", "status": 200 },
+      { "url": "http://127.0.0.1:4000/api/health/ready", "status": 200 },
+      { "url": "http://localhost:4100/health/ready", "status": 200 }
+    ],
+    "runtime": {
+      "database": "futurekid_platform_20261024_0c_20261024075805",
+      "version": "0156",
+      "runtime_connections": 2,
+      "previous_runtime_connections": 0
+    }
+  },
+  "diagnostics": {
+    "tests": "DB437/437, targetedAPI26/26, shared106/106 and browser7/7 passed without a failed run of those suites. Counts exclude earlier batches and do not add the expanded browser journey as a new journey.",
+    "typecheck": "Initial7/8: new audit test indexed a possibly absent result row; added the explicit non-null assertion after checking its row count. Final8/8. No runtime contract change.",
+    "build": "All4 build tasks passed; Turbo retained a Windows long-link-name IO warning inside Next standalone output. No standalone deployment package acceptance is implied."
+  },
+  "boundaries": [
+    "Only three explicit registration choices are included. No institutional value, price, currency, age threshold, installment amount, provider or policy decision is inferred.",
+    "Existing documents remain SQL NULL without structured rules. Null choices permit drafting but block submission of a rule-bearing version. Document-only approvals remain possible and are explicitly not enrollment authorization.",
+    "Omitted registrationRules preserves saved choices for older clients; explicit null removes choices from an editable draft. Submitted/approved choices are locked, including during status transitions.",
+    "New versions copy rules into a draft and require a new effective date. Effective-rule identity derives only from the current effective document version; a later document-only version never falls back to older rules.",
+    "Rule completeness is not operational readiness. A future enrollment must validate an explicitly selected policy/version, actual agreement, age, capacity, payment condition, live role/resource scope and family rights. No implicit merge or precedence between differently named policies or branch and service policies.",
+    "Learner-account allowance configures a future per-service decision only. No learner account is created, activated or granted resources, finance or health rights.",
+    "The existing administrator and tenant RLS boundary remains. Audits store a digest of choices; version records retain actual choices. No new permissions or default grants.",
+    "Billing, monthly periods, document requirements, report publication and other operational policies remain separate. Full0C, S05, phase0 and0D are not accepted.",
+    "Source0155 and prior databases/profiles remain intact. Real user credentials were not modified. Transfer archive stays stopped; no new subagents, archive, commit or deployment."
+  ],
+  "sourceHashes": {
+    "packages/shared/src/service-policies.ts": "4f9d530d47df9a2c85e8cdbb5b59f4c4ca8dc2327427899b04c04b4efa593e79",
+    "packages/shared/test/service-policies.test.ts": "c7ae76c77de5898a4348c58a47118ccc2558a0949605c7878d2a19121fc799d7",
+    "packages/db/migrations/0156_course_registration_rules.sql": "5162bfd28ce63174e1609dd34e55d8753f284ca46e4b549f38724eece9050be8",
+    "packages/db/src/schema/service-policies.ts": "0727c0242843d4f1c13ccd8bc605b850b148e3fc781cd0836c2d96205cbf6691",
+    "packages/db/test/registration-rules.test.ts": "716b30ca4c6476c5c6b4e5e85a662bdd06ff0f80e037d9023cf89c233dcda833",
+    "apps/api/src/modules/service-policies.ts": "aa8d49bdccc4d4a304eef4c5f3cec5f5b60b1e24281bbcf7dcfcca4d806b827e",
+    "apps/api/test/service-policies.test.ts": "de04ff7209882d9747e3920855f5a0ddf52140639c56d83ccc20b4e006d45022",
+    "apps/web/src/components/registration-policy-rules.tsx": "90b7b6e12c98b76c981d444637da4c50a3af48a40e236c937fd8b17d4575779c",
+    "apps/web/src/app/(dashboard)/app/services/[id]/policies/page.tsx": "4489aad4e2d4666eede63384bce234078a2c5915ccb0999f0b897e8fee60688c",
+    "apps/web/src/lib/errors.ts": "be4317343583f513abf858958ab027de04c1d053ecae27966a3e117a125263bf",
+    "apps/web/e2e/service-policies.spec.ts": "aa087769b503722b829b8faa3f95d0f8bb5fdec67d0d266d6824b73adff1432c",
+    "tools/qa/learner-identity-rehearsal.mts": "17a8e2bf092b329f439f32582ef2cba0f893a6a706bc6117326bfb46c49d5f57",
+    "tools/dev-setup/select-learner-preview.mjs": "40fd622497f4aa9243ce76211af0995330103ae58fd0057720b7bc239fa037a6",
+    "docs/platform-development-execution.md": "573db1b2e0bccaa77d0b46a04cb3ddccf851bf706df7544c67a185d3d15286f1",
+    "docs/development-roadmap.md": "b36fda1786078bef34a15e186bb7a18e8a48e2b58a2fe30ee09451d446759693",
+    "docs/subagent-register.md": "cb76800a2d27cabdc0c59866f6ecf2b0c92750df92464fb8385b42f0e35835bb",
+    "docs/runbooks/local-development.md": "df42a5037ec5ed8f53273cf72f6e28fc9f7ba4e42b65e1eabeb5ee090c5b531d",
+    "docs/registration-rules-implementation.md": "3475c180d8956df510931b486dad2fe25b1ddead13be457fbd75910704ccedb3"
+  },
+  "evidence": {
+    "db.json": {
+      "path": ".data/qa/registration-rules-20261024/db.json",
+      "sha256": "4668007fe172331c857703874f6f465c01de17205e2cc7f9584b29ee757940e4"
+    },
+    "api-targeted.json": {
+      "path": ".data/qa/registration-rules-20261024/api-targeted.json",
+      "sha256": "ddb1e73a83059b2e38ea04d64d54cb5b189ce8a095e5d07943fb49db9f8c52ed"
+    },
+    "shared.json": {
+      "path": ".data/qa/registration-rules-20261024/shared.json",
+      "sha256": "368e3570d39b2f242673805054d9c63f50ab475f8e12d8effe9aff1446fd4a94"
+    },
+    "web.json": {
+      "path": ".data/qa/registration-rules-20261024/web.json",
+      "sha256": "d19c42033cd6a27e7c031ef8bf82a6e0a13dbba1f688b69759dd6dae85ae0c2f"
+    },
+    "web.log": {
+      "path": ".data/qa/registration-rules-20261024/web.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "typecheck.log": {
+      "path": ".data/qa/registration-rules-20261024/typecheck.log",
+      "sha256": "4784898ed2504a93ae91c8e5a8a637a4848b071181c89f17d640038956c8d54f"
+    },
+    "lint.log": {
+      "path": ".data/qa/registration-rules-20261024/lint.log",
+      "sha256": "3398ee7f18a531635bbc81142a287dea139fbeb770de725c79426f97c040f5b2"
+    },
+    "build.log": {
+      "path": ".data/qa/registration-rules-20261024/build.log",
+      "sha256": "71aac5526d907204500fe0aab5f3e74f46c842e79f5885eb859b56e64b1af37e"
+    },
+    "format.log": {
+      "path": ".data/qa/registration-rules-20261024/format.log",
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    "diff-check.log": {
+      "path": ".data/qa/registration-rules-20261024/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "e2e-prepare.log": {
+      "path": ".data/qa/registration-rules-20261024/e2e-prepare.log",
+      "sha256": "9a89d6228603ddaa922eda7a1647e9e8cac3097d551299dc398dbdfb8112e0ea"
+    },
+    "policy-320.png": {
+      "path": ".data/qa/registration-rules-20261024/policy-320.png",
+      "sha256": "55ea339999504782c134144c044db1042441a8cda6e2eb7867773a9ec72b048e"
+    },
+    "clone-rehearsal.json": {
+      "path": ".data/qa/registration-rules-20261024/clone-rehearsal.json",
+      "sha256": "7d79ac1c2b4ea4729d007d9b29e0ac2002ad800fe6f9b269ff942b40e79b0f64"
+    },
+    "local-readiness.json": {
+      "path": ".data/qa/registration-rules-20261024/local-readiness.json",
+      "sha256": "96b154ea999f063a7a72888217b02543ca934345061e0ff2313dc89538ae9024"
+    }
+  }
+}

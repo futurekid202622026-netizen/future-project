@@ -1,0 +1,29 @@
+/**
+ * Future Kid Academy shared design tokens.
+ * Imported by website/ and dashboard/ — no build step required.
+ */
+@theme {
+  --color-bg: #f6f1e8;
+  --color-surface: #ffffff;
+  --color-primary: #ff7a45;
+  --color-primary-dark: #e8672f;
+  --color-navy: #16233f;
+  --color-muted: #5c6b87;
+  --color-pastel-blue: #d6eafb;
+  --color-pastel-pink: #fde0e9;
+  --color-pastel-yellow: #fef3d6;
+  --color-pastel-purple: #e8e0fb;
+  --color-pastel-green: #dff3e3;
+
+  --font-display: "Fredoka", "Cairo", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Cairo", system-ui, sans-serif;
+
+  --shadow-soft: 0 16px 40px -18px rgb(22 35 63 / 0.18);
+  --radius-4xl: 2rem;
+}
+
+:root {
+  --color-text-muted: #5c6b87;
+  --radius-card: 1.5rem;
+  --radius-pill: 9999px;
+}

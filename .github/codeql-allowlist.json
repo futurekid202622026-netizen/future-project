@@ -1,0 +1,17 @@
+[
+  {
+    "rule": "js/clear-text-logging",
+    "path": "backend/src/seed/createSuperAdmin.ts",
+    "reason": "By design: the operator-run CLI prints the one-time password exactly once to the operator's terminal; the account must change it before using the API (ADR-007)."
+  },
+  {
+    "rule": "js/http-to-file-access",
+    "path": "backend/src/modules/uploads/upload.routes.ts",
+    "reason": "Upload endpoint: bytes are validated by magic number, written under a random 128-bit name with owner-only permissions (ADR-004). Replaced by object storage in Phase 3."
+  },
+  {
+    "rule": "js/missing-rate-limiting",
+    "path": "apps/api/src/routes/auth.ts",
+    "reason": "Rate-limited by our own Redis limiter, which CodeQL does not recognise: every /api/auth route passes ipRateLimit (120/min per address, shared by all instances), and sign-in, two-factor and reset add per-account limits with lockout (ADR-035; tested in auth.test.ts and findings H5)."
+  }
+]

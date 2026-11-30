@@ -1,0 +1,183 @@
+{
+  "clientDate": "2026-10-19",
+  "clientTimezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-19T04:46:44.570Z",
+  "scope": "0C3 independent service catalog/groups and dated staff service assignments",
+  "status": "accepted locally",
+  "full0CComplete": false,
+  "fullBatch0Complete": false,
+  "migration": {
+    "version": "0151",
+    "sha256": "dd93c7efd71c38469cc9195bb9f58285f5fd378d86c4538a9a55cc4b4fb2f2ba",
+    "previous0150Unchanged": true,
+    "newSecurityDefinerFunctions": 0
+  },
+  "tests": {
+    "database": {
+      "passed": 414,
+      "total": 414,
+      "files": 28,
+      "report": ".data/qa/service-scopes-20261018/db-tests.json",
+      "sha256": "3b0cb4be90e9fa227dfe9be8079ea7283bce59843c6754dd2ec6017e2229cfdd",
+      "newServiceCases": 13,
+      "newSchemaMirrorCases": 4
+    },
+    "api": {
+      "passed": 474,
+      "total": 474,
+      "files": 42,
+      "report": ".data/qa/service-scopes-20261018/api-tests.json",
+      "sha256": "48d89e43fd0c7907b8c57174eeee39cab9c2069f95b59d3be5933be8e8a8dfde",
+      "newServiceCases": 13,
+      "execution": "maxWorkers1,hookTimeout30000; original SQL15s/API20s/report60s limits retained; final run without concurrent build/browser"
+    },
+    "apiFocused": {
+      "passed": 25,
+      "total": 25,
+      "files": 2,
+      "report": ".data/qa/service-scopes-20261018/api-focused-accepted.json",
+      "sha256": "48f45e42cbc49b6790b4b31684ae855c9a12ffa849ad3ddd733ef6dd72ece1dc",
+      "includedInFull": true
+    },
+    "financialFocused": {
+      "passed": 26,
+      "total": 26,
+      "files": 3,
+      "report": ".data/qa/service-scopes-20261018/api-finance-accepted.json",
+      "sha256": "01f1d06595d790cc1b14beaf7ee305804f6c2b1bd6deb3fef56737166673c17b",
+      "includedInFull": true
+    },
+    "shared": {
+      "passed": 92,
+      "total": 92,
+      "files": 18,
+      "report": ".data/qa/service-scopes-20261018/shared-tests.json",
+      "sha256": "916dc785bdaf2df00249217b49cfe9b99583752ef06fd7cfd8de10a9f39d7794",
+      "newContractCases": 3
+    },
+    "browser": {
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "desktop": 15,
+      "mobile": 4,
+      "newServiceUiCases": 14,
+      "legacyRealApiRoleCases": 5,
+      "report": ".data/qa/service-scopes-20261018/web-tests.json",
+      "sha256": "b8c6f10894c03fb0f028c714f14f7fc1498392eacf1d9ef655cb3df445bcf721",
+      "engine": "installed Microsoft Edge",
+      "representation": "14 service UI cases use real teacher sign-in followed by mocked actor/business HTTP. Five role journeys use real API. Canonical writes are covered in DB/API integration tests.",
+      "mobileWidths": [320, 390],
+      "themes": ["light", "dark"],
+      "axeSeriousCriticalAndOverflowPassed": true,
+      "visuallyReviewed": ["service-assignment-320-dark.png", "service-assignment-390-light.png"]
+    }
+  },
+  "checks": {
+    "typecheck": {
+      "passed": 8,
+      "total": 8
+    },
+    "lint": {
+      "passed": 8,
+      "total": 8
+    },
+    "build": {
+      "passed": 4,
+      "total": 4,
+      "windowsStandaloneTraceWarning": true,
+      "productionStandalonePackageCertified": false
+    }
+  },
+  "financialPerformance": {
+    "report": ".data/qa/service-scopes-20261018/finance-cold-profile-after.json",
+    "freshFixture": true,
+    "originalExecutionMs": 3178.717,
+    "fixedExecutionMs": 55.818,
+    "matchingRows": 18,
+    "rowParity": true,
+    "originalTestUnmodified": true,
+    "originalTestSha256": "604ae974677a14c28b48be0b997060e99bad8e7207cd3b1df218701392331705",
+    "testLimitMs": 20000,
+    "sqlLimitMs": 15000,
+    "productionLoadTest": false
+  },
+  "rehearsal": {
+    "source": "futurekid_platform_20261015_0c_20261015051519",
+    "target": "futurekid_platform_20261019_0c_20261019041308",
+    "restored": "futurekid_restore_20261019_0c_20261019041308",
+    "sourceVersion": "0150",
+    "targetVersion": "0151",
+    "sourceUnchanged": true,
+    "baselineRestored": true,
+    "comparedPublicRelations": 65,
+    "comparedRows": 1520,
+    "parity": {
+      "students": "60",
+      "learners": "60",
+      "nursery": "60",
+      "identity_mismatches": "0",
+      "missing_legacy_students": "0",
+      "nursery_mismatches": "0"
+    },
+    "report": ".data/qa/service-scopes-20261018/clone-rehearsal.json",
+    "limits": "Public row fingerprints include invoice balances; do not certify every ACL/catalog/runtime decrypt-login behavior. No original/previous preview reset or seed."
+  },
+  "localPreview": {
+    "selected": true,
+    "database": "futurekid_platform_20261019_0c_20261019041308",
+    "version": "0151",
+    "readinessReport": ".data/qa/service-scopes-20261018/local-readiness.json",
+    "runtimeReport": ".data/qa/service-scopes-20261018/runtime-database.json",
+    "ports": [3000, 4000, 4100]
+  },
+  "sourceChecksums": {
+    "packages/db/migrations/0151_service_scopes.sql": "dd93c7efd71c38469cc9195bb9f58285f5fd378d86c4538a9a55cc4b4fb2f2ba",
+    "packages/db/src/schema/service-scopes.ts": "eebb9495e985f692d894fae893712ee1767bf469204526a1f1db8d5a25592306",
+    "packages/db/test/service-scopes.test.ts": "910f95f2284d16607f06c4e4d158cba5e870f336b15e15b878784ee63332ef3b",
+    "packages/shared/src/service-scopes.ts": "88971b90a782d12a8ed7512a9bd6f575f08f62924fe4e086af80c45cdc83c69c",
+    "packages/shared/src/roles.ts": "5dd79990bf75d61b2e1902eb2049de03e0d97b82028ec1e5509f3ba87d48cc6f",
+    "packages/shared/src/permissions.ts": "d5986c10ca4c32b71d520210cd8581c9755dac1c1ec708eb38a3fd4c2fb79b11",
+    "packages/shared/test/service-scopes.test.ts": "1376aae4b06becc60cba106b1c395e4d13696f3b63f624b7f32d06ca38a2ef4f",
+    "apps/api/src/modules/service-scopes.ts": "843474b507bf6a3bdc9e09d5a2d7dabbae95cd9b62400474a6de439445d52044",
+    "apps/api/src/modules/staff-service-assignments.ts": "476a5741a23f088f43e26cd655f72921658c3420e4a52ab6b5e9c6d09170ec3a",
+    "apps/api/src/modules/finance.ts": "03e66a9d0ac31ad21902b08f4a70af17cfb5f64c6520e14c4d3787f6c8f551ce",
+    "apps/api/src/modules/index.ts": "d006daa77422d38188c0f86c05713e68f671cbd1b3119c2ace646a39036dc2ae",
+    "apps/api/test/service-scopes.test.ts": "389186a4dca516914cf9fb241926041e25c62efaab11657e4aa35665b22d7b55",
+    "apps/web/src/app/(dashboard)/app/services/page.tsx": "52ab3b88a3ead5e9a0a4cba1f7a772fa1af7f95940a4436d79f4533d220f7dd9",
+    "apps/web/src/components/staff-service-assignments-card.tsx": "e37d691be9114d1114d98252497002108316d5ce2135a2bffc0f92be452513cd",
+    "apps/web/src/components/staff-service-assignments.module.css": "56e285e06d075cfcc746df3cd7b15c0f104348e6047d97f6f25da4de563ed755",
+    "apps/web/src/components/app-shell.tsx": "9a9096eb3a48c33ee570916df5ef095b9261f3dd5b5fb773cb5137363259ce24",
+    "apps/web/src/lib/service-scopes.ts": "ca620736fb76282f3cbf1961e08d9a4fc5a3d999defca8bae7131e5b642119f6",
+    "tools/qa/learner-identity-rehearsal.mts": "6ad4835c5dc72d7e418e1392eeadbe16cf0ed537b9c94e237ee5d777e47b1f16",
+    "tools/dev-setup/select-learner-preview.mjs": "5cb75bfb0b8f982477eaddb18f8ce594cdfd8d8b3eca0d3b90467656807f307f"
+  },
+  "diagnostics": [
+    "Initial shared run could not read sandbox temp transforms; resolved with approved local execution.",
+    "First API run lacked Redis; dependency restored and health/service focused tests passed.",
+    "First ready full API run473/474 and isolated7/8 reproduced a financial20s timeout. Fresh-data plans captured repeated organization invoice scans. Fixed separate materialized RLS sources; no test timeout or assertion changes. Temporary timing probes removed.",
+    "Browser run interrupted after required-label selector mismatch; fixtures now match required labels. Final19/19 includes dark native date control contrast fix.",
+    "DB focused iterations corrected missing runtime grants and a numeric test expectation before clone migration. Final414/414 retained original policy coverage."
+  ],
+  "transfer": {
+    "status": "stopped by explicit user request",
+    "archivesRegenerated": false,
+    "lastAcceptedArchiveClientDate": "2026-10-14",
+    "note": "No transfer preparation, finalization or archive command was run."
+  },
+  "remaining": [
+    "0C policy versions/approval/readiness",
+    "0C family links and independent rights outside nursery",
+    "0C supervision",
+    "0D service enrollment/immutable agreement/seat/payment states and complete batch0 acceptance"
+  ],
+  "limits": [
+    "Catalog/group setup does not enable learner enrollment or pricing/collection.",
+    "No nursery branch/class scopes or legacy projections are expanded by service grants.",
+    "Branch active checked on group creation and assignment save; later branch archival is not automatic assignment revocation.",
+    "Inactive group hides group data; active service name can remain visible from a dated assignment.",
+    "Branch name can be null for service staff with no nursery branch visibility.",
+    "No payroll/HR shift, health/pickup, family finance or external provider policy introduced."
+  ]
+}

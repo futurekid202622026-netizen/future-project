@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@import "../../../shared/design-tokens.css";
+
+@theme inline {
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-navy);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-navy);
+  --color-primary-foreground: #ffffff;
+  --color-muted-foreground: var(--color-text-muted);
+  --color-border: color-mix(in srgb, var(--color-navy) 12%, transparent);
+  --color-input: color-mix(in srgb, var(--color-navy) 12%, transparent);
+  --color-ring: var(--color-primary);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    width: 100%;
+  }
+
+  html[lang='ar'] {
+    --font-display: "Cairo", "Fredoka", system-ui, sans-serif;
+    --font-body: "Cairo", "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-bg font-body text-navy antialiased;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold tracking-tight text-navy;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  select:not([multiple]) {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235c6b87' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 0.7rem center;
+    padding-left: 2.2rem;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-navy) 22%, transparent);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .fk-select {
+    @apply h-11 rounded-xl border border-navy/10 bg-white px-3.5 text-sm text-navy shadow-sm transition-shadow focus-visible:border-primary/40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15;
+  }
+
+  .data-table-shell {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-navy) 25%, transparent) transparent;
+  }
+
+  .data-table-head tr {
+    background: color-mix(in srgb, var(--color-navy) 4%, white);
+  }
+
+  .data-table-head th {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-navy) 8%, transparent);
+  }
+
+  .data-table-body .data-table-row {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-navy) 5%, transparent);
+    transition: background-color 160ms ease;
+  }
+
+  .data-table-body .data-table-row:last-child {
+    border-bottom: none;
+  }
+
+  .data-table-body .data-table-row:hover {
+    background: color-mix(in srgb, var(--color-pastel-blue) 42%, white);
+  }
+
+  @media print {
+    .data-table-shell {
+      border: none;
+      overflow: visible;
+    }
+
+    .data-table-body .data-table-row:hover {
+      background: transparent;
+    }
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  .enrollment-contract {
+    font-family: Cairo, "Noto Naskh Arabic", Tahoma, sans-serif;
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "date": "2026-10-08",
+  "scope": "Custom staff roles, operation capabilities, branch and class scopes, current-session MFA and financial privacy",
+  "status": "verified_local",
+  "implementation": {
+    "customStaffIdentity": "custom_staff",
+    "systemRoleProfilesReadOnly": 5,
+    "systemRoleBackfillPerformed": false,
+    "permissionCatalogKeys": 56,
+    "roleDefinitionAdministration": "super_admin",
+    "managerAssignment": "Create custom staff with an existing active role bounded by the manager's grants and branches; all existing role reassignment remains super-admin-only.",
+    "userOverridePolicy": "Deny-only for custom staff; no grants outside the assigned role.",
+    "freshPerRequestAuthorization": true,
+    "previewAndRevisionCompareAndSwap": true,
+    "occupiedRoleDeactivation": "409 until all non-deleted members are reassigned"
+  },
+  "verification": {
+    "unitAndIntegration": {
+      "status": "passed_across_package_runs",
+      "passed": 681,
+      "countsAreNotDuplicated": true
+    },
+    "shared": {
+      "status": "passed",
+      "passed": 38
+    },
+    "customRoleApi": {
+      "status": "passed",
+      "passed": 11,
+      "includedInFullApi": true
+    },
+    "customRoleDatabase": {
+      "status": "passed",
+      "passed": 10,
+      "includedInFullDatabase": true
+    },
+    "fullApiRegression": {
+      "status": "passed",
+      "passed": 338,
+      "command": "pnpm --filter @fk/api exec vitest run --maxWorkers=2"
+    },
+    "fullDatabaseRegression": {
+      "status": "passed",
+      "passed": 268,
+      "command": "pnpm --filter @fk/db test"
+    },
+    "worker": {
+      "status": "passed",
+      "passed": 15
+    },
+    "files": {
+      "status": "passed",
+      "passed": 11
+    },
+    "webUnit": {
+      "status": "passed",
+      "passed": 9
+    },
+    "devSetup": {
+      "status": "passed",
+      "passed": 2
+    },
+    "largeReportRegression": {
+      "status": "passed",
+      "passed": 5,
+      "records": 5185,
+      "includedInFullApi": true,
+      "forwardFix": "0142_custom_role_policy_guards"
+    },
+    "browsers": {
+      "status": "passed_across_documented_runs",
+      "uniquePassed": 41,
+      "isSingle41TestGreenRun": false,
+      "acceptedCases": {
+        "administrator": 26,
+        "legacyStaffAndParent": 5,
+        "financeDesktop": 9,
+        "financeMobile": 1
+      },
+      "customRoleCases": 4,
+      "customRoleCoverage": [
+        "Real create, clone, assign and review affected members before applying",
+        "390px dialog, fresh reads and offline draft recovery with zero writes",
+        "409 revision conflict preserves draft and requires explicit adoption",
+        "Readonly LMS and payroll retain reads without edit or payout controls"
+      ],
+      "runs": [
+        {
+          "command": "pnpm --filter @fk/web exec playwright test e2e/admin.spec.ts e2e/roles.spec.ts e2e/finance-workflow.spec.ts e2e/finance-mobile.spec.ts",
+          "status": "partial",
+          "acceptedSubsetPassed": 15,
+          "acceptedSubset": "5 legacy staff/parent + 9 finance desktop + 1 finance mobile",
+          "administratorFailure": "Transport dialog opened before branches loaded; fixed resolved branch selection and disabled premature save."
+        },
+        {
+          "command": "pnpm --filter @fk/web exec playwright test e2e/admin.spec.ts",
+          "status": "partial",
+          "passed": 24,
+          "failed": 1,
+          "skipped": 1,
+          "failure": "Readonly fixture expected an EmptyState paragraph to be a heading; corrected the locator."
+        },
+        {
+          "command": "pnpm --filter @fk/web exec playwright test e2e/admin.spec.ts --grep 'first sign-in|custom readonly|signing out'",
+          "status": "passed",
+          "passed": 3,
+          "uniqueNewPassed": 2,
+          "repeatedCase": "Mandatory MFA setup",
+          "teardownPassed": true
+        }
+      ],
+      "manualScreenReaderTestPerformed": false,
+      "customRolesWebKitTestPerformed": false
+    },
+    "staticChecks": {
+      "typecheck": "passed_8_tasks",
+      "lint": "passed_8_tasks",
+      "format": "passed",
+      "diffCheck": "passed",
+      "productionWebBuild": "passed"
+    }
+  },
+  "dataTargets": {
+    "test": "futurekid_test",
+    "browserTest": "futurekid_e2e",
+    "preview": "futurekid_preview_20261007",
+    "primaryLatestMigration": "0133_payroll_reversal_limits",
+    "previewLatestMigration": "0142_custom_role_policy_guards",
+    "primaryMigrationApplied": false
+  },
+  "limitations": [
+    "Issued signed file URLs retain their existing maximum 60-second lifetime; current authorization blocks new URL issuance.",
+    "Custom class-scoped file uploads are blocked; scoped file reads require an authorized reference.",
+    "Existing system-role gates remain for parent account administration, contracts, sharing and selected deletion or archival operations.",
+    "Named receptionist, educational supervisor and transport role acceptance matrices require separate organization review.",
+    "Staging and production acceptance, restored-data permission comparison and administrator recovery remain separate release gates."
+  ],
+  "historicalFinanceVerification": "finance-verification.json",
+  "auditFindingStatusesChanged": false,
+  "productionApproved": false
+}

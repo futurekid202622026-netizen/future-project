@@ -1,0 +1,157 @@
+{
+  "date": "2026-10-08",
+  "scope": "Students directory, student profile and classes subset of ADMIN-03",
+  "status": "verified_local",
+  "implementation": {
+    "pages": ["/app/students", "/app/students/[id]", "/app/classes"],
+    "studentFilters": ["q", "classId", "status"],
+    "rawClassFilterIndependentOfMetadata": true,
+    "inactiveClassesIncludedInFilter": true,
+    "filterReturnAndScrollPreserved": true,
+    "loadedStudentCountIsNotGlobalTotal": true,
+    "scopedClientClassSearch": ["Arabic normalized class name", "teacher name", "branch name"],
+    "classSummaryCoversVisibleResults": true,
+    "vacanciesCountActiveClassesOnly": true,
+    "studentOccupancyUnavailableWithoutStudentRowRead": true,
+    "customCountVisibilityOperations": ["students.read", "finance.read", "transport.read"],
+    "classesOnlyRolesSeeCapacityWithoutFakeZeroOrVacancyCounts": true,
+    "profileSummaryAndPermissionGatedPanels": true,
+    "cacheScope": [
+      "actorId",
+      "role",
+      "customRoleId",
+      "scopeMode",
+      "permissions",
+      "branchIds",
+      "classIds"
+    ],
+    "cachedClassOptionsHiddenOnForbidden": true,
+    "cachedProfileHiddenOnForbidden": true,
+    "readCancellationPreserved": true,
+    "existingMutationContractsAndDraftGuardsPreserved": true,
+    "newDatabaseMigrations": []
+  },
+  "verification": {
+    "apiIntegration": {
+      "status": "passed",
+      "uniqueCases": 1,
+      "permissionVariants": 4,
+      "file": "apps/api/test/custom-roles.test.ts",
+      "command": "pnpm --filter @fk/api test test/custom-roles.test.ts -t \"class counts reflect student row visibility\"",
+      "database": "futurekid_test",
+      "covered": "An occupied class returns an RLS-filtered zero to classes-only custom staff with student endpoints denied; exact students.read, finance.read and transport.read variants retain scoped counts, with other branches excluded.",
+      "apiTypecheck": "passed",
+      "focusedApiLint": "passed"
+    },
+    "webTypecheck": {
+      "status": "passed",
+      "command": "pnpm --filter @fk/web typecheck"
+    },
+    "webLint": {
+      "status": "passed",
+      "command": "pnpm --filter @fk/web lint"
+    },
+    "productionBuild": {
+      "status": "passed",
+      "source": "Playwright isolated production build"
+    },
+    "browser": {
+      "status": "passed",
+      "uniquePassed": 46,
+      "desktopCases": 44,
+      "mobileCases": 2,
+      "existingAdminCases": 26,
+      "existingRoleCases": 5,
+      "newEducationCases": 15,
+      "database": "futurekid_e2e",
+      "browser": "Microsoft Edge via Playwright, desktop and Pixel 7 projects",
+      "ports": {
+        "web": 3300,
+        "api": 4300
+      },
+      "initialRun": {
+        "passed": 21,
+        "failed": 9,
+        "skipped": 15,
+        "total": 45,
+        "durationMinutes": 3.8,
+        "resultsDirectory": ".data/qa/education-redesign-results-20261008"
+      },
+      "initialFailures": {
+        "production": "Invalid dl/dt/dd grouping in new class cards and profile summary. Fixed by moving decorative icons inside direct dt children.",
+        "testOnly": [
+          "Registration backlink was incorrectly renamed by this batch although only profile backlink changed.",
+          "Two class metadata warnings have role=status, not alert.",
+          "Profile visibility event did not bubble to TanStack window listener, so no refetch occurred.",
+          "Existing accountant heading selector matched both navigation group and page title."
+        ]
+      },
+      "combinedRunBeforeCountVisibilityFix": {
+        "command": "pnpm --filter @fk/web exec playwright test admin.spec.ts roles.spec.ts education-redesign.spec.ts education-redesign-mobile.spec.ts --output ../../.data/qa/education-redesign-final-results-20261008",
+        "passed": 45,
+        "failed": 0,
+        "skipped": 0,
+        "total": 45,
+        "durationMinutes": 3.2,
+        "resultsDirectory": ".data/qa/education-redesign-final-results-20261008"
+      },
+      "finalEducationRun": {
+        "command": "pnpm --filter @fk/web exec playwright test education-redesign.spec.ts education-redesign-mobile.spec.ts --output ../../.data/qa/education-redesign-scope-final-results-20261008",
+        "passed": 15,
+        "failed": 0,
+        "skipped": 0,
+        "desktopCases": 13,
+        "mobileCases": 2,
+        "durationMinutes": 1.0,
+        "reason": "Final review found that classes-only roles receive RLS-hidden zero student counts. UI now withholds occupancy/vacancy metrics without student-row visibility; one new regression and all education cases passed after this correction. Existing 31 admin/role cases passed in the prior combined run.",
+        "resultsDirectory": ".data/qa/education-redesign-scope-final-results-20261008"
+      },
+      "countsDoNotDoubleCountReruns": true,
+      "syntheticCases": 14,
+      "genuineNewTeacherCase": 1,
+      "fixtureBoundary": "Education presentation DTOs and manager/custom role identities are explicitly synthetic. Genuine teacher login; education/finance writes blocked. Existing admin and role cases plus the unstubbed teacher case verify real behavior.",
+      "genuineTeacherChecks": [
+        "Assigned student read and keyboard profile navigation",
+        "Enrollment/fee tab unavailable",
+        "No financial read from profile",
+        "Direct financial statement read denied with 403"
+      ],
+      "accessibility": "axe serious/critical checks on tested light/dark classes and student profile states; student mobile cards at 390px and 320px. No full WCAG certification.",
+      "scopeChangeCoverageLimit": "Actor scopeMode/customRoleId cache separation was fixed and reviewed; no supported UI flow currently reloads me while retaining the same cache, so no misleading browser scope-change case was added."
+    },
+    "visualReview": {
+      "status": "passed",
+      "directory": ".data/qa/education-redesign",
+      "screenshotsInspected": 11,
+      "files": [
+        "classes-desktop.png",
+        "classes-desktop-dark.png",
+        "profile-read-only-desktop.png",
+        "students-mobile.png",
+        "students-mobile-dark.png",
+        "profile-mobile-320.png",
+        "profile-mobile-dark.png",
+        "classes-mobile.png",
+        "classes-mobile-dark.png",
+        "classes-only-mobile-320.png",
+        "classes-only-mobile-dark.png"
+      ],
+      "usesSyntheticData": true
+    },
+    "preview": {
+      "web": "http://localhost:3000",
+      "apiPort": 4000,
+      "workerPort": 4100,
+      "primaryDatabase": "futurekid",
+      "primaryMigration": "0133_payroll_reversal_limits",
+      "previewDatabase": "futurekid_preview_20261007",
+      "previewMigration": "0142_custom_role_policy_guards",
+      "isolationCheckedReadOnly": true
+    }
+  },
+  "limits": [
+    "No API production, shared or database changes in this batch. One focused API integration regression verifies the existing count-visibility contract; no full API rerun claimed.",
+    "Local UI subset acceptance does not close all ADMIN-03 or change original audit statuses.",
+    "Staging, production, remaining internal pages and public-site redesign remain separate work."
+  ]
+}

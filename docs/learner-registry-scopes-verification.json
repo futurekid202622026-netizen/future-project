@@ -1,0 +1,228 @@
+{
+  "clientDate": "2026-10-30",
+  "timezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-30T20:34:09.656Z",
+  "status": "accepted locally",
+  "feature": "LEARNER-SCOPE-01",
+  "migration": "0164",
+  "tests": {
+    "db": { "passed": 527, "failed": 0, "files": 40 },
+    "shared": { "passed": 136, "failed": 0, "files": 29 },
+    "api": {
+      "passed": 599,
+      "failed": 0,
+      "files": 54,
+      "fullRun": { "passed": 597, "failed": 2 },
+      "recheck": { "passed": 23, "files": 2 },
+      "scope": "All599 unique API cases covered across full run and targeted rerun of the two affected files; not a clean single full-suite run."
+    },
+    "webNode": { "passed": 25, "failed": 0 },
+    "browser": {
+      "passed": 47,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "realApi": 6,
+      "httpFixtures": 41,
+      "newCases": 3,
+      "screenshotsReviewed": 4
+    },
+    "typecheck": "8/8",
+    "lint": "8/8",
+    "build": "4/4",
+    "buildDirectory": ".next-verify"
+  },
+  "rehearsal": {
+    "source": "futurekid_platform_20261028_0d_20261029162302",
+    "target": "futurekid_platform_20261030_0c_20261030200739",
+    "restored": "futurekid_restore_20261030_0c_20261030200739",
+    "baselineRelations": 87,
+    "baselineRows": 1775,
+    "parity": {
+      "students": "60",
+      "learners": "61",
+      "nursery": "60",
+      "identity_mismatches": "0",
+      "missing_legacy_students": "0",
+      "nursery_mismatches": "0"
+    },
+    "ledgerParity": {
+      "invoices": "60",
+      "invoice_links": "60",
+      "payments": "40",
+      "payment_links": "40",
+      "invoice_context_mismatches": "0",
+      "payment_context_mismatches": "0"
+    },
+    "sourceUnchanged": true,
+    "baselineRestored": true
+  },
+  "runtime": {
+    "status": "passed",
+    "checkedAtUtc": "2026-10-30T20:34:01.210Z",
+    "readiness": [
+      { "url": "http://localhost:3000/login", "status": 200 },
+      { "url": "http://localhost:3000/api/health/ready", "status": 200 },
+      { "url": "http://127.0.0.1:4000/api/health/ready", "status": 200 },
+      { "url": "http://localhost:4100/health/ready", "status": 200 }
+    ],
+    "runtime": {
+      "database": "futurekid_platform_20261030_0c_20261030200739",
+      "version": "0164",
+      "runtime_connections": 2,
+      "previous_runtime_connections": 0
+    }
+  },
+  "boundaries": [
+    "Explicit administrator-only delegation, no automatic staff grants; block indirect custom-role assignment by managers.",
+    "Teachers and class-scoped custom staff receive basic projection only, never raw learner rows; branch-scoped identity create/edit are independent.",
+    "Old full-identity/family/admission/service/finance gates remain administrator-only; accountant financial projection retained.",
+    "Cross-branch identity union includes administrative creation branch, nursery branch and all stored service request branches; excludes inference from historical finance after a nursery move.",
+    "Guard canonical and legacy student identity edits, revision conflicts, replay keys and concurrent association.",
+    "Current confirmed service roster uses actual group, not pricing-source group; no pending roster widening.",
+    "Runtime TEMP remains denied; rollback-only owner probes verify definer name resolution separately from app_user entrypoint ACL tests.",
+    "API/DB tests sequential on futurekid_test; browser uses separate futurekid_e2e.",
+    "Browser ran final SQL body before Recovery-comment-only edit; clone/full DB verify final migration bytes.",
+    "No credentials/MFA reset, outbound messages, ZIP, commit, push or deployment."
+  ],
+  "diagnostics": {
+    "apiInitialRun": "Before final acceptance, Redis was stopped: first full run45 passed/250 failed/304 pending of599, primarily connection503 cascades; retained privately as api-full-redis-unavailable.json. Restarted existing Redis hidden with saved config, verified PONG and reran full suite with maxWorkers=2. That full run passed597/599: one legacy case still assumed administrator could not grant even scoped learner read, and one5185-attendance pagination stress case timed out at60 seconds. Updated the old case to assert the explicit scoped-read grant still cannot access any old administrator identity CRUD. First serial rerun22/23, with only the report still exceeding60 seconds. Set only that completeness stress case budget to180 seconds for53 scoped requests and repeated summaries, without changing assertions or production report code. Reran both affected files serially. This is correctness coverage, not latency-SLA acceptance. Unique cases counted once; not a clean single full-suite result.",
+    "databaseInitialRun": "First full run525/527; Recovery comment and exhaustive SECURITY DEFINER allowlist metadata corrected, then full527 passed. Earlier focused fixtures/probe setup corrections are documented in implementation."
+  },
+  "remaining": [
+    "NOTIFY-01 not implemented",
+    "Service-policy/registration usability pass",
+    "Cancellation, transfer, ending and seat release",
+    "Supervision operations and family course-resource rights",
+    "Full0D/phase0 acceptance"
+  ],
+  "evidence": {
+    "db-full.json": {
+      "path": ".data/qa/learner-registry-scopes-20261030/db-full.json",
+      "sha256": "79a6c95173a1a5eaaea8fea98ee6b27e2eee401b3fd8fb5d9b3f3919badbce46"
+    },
+    "db-full.log": {
+      "path": ".data/qa/learner-registry-scopes-20261030/db-full.log",
+      "sha256": "081110b57a7b2370f43f969edf8a6b7aed62eb0d9e7d44fcb05cb2ddf2c65f89"
+    },
+    "api-full.json": {
+      "path": ".data/qa/learner-registry-scopes-20261030/api-full.json",
+      "sha256": "6d12826ad8791f49f232d652b1a6403037a74bfbc1d9cab6b379784af036071e"
+    },
+    "api-full.log": {
+      "path": ".data/qa/learner-registry-scopes-20261030/api-full.log",
+      "sha256": "433962339d2b90842f7139268005fe42363108e3bb552d1fd8a7179b4c930e40"
+    },
+    "api-recheck.json": {
+      "path": ".data/qa/learner-registry-scopes-20261030/api-recheck.json",
+      "sha256": "dcf1829a967755a01020ac522a070dd5d304b0a9b857828c5937bd2c3e6da1cc"
+    },
+    "api-recheck.log": {
+      "path": ".data/qa/learner-registry-scopes-20261030/api-recheck.log",
+      "sha256": "e5d4964a38103ea518a7f0ec9ddbe19192f6c061eb265983efbc6447d1f99941"
+    },
+    "shared.json": {
+      "path": ".data/qa/learner-registry-scopes-20261030/shared.json",
+      "sha256": "328fcb4d57e3a1212c24d6652821940a2833e6cd49e81806faa73e8aafedea0a"
+    },
+    "browser.json": {
+      "path": ".data/qa/learner-registry-scopes-20261030/browser.json",
+      "sha256": "2b113153830432769abf3f2345f35de6cded8b0cf96ad83a9b31f913e00d7b40"
+    },
+    "browser.log": {
+      "path": ".data/qa/learner-registry-scopes-20261030/browser.log",
+      "sha256": "66ead948d86f0b04241a2b6a60c33d31b3596630e1b204f4caff2d3bae8f66eb"
+    },
+    "web-node.log": {
+      "path": ".data/qa/learner-registry-scopes-20261030/web-node.log",
+      "sha256": "308a55df63751ae976197f7d78c10653e98a1910fd081dbdc9151c2c2c737e20"
+    },
+    "typecheck.log": {
+      "path": ".data/qa/learner-registry-scopes-20261030/typecheck.log",
+      "sha256": "4a5d8644adc52e1d44a569fa7bd11f8a6781c5afaf416de1eb3c6524ff6d9e68"
+    },
+    "lint.log": {
+      "path": ".data/qa/learner-registry-scopes-20261030/lint.log",
+      "sha256": "3d9c2b5c0bd4b57fff4c580c8722c2d7f74101ba53df1a62208e12eb28f04895"
+    },
+    "build.log": {
+      "path": ".data/qa/learner-registry-scopes-20261030/build.log",
+      "sha256": "2915d289717c44e662159fa1b833ab6e9ed7bd518e80481e306b32676fab7901"
+    },
+    "format.log": {
+      "path": ".data/qa/learner-registry-scopes-20261030/format.log",
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    "diff-check.log": {
+      "path": ".data/qa/learner-registry-scopes-20261030/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clone-rehearsal.json": {
+      "path": ".data/qa/learner-registry-scopes-20261030/clone-rehearsal.json",
+      "sha256": "93e1c25c10e3530adf2d8da8c5aa9717c1951bd739d03b521a6760177ad40019"
+    },
+    "preselection.json": {
+      "path": ".data/qa/learner-registry-scopes-20261030/preselection.json",
+      "sha256": "39746e997493b4c5280c7cbd6be2bb00152c9b0fabe3a62d58a0ac0736c968a0"
+    },
+    "local-readiness.json": {
+      "path": ".data/qa/learner-registry-scopes-20261030/local-readiness.json",
+      "sha256": "d764046b732629ca31e32ee357e594f74a6685b18449a8db626a0304eaaea594"
+    },
+    "learner-scoped-create-320.png": {
+      "path": ".data/qa/learner-registry-scopes-20261030/learner-scoped-create-320.png",
+      "sha256": "e20f8f18c022d7ef6c47cda2dada8163e0adab7c5dec090daf1cfcfc16a19c4e"
+    },
+    "learner-shared-identity-320.png": {
+      "path": ".data/qa/learner-registry-scopes-20261030/learner-shared-identity-320.png",
+      "sha256": "1560442dec1e09078c70e0233c431c105c4606956b83829a691a13774601eba1"
+    },
+    "learner-teacher-basic-320.png": {
+      "path": ".data/qa/learner-registry-scopes-20261030/learner-teacher-basic-320.png",
+      "sha256": "a89a46e4c3dfaf6f28dfefbd9a17498ede80172f09d5f8a91e5b3bc8dbeffa1d"
+    },
+    "learner-service-only-filter-320.png": {
+      "path": ".data/qa/learner-registry-scopes-20261030/learner-service-only-filter-320.png",
+      "sha256": "a8605befe79c47dde27105df6d8e6da5a6fd69bc375ac358b9a341bc8cf58613"
+    }
+  },
+  "sourceHashes": {
+    "packages/db/migrations/0164_learner_registry_scopes.sql": "db66e87c314619ac9c96ab144471be84e3a9cd4ff890cd8ada137fd0ca95f522",
+    "packages/db/test/learner-registry-scopes.test.ts": "9636086a53b9db78c530fc0dd28f0e5ac2a6ab445ef0adcdd38281ee8f119edc",
+    "packages/db/test/learner-identity.test.ts": "d26e1d185d49547d8337fef6e0348fa1116fb5597d5cee5c039550a9ee254abf",
+    "packages/db/test/learner-nursery-admission.test.ts": "5a9ca48183498781873d871f2fbe2f81546375ef4e9f770d2466d3a448fb0e60",
+    "packages/db/test/structure.test.ts": "d2ed05f1b51d1b5236e4ccbf3ad0280d031970e58cfe0ea2e9a6f2b26e798fdd",
+    "packages/shared/src/roles.ts": "d4de6d1165fed9f655d22f146500525490f4b12694402ca9e6952f7305b8de29",
+    "packages/shared/src/permissions.ts": "309f5c66285032b13ec437f8318980b9a7c468d66ac44ba556b817089b34fca9",
+    "packages/shared/src/organization-roles.ts": "27860578f122238ef5b0b377a9750bbdc0e14f3283b70661eb8b6b66c992170d",
+    "packages/shared/src/learner-identity.ts": "4f68b747df2226063bd993996f175dae27bc5a7a6714d1664d1acfc137312146",
+    "packages/shared/test/learner-identity.test.ts": "f6d220982e6a83287c652b136a1be6b9645821c210b7511879fea9f2f5ac162d",
+    "packages/shared/test/auth.test.ts": "1fe79d557e20c81420446a9bdbb9c619d3f6dfbf5e74801da7bd30b00241fc82",
+    "apps/api/src/modules/learner-registry.ts": "c9a2ed6913efa3d13e0b3fbc477e2932f58a02b2c7f72329593b16bb51d9b0a8",
+    "apps/api/src/modules/index.ts": "273f853403018cb55963fae58514e69ade4d399a9faa0c76d771a17aa0f1f853",
+    "apps/api/src/modules/users.ts": "6ae97078c288860c98226fcdc52da022a07daa406ccabb458beb7c21c6b22e63",
+    "apps/api/test/learner-registry-scope.test.ts": "156a797c2df156eb7363724401f226983fa38010fcbe9c7cf021696ab2ee27d5",
+    "apps/api/test/learners.test.ts": "6c33c1bd84cef9932069007e1c50b0e9326b0be9432e3a95fa0f78c090e2e3ca",
+    "apps/api/test/reports-pagination.test.ts": "b2cc6557399fe8a75652e6dc3d6aa62e35336dbf4e5ae80a99fe45165c38e295",
+    "tools/transfer/README.md": "fe0c7c257e77a5df65b9d3d7b40623866e09abe0bba6f46edba015a27ba7c9cb",
+    "apps/web/src/app/(dashboard)/app/learners/page.tsx": "2c72b4257cf3667d4321dc9bfe097ed1480c05243457b394b53abd348d338a5d",
+    "apps/web/src/app/(dashboard)/app/learners/new/page.tsx": "767adfc4a95315a6361e13fe3f94a325921f788d19ee83979967115a4251645b",
+    "apps/web/src/app/(dashboard)/app/learners/[id]/page.tsx": "f4b7def546b4e6a37ed7bf19aeb666ed03664c142b198733ed5e53b08e3273cd",
+    "apps/web/src/app/(dashboard)/app/learners/learner-context.ts": "d512964504422a3d00a22b4038eb79e55060149a5e23a6ae8b02c5200124b6e8",
+    "apps/web/src/app/(dashboard)/app/roles/page.tsx": "29254ec938fede7770c090310012b79942eb8d28b7b9fe13494e9c5d4fdca00f",
+    "apps/web/src/app/(dashboard)/app/users/[id]/page.tsx": "242199d144c5f49b851230535037f7d247a5028a2ce5827af789e33a1ab4be83",
+    "apps/web/src/components/app-shell.tsx": "d805543d69643d99ef2aa08f3748344160b10260ccc2ab90681aefd2dbcb34ed",
+    "apps/web/src/lib/format.ts": "5f7822ca8478a394fa9f169720f071622487397b5b84f6c8c5581712e19ec304",
+    "apps/web/e2e/learner-registry-scopes.spec.ts": "cceb7df840760e1df2fe8b346d2a7462eb8a23a7de9c8db759bb91adc592c0e8",
+    "apps/web/e2e/learner-registry-scopes-ui.spec.ts": "9edc243a2f0f54fb77203e6c03e6b5a06cf6391593062e41d167292ff8b163f9",
+    "apps/web/e2e/roles-edit-ui.spec.ts": "3d952468caca7fde2aed2afb2b96a33f8b44e7966e6263d75ffa16e80a254036",
+    "tools/qa/learner-identity-rehearsal.mts": "72382fca1bb7a95ffab799bd92de69579666dd9b429dc04eca96ae31a3b61baa",
+    "tools/dev-setup/select-learner-preview.mjs": "6f66f6f2e834b554b8970b0f17da57af06a8ff0328be4c3d62be1e8e86b05a63",
+    "docs/learner-registry-scopes-implementation.md": "20830e7801113d7683061c345003efef3ff828392d7359d1f51371bb2cb97f33",
+    "docs/platform-development-execution.md": "9953c3d7fd84cf912d1acef4e66cc92de743acbdc1bf02d1ab6aea457bcacb42",
+    "docs/development-roadmap.md": "72bb37d31846e4b57af2c221ec887fa8da354b74c7538c371790771cbd6d62ee",
+    "docs/learner-access-development-plan.md": "2ce3d015580a94de451e992e9e4a05227c03046bcba771fc6a071d3a64f1f1d1",
+    "docs/runbooks/local-development.md": "9cb91a63220e045ab600cf0ef52fa15d411ff7cfc072da3800fabbc113624677",
+    "docs/subagent-register.md": "c80e60a9bcb8d63ee3d33b6fd9ef224fe6fecde4b53afaabe3ccb2c10dc8e604"
+  }
+}

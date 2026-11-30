@@ -1,0 +1,322 @@
+{
+  "clientDate": "2026-11-01",
+  "timezone": "Africa/Cairo",
+  "implementationStartedOn": "2026-10-31",
+  "acceptedOn": "2026-11-01",
+  "recordedAtUtc": "2026-11-01T06:14:21.011Z",
+  "feature": "NOTIFY-01 phase3: current branch meeting notifications",
+  "status": "accepted locally",
+  "migration": "0167",
+  "tests": {
+    "db-full": {
+      "passed": 559,
+      "failed": 0,
+      "files": 43,
+      "scope": "Full suite."
+    },
+    "api": {
+      "passed": 58,
+      "failed": 0,
+      "files": 5,
+      "scope": "Targeted five files, not the full API suite."
+    },
+    "worker": {
+      "passed": 20,
+      "failed": 0,
+      "files": 6,
+      "scope": "Full suite."
+    },
+    "shared": {
+      "passed": 142,
+      "failed": 0,
+      "files": 30,
+      "scope": "Full suite."
+    },
+    "typecheck": "8/8",
+    "lint": "8/8",
+    "build": "4/4 (.next-verify-meetings)",
+    "webNode": {
+      "passed": 25,
+      "failed": 0
+    },
+    "browser": {
+      "passed": 8,
+      "failed": 0,
+      "realApiCases": 6,
+      "httpFixtureCases": 2,
+      "newCases": 0,
+      "extendedExistingComprehensiveCase": true,
+      "screenshotsReviewed": 2,
+      "scope": "Real admin/parent meeting announcement, current detail, changed URL/time, cancellation without room/notes and preference revocation; direct dispatcher via guarded E2E harness; actual worker lifecycle tested separately."
+    }
+  },
+  "rehearsal": {
+    "source": "futurekid_platform_20261031_0c_20261030223642",
+    "target": "futurekid_platform_20261101_0c_20261101054937",
+    "restored": "futurekid_restore_20261101_0c_20261101054937",
+    "baselineRelations": 92,
+    "baselineRows": 1776,
+    "sourceUnchanged": true,
+    "baselineRestored": true,
+    "preferenceShape": "Compare existing fields excluding new meetings column."
+  },
+  "runtime": {
+    "status": "passed",
+    "checkedAtUtc": "2026-11-01T06:10:54.359Z",
+    "readiness": [
+      {
+        "url": "http://localhost:3000/login",
+        "status": 200
+      },
+      {
+        "url": "http://localhost:3000/api/health/ready",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:4000/api/health/ready",
+        "status": 200
+      },
+      {
+        "url": "http://localhost:4100/health/ready",
+        "status": 200
+      }
+    ],
+    "runtime": {
+      "database": "futurekid_platform_20261101_0c_20261101054937",
+      "version": "0167",
+      "runtime_connections": 2,
+      "previous_runtime_connections": 0
+    },
+    "notificationOrganizationsConfigured": 1
+  },
+  "invariants": [
+    "One item per user and meeting; actual current account, branch, role/denials/assignment and guardian meeting rights.",
+    "Changed/cancelled occurrences supersede old ones permanently; cancelled projection excludes notes/room.",
+    "No historical backfill or automatic meeting reminder, course-family grant, external channel or transfer package.",
+    "No new definer entry point; private invoker helpers are not executable by runtime.",
+    "DB/API/worker sequential on futurekid_test; E2E separate futurekid_e2e, direct guarded dispatcher call.",
+    "Only /root worked on this phase; no new subagents."
+  ],
+  "diagnostics": [
+    "First focused run had seed baseline mt1 typo and a missing compatibility branch deletion for an empty fixture assignment; corrected, final focused26/26.",
+    "Initial API0 passed/14 failed and browser startup timeout while Redis was stopped; existing localhost-only Redis restarted without reset, final suites passed.",
+    "Fixed literal test SQL helper lint annotation; final lint8/8.",
+    "Notification room validation reuses the shared HTTPS contract. An added uppercase write fixture was rejected by existing database URL validation; preserved that rule and restored valid lowercase write input before final API acceptance.",
+    "Initial sandbox build could not fetch the existing Google font; retry with old build artifacts had a native Turbopack process startup failure. Fresh .next-verify-meetings build accepted.",
+    "Existing Redis5 and Windows standalone link warnings remain.",
+    "Generated .next-verify-meetings output was initially included in lint; added a precise generated-directory exclusion to Git, Prettier and shared ESLint config, then full lint8/8 passed."
+  ],
+  "remaining": [
+    "Registration/announcement/attendance/report/assignment/escalation events, course meeting resources.",
+    "Meeting reminders, external channels, quiet times, digests and remaining platform simplification; fullNOTIFY-01/0D/batch0 remain incomplete."
+  ],
+  "evidence": {
+    "db-full.json": {
+      "path": ".data/qa/notification-meetings-20261101/db-full.json",
+      "sha256": "85a0c204e24ea2ec14411a55ec475878ee9337999f922edc0b4b106bf766a05c"
+    },
+    "db-full.log": {
+      "path": ".data/qa/notification-meetings-20261101/db-full.log",
+      "sha256": "0b4a1559c93b9e073e9307a2b8979144c23d5339ebedb1298459441eeca7f8ee"
+    },
+    "api.json": {
+      "path": ".data/qa/notification-meetings-20261101/api.json",
+      "sha256": "b625725143a174e2ca3f185ae08f90599fabcd7febe9bb75eed33ea7da467e54"
+    },
+    "api.log": {
+      "path": ".data/qa/notification-meetings-20261101/api.log",
+      "sha256": "a89dcd2ad66d8c653ef1e2fd1421f04614e3556fbb3a080ec587fd377e5077ab"
+    },
+    "worker.json": {
+      "path": ".data/qa/notification-meetings-20261101/worker.json",
+      "sha256": "ab507d8f7ddea32c11bb5ca479562d5829e28ef9b697546adbed5be3ace9d538"
+    },
+    "worker.log": {
+      "path": ".data/qa/notification-meetings-20261101/worker.log",
+      "sha256": "e21ba50cd026aa4a73af5385a7d489ddf4387fdda8c18869f8f4379f7cc045fc"
+    },
+    "shared.json": {
+      "path": ".data/qa/notification-meetings-20261101/shared.json",
+      "sha256": "2beebe792bf318f0b54a81c9b70bb15764d0a75b72cda6a19d0676b9a05d9ec1"
+    },
+    "shared.log": {
+      "path": ".data/qa/notification-meetings-20261101/shared.log",
+      "sha256": "8edfebef101fa1cbf4c4edc3027f9bc289be6f1b0d6e7bbc8bcae4a20799d959"
+    },
+    "browser.json": {
+      "path": ".data/qa/notification-meetings-20261101/browser.json",
+      "sha256": "a970602bb45602f1074633a5c11d61f9bb648c8d5321c12b47c1bbf38193bae2"
+    },
+    "typecheck.log": {
+      "path": ".data/qa/notification-meetings-20261101/typecheck.log",
+      "sha256": "5c6f5e66ed4d21ec41bb128c50ce20044dd831162713eb9a21770052fb9d6d1d"
+    },
+    "lint.log": {
+      "path": ".data/qa/notification-meetings-20261101/lint.log",
+      "sha256": "4d1dacec730f1e5567e2717578f0f22126715cec2f299e077e5bbb6ece51bdbe"
+    },
+    "build.log": {
+      "path": ".data/qa/notification-meetings-20261101/build.log",
+      "sha256": "6be679c75c5dcf19fd4bbb307571c0809649f02e7464db1e3765ca55abfa7fc0"
+    },
+    "web-node.log": {
+      "path": ".data/qa/notification-meetings-20261101/web-node.log",
+      "sha256": "690f8fd45fadc93a57bf9141b90f45428eb9292f1475711607128a09f72daa7a"
+    },
+    "clone-rehearsal.json": {
+      "path": ".data/qa/notification-meetings-20261101/clone-rehearsal.json",
+      "sha256": "8808c4927829f803a79715372cc44693f393e9366e9b4b1c1929f792c3b808f9"
+    },
+    "preselection.json": {
+      "path": ".data/qa/notification-meetings-20261101/preselection.json",
+      "sha256": "26c472249d81966cbf01a73f2334db33c1d00f3af7bd472d0936cbde10e6cea0"
+    },
+    "local-readiness.json": {
+      "path": ".data/qa/notification-meetings-20261101/local-readiness.json",
+      "sha256": "82bcc3a254a8cc176d56c8a46ff25e3c73450419403d6423932caecdb922c51a"
+    },
+    "preview-processes.json": {
+      "path": ".data/qa/notification-meetings-20261101/preview-processes.json",
+      "sha256": "f8da46fe79998bfe402a2dfb031b0def5f97e6e0ef349a26bff47cfd87ef5131"
+    },
+    "preview-stop.json": {
+      "path": ".data/qa/notification-meetings-20261101/preview-stop.json",
+      "sha256": "30e80253b8cc45659eba289304cf5a97944db9225fc27b3df6eaa6c266500824"
+    },
+    "redis-process.json": {
+      "path": ".data/qa/notification-meetings-20261101/redis-process.json",
+      "sha256": "40cfe9a34fda5558d51744ac29d966b0b15502c0ec990553babfc5bcf7bac87f"
+    },
+    "meeting-scheduled-320.png": {
+      "path": ".data/qa/notification-meetings-20261101/meeting-scheduled-320.png",
+      "sha256": "8e3dd062141a7cc99a55c601f4742f9351b2d3d52e3afbb5fb91c37ee974da00"
+    },
+    "meeting-cancelled-320.png": {
+      "path": ".data/qa/notification-meetings-20261101/meeting-cancelled-320.png",
+      "sha256": "129ac8c550eb5219722e278797f09a0f9278a4c3c4e20efe1f14ffc4cda83696"
+    },
+    "browser-before-redis.txt": {
+      "path": ".data/qa/notification-meetings-20261101/browser-before-redis.txt",
+      "sha256": "374cce4b1615e5df14fd31b4e29056c839ca6a99ac23bf9f2923ef2adbcb2b45"
+    },
+    "build-before-fresh-directory.log": {
+      "path": ".data/qa/notification-meetings-20261101/build-before-fresh-directory.log",
+      "sha256": "39fff59f1a02051b5dca9099b689bc99038ba20d090bb38bfeff0888dd80dffe"
+    },
+    "final-format-check.log": {
+      "path": ".data/qa/notification-meetings-20261101/final-format-check.log",
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    "final-diff-check.log": {
+      "path": ".data/qa/notification-meetings-20261101/final-diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "sourceHashes": {
+    ".gitignore": "fe9b2b227fc9d297c7b412feaa9e95cbcc3e37c30933630c2733437f6df15007",
+    ".prettierignore": "ec410dc9e6e1f96645e40b2c5d08b676758a317ea60ba1a12b9d843412ed518b",
+    "packages/config/eslint/index.js": "cc772fbbf646f19009ba558eec4fe5e665a09f29afefb1202b861acf46022452",
+    "packages/db/migrations/0167_notification_meetings.sql": "76e179fc2ef3c9bbd0c87850b983b7d816102a39373fe6a129049362cebcf3ef",
+    "packages/db/src/schema/notification-center.ts": "a0d6aab18aeb13eb4d38a194581186dadd4512edd0549d53ac42b027ce43eb5d",
+    "packages/db/test/world.ts": "ca4dea629f0e97d1dc9c8a16dddaaded11d58b74f2ca1ffd99cd73b83fe96438",
+    "packages/db/test/notification-meetings.test.ts": "4bbae9eb4e8c1880e7c7f93154961a726a10569a0d41fac58cf20019dd83f7d3",
+    "packages/shared/src/notification-center.ts": "a6fa762a5da864a3de7b971578d660f962e84b50516cd10454961b6174d9cdea",
+    "packages/shared/test/notification-center.test.ts": "d942d37f5566cbc45f7f96c103f63cde9e404240b8b6e997a0777c43a5baa42e",
+    "apps/api/src/modules/notification-center.ts": "6bea6c33e3521e32dbf84ab4d31fc09acf8db92493683ef2a1e7746b2ae7c874",
+    "apps/api/test/notification-center.test.ts": "020ecd259ac1b2161739d9eaea44eeff49168fcd41825643d71a7c4bb3e9df33",
+    "apps/web/src/components/notification-center.tsx": "951cca8c29a73780a7cd99211cb93a561d95abf39143333935b1dec96d081b28",
+    "apps/web/src/components/notification-meeting.tsx": "c3caef6071d191407fc3ed9870c622cfade93f437e6e60f638f300b26c218cde",
+    "apps/web/src/app/(portal)/portal/notifications/meetings/[id]/page.tsx": "751cb52d6b969d781dd0451aff0fcae04e88b90529da118a515147171b1f7a1b",
+    "apps/web/src/app/(dashboard)/app/notifications/meetings/[id]/page.tsx": "751cb52d6b969d781dd0451aff0fcae04e88b90529da118a515147171b1f7a1b",
+    "apps/web/e2e/notification-center.spec.ts": "22ae4df2b2cf046e55a52581c9829f31e6a6b0a919b6ff980c81b826813c3fad",
+    "apps/web/e2e/notification-center-ui.spec.ts": "265773235e26b1db9496f18035b06e6fb7d40ba2d827c4c2f1f40dddb28b9429",
+    "tools/qa/learner-identity-rehearsal.mts": "8c43660a9ae3816dfdba7df072c806455413f966a82df5cff4375149482fdf19",
+    "tools/dev-setup/select-learner-preview.mjs": "0096c72692bda79ab27b26363dac0b431b79d48241ebc38032e2cc1b76fb72be",
+    "docs/notification-meetings-implementation.md": "3459074721845b55bc5c3fd70686dabb9f81c5ad954d1771f5e992604cd7ea72",
+    "docs/notifications-development-plan.md": "bfdf5809b9fd0fdbf8103c128796c1939678c856dfb356f8e7410c433191b847",
+    "docs/notification-payment-receipts-implementation.md": "5168653be2e14376534e094ced8fb87314404ae8644d797aaa34dea3b429d79d",
+    "docs/platform-development-execution.md": "efd98d9d0fbb5316f2404e87b0f1db198372260af20388bf214e2260fb9cebac",
+    "docs/development-roadmap.md": "907a470d239c5947743464e30a0ca75d3d76891643dddc5a4ec10543304708b3",
+    "docs/subagent-register.md": "e270698e1ad214439c947760053310a3527dbc17a95c2b14e35998f861b85dd5",
+    "docs/runbooks/notifications.md": "2e3d11b48d7eb6641606f93c102f4981d6bfe62d5bc40e53331290f68c09f406",
+    "docs/runbooks/local-development.md": "4e4553a7d5f0b24522d0080bf33f6ac7414457635d96e3d7a6d2ea5895be7366",
+    "docs/DECISIONS.md": "9e4a530438aab560f948c054bad350cbeae66073f95bf1a491e996407443ccd1"
+  },
+  "frozenMigrationChecksums": {
+    "0001_extensions_and_helpers.sql": "afc45e06908d6ebd30e4e13a9a5f8f6fe3a834b5836e7ab7a634951ed7f4590a",
+    "0002_core.sql": "818f5996f93ab1de00802cbe5a8fa3a23c55b486c544fd0b91ea9be05a10281b",
+    "0003_students.sql": "4d9e3faf65e64a29ea3af960f8d33b2bbaf66ecc6b7ce0a4fd2779491167bd8d",
+    "0004_academics.sql": "ffceca54a46ec03c0cbdd38132e4cba3685aac842533ee2cd3f486180d1fe0da",
+    "0005_finance.sql": "0aa0c497dd0aca8eb0e598a0eef9f24132a2f8b12f67ca3bd08038d8f760a31b",
+    "0006_audit_and_notifications.sql": "d9760f22000756da7d2b71c5bbe1614387569d216739be72fd5059221acd5a48",
+    "0007_auth.sql": "aaacbf3e0deb3252ffce8d9a6fa282563eceb1c12ee91d231a2619b9e9660303",
+    "0100_rls_helpers.sql": "3851f09cd553c99fdd280d1c7eb42b34cf17b077e3780ffb410591bc298c36b7",
+    "0101_rls_organizations.sql": "b70f78ece1bc2a916c407eadcbfb8ed0b3f7883d5d2c3bc462b4a55b056f7659",
+    "0102_rls_branches.sql": "7da6223e9f53754d4cbd455ba54a03ccce8e057877000d55a0330aa6369f0b30",
+    "0103_rls_users.sql": "84e8db8bf4e35203bb729af8f090850d40bbe4cfbf683040fa8a7c0c484da78c",
+    "0104_rls_user_branches.sql": "883cd9b1ee05b5f5aea8f8ed204ee33e418424e71656474452e27b179d252e43",
+    "0105_rls_user_permission_overrides.sql": "184a8de00b42220a9b26d704c1686c470df35ddf6e228af0714199741991e64d",
+    "0106_rls_staff_profiles.sql": "65524c2153a2de09612add7d5a93e0307d2f4fafd605ab872abdb2c71bb42fe2",
+    "0107_rls_classes.sql": "fa2bf93e4a4f5a0b32bf7450e849e4a6e09e9a43182cd5194c9dbe0133e5bc31",
+    "0108_rls_class_teachers.sql": "54161e7fc5ef0c0991a1a0d86482e5f2676913aaee124a1760a58304220184ef",
+    "0109_rls_students.sql": "84bce9c7465ce9a110aaf2835d0793bd29a20804e11c2d838898e7c490134393",
+    "0110_rls_guardians.sql": "aa6d5f84835c788df3779cde5a1a8c0e06f871e481772f47fd48ab18b09bdd76",
+    "0111_rls_student_guardians.sql": "863c1e5198d9297788c543779f7ef3c1911c2c9826d5113ddd121bec6f6276f4",
+    "0112_rls_guardian_identity.sql": "ddf35061c4a8eb97155e81ea65d39d8d094a38c5bb1768e318a376fcca80ccb4",
+    "0113_rls_student_health.sql": "96530da71984b47d256419c60037dcb364f2f950a7a59bb13d8f315ca18d93f7",
+    "0114_rls_student_enrollment.sql": "6b4719dbdb841a16edfddc985689b7c624949d6c473a34a36c3cf7c206cedca7",
+    "0115_rls_pickup_authorizations.sql": "a0f44c6ec2c5234d0be6432280fe3bb33da420109aec2c5a1b8be3496afe7eee",
+    "0116_rls_files.sql": "873fc976524d83f696db46c873aeda5f33e3fb870ecb989c895889093586d1fa",
+    "0117_rls_student_attendance.sql": "c021707b5b45e2f4e2acf35f8a5d5cead391e2c908a8fbe2520675fb3f9b5740",
+    "0118_rls_staff_attendance.sql": "e111a25ca615eb51510d3d619c60d4116d5c017472f6d39ac0f673d54ed21529",
+    "0119_rls_evaluations.sql": "48dc8f36a82617579dd6bf5ae6bded1de3a75973915fcdb832b70b9110da1c66",
+    "0120_rls_behavior_notes.sql": "6bc5d2aabf486a9a1e561fdc1c8621b95ced69d4f1a687d5daaeb03e5d0db9a2",
+    "0121_rls_lms.sql": "a80f10250492833112a960d934044e3a85335bd098c8be301efd31e572848ad9",
+    "0122_rls_meetings.sql": "a48fedb6a42d08608923ea407d9c89ffe617be146e6d3ce74f4c699bc6b84e67",
+    "0123_rls_transport.sql": "a32776a2eeb521bb88f851cd41aa31ee66bfeb77f6ff492ce70a19b2297cc174",
+    "0124_rls_finance_ledger.sql": "3966e384d63537273e104f3257cd0ce53e08c283cf65087539ccb2331b4075db",
+    "0125_rls_payroll.sql": "b014249c859e9b731f75ce453a867da4219b8805bacc864635044c74d0eed9de",
+    "0126_rls_audit_logs.sql": "660389902bf879ae404f3830d065ed13c22df03b34b6e7763c71301ef1471385",
+    "0127_rls_notifications.sql": "4652d586807dc0c78a820c559cb39e01951bb9a7f7673562974bcc118dc5f215",
+    "0128_rls_sessions.sql": "351aa8a715d5d6d1668d69673c85fb92f3b141759d14ea04f0a144c5f8cb8900",
+    "0129_rls_auth_tokens.sql": "b997e20997842fa02f746b13694f522641702178df4f4556e8d0413e39b9f035",
+    "0130_rls_two_factor.sql": "7178c66c45ff93a232a9f3df4ac15b15071e1dd09b8a68b45d746c1f3cc38e5f",
+    "0131_rls_share_links.sql": "af4f5ee937e6e27c24b855987128dba7523c139d17caa12babed386eececf0b7",
+    "0132_site_and_enquiries.sql": "b4cd77f0651bd6301bfc70c49507a1199df87d1d1ef992e932f1de3625791cf4",
+    "0133_payroll_reversal_limits.sql": "f26933e5c0d5ee013ca221c7655b4516a2c65a66b4bc608a38ca272c3100b200",
+    "0134_financial_invariants.sql": "4aa33c324ff2766a6de540f664293a113c449c78313efb4bbdc33090f8e3a1e8",
+    "0135_organization_calendar.sql": "e773e7d857cc21e56da7fe2ef11b009d7359e90ff3b48b9672d0cabd35de0656",
+    "0136_partition_maintenance_boundary.sql": "b6ae7df16a6ef01fd36c7a0ba317e31bbe23a3858d5a15ea6abc1416801a0cb7",
+    "0137_file_scan_dispatch.sql": "3aed190d9da5e0aee7ce56458ccb907f2368e1926858fb121eeae80dc2939004",
+    "0138_edit_revisions.sql": "1a5355062ea3d8a9741c7996d067c6eaa15e0b4612cda9b225c184708960321e",
+    "0139_finance_operation_capabilities.sql": "d0392e9bd399706dd17161817e71458077b08b47f1ae087b1045210041a96f11",
+    "0140_finance_file_privacy.sql": "4f778972be5d06e78f6c4956bdf17e530a7f447df0bbcb74d0b9f6b4f872ef7e",
+    "0141_organization_roles.sql": "34fcedfc69afc9cc590b69f29dade9da6702b653c89fb420e875ec080bc03c73",
+    "0142_custom_role_policy_guards.sql": "2733c6aa3f55ed5ad12081ceb8de0ddb1b2c5ed0df3c9ec4e7ebeafdf27cb6e8",
+    "0143_education_stages.sql": "7f65261db24b3ce066cfca1af1c57fe3d5c3c78a7b34dac4d3a862a1740797be",
+    "0144_attendance_cards.sql": "afd2b15025d9a932bee50f8430464dd3660ad7de29dc92551e0fe4b93178c703",
+    "0145_staff_attendance_cards.sql": "777f1ef234720dbd7937b36fd9763700e90582abc899754468b8dfba4520ceb0",
+    "0146_learner_foundation_snapshot.sql": "5ccc842b24f21d48704184b7678a674f06e1847f809e53b94b5fa229d7c2c50d",
+    "0147_learner_identity.sql": "f6d3d79c4538d9806e4e798967d128f08953c87fff5bc2239480e6f7c00a4374",
+    "0148_learner_nursery_admission.sql": "8b70bec1160c77bae465e94aee3873b97b8b6dc7a329ad470f3c329bdc5e5a6c",
+    "0149_guardian_nursery_rights.sql": "8f5e8ffee413b85ea2d555e7a248a715283f3c103b58e6d04a3ed889da717822",
+    "0150_staff_nursery_assignments.sql": "a0825c750facb03cba8f04ca07273aa24c1d2f40c2b299987ce82002a4b8f3f5",
+    "0151_service_scopes.sql": "dd93c7efd71c38469cc9195bb9f58285f5fd378d86c4538a9a55cc4b4fb2f2ba",
+    "0152_service_policies.sql": "f925e69a8bc024244592c085e4785211d423dc43e6c1547c22545a032d082b24",
+    "0153_service_policy_lock.sql": "060ae85d3196caf75b72c3a2c16046fc7d10f5f1316b1efda05902272a718601",
+    "0154_learner_family_services.sql": "24d8d709d620598a2fe8bb15178bcbaad7d48937de46b8f4d7efcf17f0c6fdba",
+    "0155_supervision_assignments.sql": "b84d0e00707db0a219f922577dda1900ce091d54554fff6b36ebc805b5be46aa",
+    "0156_course_registration_rules.sql": "5162bfd28ce63174e1609dd34e55d8753f284ca46e4b549f38724eece9050be8",
+    "0157_service_registration_requests.sql": "63034c46ba45a170e25307bd4ccc93a3232575d1845f3fbc19ba771fec9943de",
+    "0158_service_group_offers.sql": "05b84d389efde4bc40eb56a1f729a77853fe8cb94e01b7138fb56a5d72d706c4",
+    "0159_finance_ledger_accounts.sql": "b8295f8368671cd840a4d227455afa68af852b8536d8ed4e57a95ed4b3cc6049",
+    "0160_service_invoices.sql": "5618f86cba78c4b5d40f6e506297167e251d1b7dba4b578efd73cfecc061bfcd",
+    "0161_service_enrollments.sql": "aa025dd793aeb1fe3b8035483dd44c763097b228fe1ea837775026cf2baee2cb",
+    "0162_service_monthly_billing.sql": "5a3ff4c2b3ebd605a54c41e96f59333157c4cb86ed25fd4360cbb91ab48f9a1a",
+    "0163_service_group_assignments.sql": "be771e4fcb513966081ac044c6379c0f11443d3570a3099bb310fcdc53182f7a",
+    "0164_learner_registry_scopes.sql": "db66e87c314619ac9c96ab144471be84e3a9cd4ff890cd8ada137fd0ca95f522",
+    "0165_notification_center.sql": "7aca06aaa5a4633d3c62fa8402043f22246ea3adb2443458612f42c4abca873b",
+    "0166_notification_payment_receipts.sql": "182af167223e1bed2d460d1cf6a9468b3f08f5aa26b695715a450890404a2670",
+    "0167_notification_meetings.sql": "76e179fc2ef3c9bbd0c87850b983b7d816102a39373fe6a129049362cebcf3ef"
+  }
+}

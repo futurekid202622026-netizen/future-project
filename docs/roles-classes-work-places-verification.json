@@ -1,0 +1,193 @@
+{
+  "clientDate": "2026-10-30",
+  "timezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-30T04:42:46.252Z",
+  "status": "accepted locally",
+  "scope": "View role permissions, edit custom roles through existing reviewed flow, customize valid subsets of three staff defaults into separate roles, clarify and hide empty custom-role search; simplify dated nursery work places while preserving scope and legacy setup; add synchronized branch filter and compact class filters/cards. Existing0163 preview/API, no schema/shared/API changes.",
+  "tests": {
+    "webUnit": {
+      "passed": 25,
+      "failed": 0,
+      "files": 4,
+      "newCases": 8,
+      "scope": "Full web Node suite including date boundaries, whole-list preservation, duplicate/capacity guards, exact-original conflict matching and role/employee binding."
+    },
+    "browser": {
+      "passed": 44,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "realApiCases": 6,
+      "httpFixtureCases": 38,
+      "workPlacesUiCases": 23,
+      "classCompactCases": 3,
+      "rolesEditUiCases": 3,
+      "educationStageRegressionCases": 9,
+      "viewports": [1440, 1280, 390, 320],
+      "screenshotsReviewed": 6,
+      "scope": "Unique cases across two final runs on isolated futurekid_e2e. Broad run43passed; its remaining real journey used aria-label while class cards are labelled by their headings. After correcting only that test selector, a separately prepared targeted run passed1/1. One real admin MFA/role/work-place/class-filter journey plus five existing real role journeys; remaining38 use explicit HTTP business fixtures with genuine sign-in and verify presentation/client guards, not server authorization."
+    },
+    "typecheck": "8/8",
+    "lint": "8/8",
+    "build": "4/4",
+    "buildOutputDirectory": ".next-verify",
+    "databaseSuiteRerun": false,
+    "apiSuiteRerun": false,
+    "reason": "UI-only work;18 retained backend source hashes compared with accepted0163. The real journey exercises existing roles, revision-guarded assignments, history, scopes and classes API."
+  },
+  "runtime": {
+    "status": "passed",
+    "checkedAtUtc": "2026-10-30T04:42:42.222Z",
+    "readiness": [
+      { "url": "http://localhost:3000/login", "status": 200 },
+      { "url": "http://localhost:3000/api/health/ready", "status": 200 },
+      { "url": "http://127.0.0.1:4000/api/health/ready", "status": 200 },
+      { "url": "http://localhost:4100/health/ready", "status": 200 }
+    ],
+    "runtime": {
+      "database": "futurekid_platform_20261028_0d_20261029162302",
+      "version": "0163",
+      "runtime_connections": 2
+    },
+    "schemaChanged": false,
+    "localProfilesChanged": false
+  },
+  "retainedBackendHashes": {
+    "packages/shared/src/service-group-assignments.ts": "7b94f5e760fec1602cf41dea2a26d24921c103eda0b5f4fab21c473016092e43",
+    "packages/shared/src/service-enrollments.ts": "7ca757c9dafc446b815262af59d8662555259e3938fcd3b8a30bd40b660a6e2d",
+    "packages/shared/src/service-offers.ts": "2c91c94bfcd09c0ffab94656a1d3e28e0b8268a67063b8deb02be77682bef305",
+    "packages/shared/src/service-requests.ts": "2ff9f595a970464eac05ccfcb26cb653606e6f69ce510243a1c909f7946fe73b",
+    "packages/shared/src/index.ts": "03e4f0194d1be7db3114720b5b0eef8b2f82db68941d24e1df565d7f9c4a4b49",
+    "packages/shared/test/service-group-assignments.test.ts": "71cf2a9628aeca16f183600b2e640738856971aade45c911d85dc44536dded5e",
+    "packages/db/migrations/0163_service_group_assignments.sql": "be771e4fcb513966081ac044c6379c0f11443d3570a3099bb310fcdc53182f7a",
+    "packages/db/src/schema/service-group-assignments.ts": "d6f47dd72052c6b9f5ce47f5d909cf91e6845001f10515c2e63bfcc532c9e407",
+    "packages/db/src/schema/service-enrollments.ts": "585786f8ddca9ed375d35c979650fded5450419a9d819b0c3ed843354768391a",
+    "packages/db/src/schema/index.ts": "5ecb3e3d598382d8f4ad200ad61b40e94c68037b933adf1eb4cf7eb498d662af",
+    "packages/db/test/service-group-assignments.test.ts": "e70462759705d6e24e9a418af7a50ab36c886055c38376d1648a0d007543e1b4",
+    "packages/db/test/structure.test.ts": "af5c84a15e2a4cd31493920406857b0205d9ca960d93e666506aa67ad4717299",
+    "packages/db/test/learner-identity.test.ts": "dde72242b305a1c34890430a2377d17ee755474d867a44936ff533756b07c54f",
+    "apps/api/src/modules/service-group-assignments.ts": "186025443f3ffa588b9c724e49434c0369a139aea2e39bdf04f6759135c400dd",
+    "apps/api/src/modules/service-enrollments.ts": "447287bc74746528446269e787b3555546d1cf1a407ed04ccbe1a2a7087862a9",
+    "apps/api/src/modules/service-requests.ts": "9e07508a7ab16811e6fb9379ea4a893f231086f2c174f36996981f8d89977ad0",
+    "apps/api/src/modules/service-monthly-invoices.ts": "91bcb0c2dbfc69403ccb9ca4685984008ad748d2d994d83045eb82400675ea55",
+    "apps/api/test/service-group-assignments.test.ts": "5ad630752bd54e7670a584a4ce2cf154e6739d77b81b4d9f0d63161b8d4e4c65"
+  },
+  "invariants": [
+    "System role definitions remain unchanged. Customization explicitly creates an independent role from a valid subset, removes incompatible/dependency-incomplete permissions, preserves MFA, and never transfers existing users automatically.",
+    "Custom role editing reads a fresh definition and retains existing impact preview, expected revision, audit and API authorization. View-only actions cause no role writes.",
+    "Legacy nursery bindings are all shown with blank start dates. First dated setup requires explicit review/acknowledgement; over100 bindings are not truncated. Empty explicit scope never falls back.",
+    "Each dated-place intent is applied to the full list. Conflict rebasing preserves unrelated branches and refuses changed/removed originals. Actor, target role, scope and legacy-source changes lock the draft.",
+    "Teacher branch-only affiliation never grants all classes. Work places do not change role grants, salary, shift attendance, supervision or service assignments.",
+    "Class filter uses the existing allowed branch context and stays synchronized with the header; all prior filters and occupancy/privacy rules remain. Touch controls retain44px targets.",
+    "No migration, local profile or selected database change, credential/MFA change, transfer ZIP, commit, push or deployment."
+  ],
+  "diagnostics": {
+    "browser": "Initial run38passed/6failed: four failures were test selectors for implicit labels/EmptyState text; two exposed locally authored validation messages being hidden by the generic error translator. A dedicated WorkPlaceDraftError now exposes only intended local messages; arbitrary transport/API errors retain existing translation. Final broad run43passed and one real journey failed only because a newly added class assertion read aria-label instead of its aria-labelledby heading. After a test-only correction, that journey was rerun on fresh fixtures. Unique accepted counts are44; repeats and partial failed journeys are not added.",
+    "build": "Initial isolated Turbopack worker creation failed; retry reused the failed cache. After verifying the exact generated .next-verify path, only that directory was removed and the ordinary build passed. Existing Windows standalone long-link and local Redis5 warnings remain.",
+    "runtime": "PostgreSQL was recovering after machine restart at initial E2E preparation. It reached ready without reset/reinitialization; stopped Redis and preview services were relaunched hidden using existing profiles. No selection or credential changes.",
+    "inheritedLimitations": [
+      "The existing assignment PUT validates all retained active catalog resources; an obsolete ended place may need explicit archival before another edit saves.",
+      "A failed background catalog refresh can unmount the open place editor; offline draft persistence is outside this pass."
+    ]
+  },
+  "sourceHashes": {
+    "apps/web/src/app/(dashboard)/app/roles/page.tsx": "d1cfcfa30f5e539367da26c708056171322f7ead8f86afa2e1370a7ae3e8fc8d",
+    "apps/web/src/app/(dashboard)/app/classes/page.tsx": "2cdc754fcf149f880aba9490fcbc52e0373b65addf6e59fae1c5303955bfdf5f",
+    "apps/web/src/app/(dashboard)/app/users/[id]/page.tsx": "abf8e0077b4ba189d6e77fe94817332914c595eb7c26283ff6a7b207d90a6ac6",
+    "apps/web/src/components/staff-assignments-card.tsx": "cafb28f372be2c4b0206d288521f213a42596641565b0f7f8f346b0f369f2b7b",
+    "apps/web/src/components/staff-work-places.tsx": "b8e1adab7724bfe8d0890d66ad02cd78d1a5772cd79ec1e64dfa1658789b6d5a",
+    "apps/web/src/lib/nursery-work-places.mjs": "325adfcfae3dfd61943b2260fcbe3be41b30ee7c3b910e0f29a01df40078e319",
+    "apps/web/src/lib/nursery-work-places.d.mts": "882f531ea202ade8920899b4d3e08644b7fbe04f1730d8af49cd4b0c1940fb0e",
+    "apps/web/test/nursery-work-places.test.mjs": "cbe8695605f93f36ce1a68029201dfae371e86e5bc017c9541b552de0bbf866a",
+    "apps/web/e2e/roles-work-places.spec.ts": "96050ec47af0dce66ed630ba99bb25bfe739ef0fcd31e6e2c27346e7cff29ab7",
+    "apps/web/e2e/roles-edit-ui.spec.ts": "388584924d11905ffebbb627beec557e18c2dfa983ff22c47f762434a998870c",
+    "apps/web/e2e/classes-compact.spec.ts": "0d5dfdd13d9b71eca8a66bb29150c4da6460c93af2c648483e7db42d2dd6cdd5",
+    "apps/web/e2e/staff-assignments-ui.spec.ts": "c03524b4e19651e6d140e2261a20a99bf243cf87a4d1508f07109dd0ff41ee51",
+    "apps/web/e2e/staff-assignments-ui-mobile.spec.ts": "18246e029f8a06e5c9e4c7ad7971d7d13345524ae4585933aac74dfe8a0477a2",
+    "apps/web/e2e/staff-assignments-ui-fixtures.ts": "d776bfda3ef08bcc9b503330bd951cb58b92a513423bb9ef2e0df203f4f3c487",
+    "docs/roles-classes-work-places-implementation.md": "a0a8b00af918effa8a09bb93a56af99d5f7befa895463bac0abc53f2707d9616",
+    "docs/platform-development-execution.md": "7115551f8663fbd07e771d7c547e52e5871be1243053cffd6b53865d8d00b8b5",
+    "docs/development-roadmap.md": "3f836cb5e5e20e2fb2310b8b7752ee7af442cbaae0671bdf140d35169a5db90e",
+    "docs/subagent-register.md": "6fc495bcad6af2900accf7dbbf96beca786c47d43d71eebac0ec6eea0beef244",
+    "docs/runbooks/local-development.md": "86e95d896a03f5efbd9feab3d766f349ac30c2b7b371767736a0b3706aee3f02",
+    "account-transfer-handoff-2026-10-28.md": "697b125ec3e66b8c47500cbb226e29158e90ec791f937880102bbac4ace6429c"
+  },
+  "evidence": {
+    "web-unit.log": {
+      "path": ".data/qa/roles-classes-work-places-20261030/web-unit.log",
+      "sha256": "6153b68b1d892322e43180ea84a17bdddad92bd6cd610b6dc27427838cc53d06"
+    },
+    "browser.json": {
+      "path": ".data/qa/roles-classes-work-places-20261030/browser.json",
+      "sha256": "949cc8ec047f96d75635206f355a9b6d7a32cc3dfd67c6a09137f53832991af7"
+    },
+    "browser.log": {
+      "path": ".data/qa/roles-classes-work-places-20261030/browser.log",
+      "sha256": "ef7360120ffc457c3e02acae5f1738b820b1543929193742c501ae6828bcfd9a"
+    },
+    "real-browser.json": {
+      "path": ".data/qa/roles-classes-work-places-20261030/real-browser.json",
+      "sha256": "2e29c6787f42328b267ccad416b818f010757e919d125a09c377ea14a76741ed"
+    },
+    "real-browser.log": {
+      "path": ".data/qa/roles-classes-work-places-20261030/real-browser.log",
+      "sha256": "a43eaa40440770a840418043965c09939febf07fecc473b71a7e700e036c57c1"
+    },
+    "real-e2e-prepare.log": {
+      "path": ".data/qa/roles-classes-work-places-20261030/real-e2e-prepare.log",
+      "sha256": "9a89d6228603ddaa922eda7a1647e9e8cac3097d551299dc398dbdfb8112e0ea"
+    },
+    "e2e-prepare.log": {
+      "path": ".data/qa/roles-classes-work-places-20261030/e2e-prepare.log",
+      "sha256": "9a89d6228603ddaa922eda7a1647e9e8cac3097d551299dc398dbdfb8112e0ea"
+    },
+    "typecheck.log": {
+      "path": ".data/qa/roles-classes-work-places-20261030/typecheck.log",
+      "sha256": "1c01240e7ae6c8a5cb1f74429a3a240a65479987e449bd8fd1d27a4d79df842f"
+    },
+    "lint.log": {
+      "path": ".data/qa/roles-classes-work-places-20261030/lint.log",
+      "sha256": "a9dbb6e9646dfaf29339c05bdbd15387b0ecbe87083c252b508576a51aeee21f"
+    },
+    "build.log": {
+      "path": ".data/qa/roles-classes-work-places-20261030/build.log",
+      "sha256": "593f8190c0bb3a6fdcdaf6697312bf68213a6a3c735d4540ac3ac7894015ee27"
+    },
+    "format.log": {
+      "path": ".data/qa/roles-classes-work-places-20261030/format.log",
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    "diff-check.log": {
+      "path": ".data/qa/roles-classes-work-places-20261030/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local-readiness.json": {
+      "path": ".data/qa/roles-classes-work-places-20261030/local-readiness.json",
+      "sha256": "cdce2e7e77e7e47e93cecc3f5eeb59c425410a41a77711f77e62d47e95551bd7"
+    },
+    "role-permissions-320.png": {
+      "path": ".data/qa/roles-classes-work-places-20261030/role-permissions-320.png",
+      "sha256": "43f037a07103e102285371b3dcd80c47a2c62a3ec18923f4bc0c70c4b6ad9039"
+    },
+    "customize-teacher-permissions-320.png": {
+      "path": ".data/qa/roles-classes-work-places-20261030/customize-teacher-permissions-320.png",
+      "sha256": "3b711a9ea47435a18f064eeb7fa99664fa872522e5daee3d6dc7a635e4bfbfba"
+    },
+    "employee-work-places-320.png": {
+      "path": ".data/qa/roles-classes-work-places-20261030/employee-work-places-320.png",
+      "sha256": "49180883e87a1724c284da2eeaaa59935b2224ef73e5c43710422a45a88ef136"
+    },
+    "employee-work-place-form-320.png": {
+      "path": ".data/qa/roles-classes-work-places-20261030/employee-work-place-form-320.png",
+      "sha256": "ee5a99937c5d164f053e9ee1766fb7725897827f2e1459c3c71226e2957b63bd"
+    },
+    "classes-compact-desktop.png": {
+      "path": ".data/qa/roles-classes-work-places-20261030/classes-compact-desktop.png",
+      "sha256": "47afbf1372d49e50504223b888ded697ca7770e0987e3d2d2efc3f913ff44aa3"
+    },
+    "classes-compact-320.png": {
+      "path": ".data/qa/roles-classes-work-places-20261030/classes-compact-320.png",
+      "sha256": "7487155790bc95c86a0c21be72d2738653d85e6ce2e00b3ae5526ead30bbc8c5"
+    }
+  }
+}

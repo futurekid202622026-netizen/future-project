@@ -1,0 +1,196 @@
+{
+  "clientDate": "2026-10-24",
+  "timezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-24T07:41:17.599Z",
+  "status": "accepted locally",
+  "scope": "0C6 supervision responsibility snapshots and personal assignment roster, without operational profile, evaluation or approval authority",
+  "tests": {
+    "database": {
+      "passed": 433,
+      "files": 31,
+      "scope": "full DB suite",
+      "newDomainCases": 5,
+      "newSchemaMirrorCases": 2
+    },
+    "api": {
+      "passed": 33,
+      "files": 3,
+      "scope": "targeted supervision, custom role and service scope suites",
+      "newCases": 8,
+      "existingCases": 25,
+      "fullApiSuiteRerun": false
+    },
+    "shared": {
+      "passed": 103,
+      "files": 22,
+      "scope": "full shared suite",
+      "newCases": 3
+    },
+    "browser": {
+      "passed": 7,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "realApi": true,
+      "newJourneys": 2,
+      "existingRoleJourneys": 5,
+      "viewports": [390, 320],
+      "screenshotReviewed": true,
+      "coverage": "Real administrator MFA, limited custom role and staff creation, temporary password first-change flow, real supervision write and self-only roster, actual concurrent save conflict with draft recovery, immutable history, empty snapshot revocation, active session permission revocation and ungranted teacher denial; five existing role journeys"
+    },
+    "typecheck": "8/8",
+    "lint": "8/8",
+    "build": "4/4"
+  },
+  "transition": {
+    "source": "futurekid_platform_20261023_0c_20261023183901",
+    "target": "futurekid_platform_20261024_0c_20261024073104",
+    "restored": "futurekid_restore_20261024_0c_20261024073104",
+    "sourceVersion": "0154",
+    "targetVersion": "0155",
+    "applied": ["0155_supervision_assignments"],
+    "sourceUnchanged": true,
+    "baselineRestored": true,
+    "baselineRelations": 73,
+    "baselineRows": 1568,
+    "parity": {
+      "students": "60",
+      "learners": "60",
+      "nursery": "60",
+      "identity_mismatches": "0",
+      "missing_legacy_students": "0",
+      "nursery_mismatches": "0"
+    },
+    "migrationSha256": "b84d0e00707db0a219f922577dda1900ce091d54554fff6b36ebc805b5be46aa"
+  },
+  "runtime": {
+    "status": "passed",
+    "checkedAtUtc": "2026-10-24T07:40:18.755Z",
+    "readiness": [
+      {
+        "url": "http://localhost:3000/login",
+        "status": 200
+      },
+      {
+        "url": "http://localhost:3000/api/health/ready",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:4000/api/health/ready",
+        "status": 200
+      },
+      {
+        "url": "http://localhost:4100/health/ready",
+        "status": 200
+      }
+    ],
+    "runtime": {
+      "database": "futurekid_platform_20261024_0c_20261024073104",
+      "version": "0155",
+      "runtime_connections": 2,
+      "previous_runtime_connections": 0
+    }
+  },
+  "diagnostics": {
+    "database": "Focused92/93: incorrect expected branch label in a new test. Corrected fixture expectation; full433/433 accepted. Applied0155 remained immutable.",
+    "shared": "Initial102/103: expected branch-manager locked-key list predates the new supervision permissions. Corrected expectation; full103/103 accepted.",
+    "browser": "Initial6/7: editor sent cursor pagination to the non-paginated classes endpoint; corrected its request contract. Second6/7: new test used PUT for the existing PATCH role endpoint; corrected the test. Final7/7 on fresh isolated E2E data, unchanged120s journey timeout and no business-response mocks. First two reports and failure traces retained under diagnostics/browser-1 and browser-2.",
+    "build": "All4 build tasks passed; Turbo retained a Windows long-link-name IO warning inside Next standalone output. No standalone deployment package acceptance is implied."
+  },
+  "boundaries": [
+    "Supervision records responsibility metadata, not operational authorization. No student/employee profile, evaluation, report publication, financial or payroll permission is inferred.",
+    "Only super_admin configures assignments. New read permissions have no default non-admin grants, and branch managers cannot grant or remove them. Own-roster RLS rechecks current account, role and live grants.",
+    "Dated latest complete snapshots replace prior assignments. Empty, future, expired and role-mismatched snapshots do not fall back to earlier entries. Names describe issuance-time scope; dates alone do not prove live resource or teaching assignment validity.",
+    "Nursery class or service group and optional named teacher are explicit within a branch; self-supervision is prohibited. No inferred reporting hierarchy or teaching assignment is created.",
+    "Future supervision visits, teacher evaluation, approval, publication and operational resources must check both their specific operation and current resource scope. Full0C, S02/N05/N11 and phase0 are not accepted.",
+    "History and entries are append-only and tenant-bound. Concurrent saves use expected role and revision with transaction locks and deferred completeness.",
+    "Real user credentials were not changed. Previous databases and profiles remain. Transfer archive is stopped; no new subagents, archive, commit or deployment."
+  ],
+  "sourceHashes": {
+    "packages/shared/src/supervision.ts": "5c50494f2ad0e43427dedfee95be46a111c8cd3304ad66e2057a06823d44164a",
+    "packages/shared/test/supervision.test.ts": "dcb577423312394ae5e4759742f9b85eba4d51d2f0726a4dd61af4553df40398",
+    "packages/shared/src/index.ts": "788c39d957cdbb482d55874e5eb4417630f909a4c1c0314fa85f26f00224cdc3",
+    "packages/shared/src/roles.ts": "e57b8b970a2bdfb3f184a2228ef85bf81d9ca9e80e00914826d1bf4ce4268ab5",
+    "packages/shared/src/permissions.ts": "b96e82e301fc4e8a825cae5a6c3c49f519b5458dabdc8ec0a77830089e798748",
+    "packages/shared/test/auth.test.ts": "84c35f85157c7e72d64aee4da36a9eb9dc2dfd98870872d53731685d68ec1f84",
+    "packages/db/migrations/0155_supervision_assignments.sql": "b84d0e00707db0a219f922577dda1900ce091d54554fff6b36ebc805b5be46aa",
+    "packages/db/src/schema/supervision.ts": "188181309d40a9d6292a782996dffe559ae59676e1eb13a5840fbcdc20b3eaf7",
+    "packages/db/src/schema/index.ts": "94a64c6d0a1662e3269b3e29de711a5e481810f3dc8a6d3767ff4f85964041e4",
+    "packages/db/test/supervision.test.ts": "5c2f5952fbcf447a9084b334ff2a6fd94cdfaaaf07136a2b376699343dcb70d9",
+    "packages/db/test/structure.test.ts": "e00e9ea4be74fec06bda519b04d980daff848f29e191afd552d9233823652e31",
+    "apps/api/src/modules/supervision.ts": "d5e5e7170d92513c4cefcda57b1cb703c221f55ac38d0f0b3824480cb96785b1",
+    "apps/api/src/modules/index.ts": "50f67c01e1372bfce97223fb85799789005f3a482ce3dad15c37dc6e52109b81",
+    "apps/api/test/supervision.test.ts": "19a922c6d0e0cb9e2c193f63eb16ada11d0ed7734089f168c913d01238844a53",
+    "apps/web/src/app/(dashboard)/app/supervision/page.tsx": "6e2d02b20380fb2f9ce413aa92dc4d0b10a52ae3b9eaf12d466e1e543a4db72e",
+    "apps/web/src/app/(dashboard)/app/users/[id]/page.tsx": "8172a54198edb4d7a667714eec567162c8e39b9c815fe6c378e6ee99c10ee321",
+    "apps/web/src/components/app-shell.tsx": "9b7071d2a5cf6b8590246f4e7e7bf82357f4d46824b7a8aa20c74ff0b40a527b",
+    "apps/web/src/lib/format.ts": "531bd9a9deb8be4f24b52d3c4d32553c6243056a42d04483a64a799798e1c180",
+    "apps/web/src/lib/errors.ts": "d1cfd3797c9032f592e4671b1b14cd4f755d6b248ef6ef0a0416329d4b186f31",
+    "apps/web/e2e/supervision.spec.ts": "daa71f96e12a5caaf26d3b212d258332efdaf80d7e8b20982b352340d1e9db4f",
+    "tools/qa/learner-identity-rehearsal.mts": "c762024f4b2c74619854650754f777d2fbc30c96abffdcdf465a7a6cf3b2c55c",
+    "tools/dev-setup/select-learner-preview.mjs": "59dfbbc8e87d45c644efc07ef90fd5dd14a739ab3cb97839a09210a5dd08db22",
+    "docs/platform-development-execution.md": "0298f4560fa79170b9cc737fbb5f32a18c116d85dd612f0a21d39041c6f6bec3",
+    "docs/development-roadmap.md": "15e3b9014a1457bfb8415c239689e2dec19793af94d9bec7aac6d3033931288d",
+    "docs/subagent-register.md": "10a2fa9c35b497a24c0dd141651595c45321e26f32ee889e92faf5d98e283e91",
+    "docs/runbooks/local-development.md": "03e9888aa8f742fc707ee8e143cc1f8947b473444e1349e1aba4385966a77095",
+    "docs/supervision-implementation.md": "07088fafddf2e91dba548ca4f562de74d22cc5785fdb968d342775edb8560357"
+  },
+  "evidence": {
+    "db.json": {
+      "path": ".data/qa/supervision-20261024/db.json",
+      "sha256": "00bec019570259b8ab5f276f4a4381a9b8ebf666e8aac81c9ebbeff1a46ea394"
+    },
+    "api-targeted.json": {
+      "path": ".data/qa/supervision-20261024/api-targeted.json",
+      "sha256": "dd8b108b44c44b6874e2643d7ca1897b34acba33f463cfb43fe6f2f0509dd1ea"
+    },
+    "shared.json": {
+      "path": ".data/qa/supervision-20261024/shared.json",
+      "sha256": "cf7db87982deddfb6702acdae8f3275c03af9b0ade826a1a5a2b6ce343e7e5e4"
+    },
+    "web.json": {
+      "path": ".data/qa/supervision-20261024/web.json",
+      "sha256": "8e832aa2d85956a67b3c7f0b0d82e54de466b81b62fbc63dd46b986e9734f9c9"
+    },
+    "web.log": {
+      "path": ".data/qa/supervision-20261024/web.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "typecheck.log": {
+      "path": ".data/qa/supervision-20261024/typecheck.log",
+      "sha256": "b40192b8326bc2b679afa300cf9c126d0601b4e6a386fa1797ec3149d44fada8"
+    },
+    "lint.log": {
+      "path": ".data/qa/supervision-20261024/lint.log",
+      "sha256": "f219c2da4ae573b63bc15d02f74245ba4a4ea5509c8c94b2563d6113ed597cd6"
+    },
+    "build.log": {
+      "path": ".data/qa/supervision-20261024/build.log",
+      "sha256": "7702c0646c4d48515a82897aea654f61565b456097d75632e2b4c059e97f1d4b"
+    },
+    "format.log": {
+      "path": ".data/qa/supervision-20261024/format.log",
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    "diff-check.log": {
+      "path": ".data/qa/supervision-20261024/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "e2e-prepare.log": {
+      "path": ".data/qa/supervision-20261024/e2e-prepare.log",
+      "sha256": "9a89d6228603ddaa922eda7a1647e9e8cac3097d551299dc398dbdfb8112e0ea"
+    },
+    "supervision-320.png": {
+      "path": ".data/qa/supervision-20261024/supervision-320.png",
+      "sha256": "0c496287568bac72b2f082792da312dd97bb79cf6b096210599c78c4948cc0e3"
+    },
+    "clone-rehearsal.json": {
+      "path": ".data/qa/supervision-20261024/clone-rehearsal.json",
+      "sha256": "f999f507f4501ba6914ee163d35433392729d7f960484b34525333008ecc6cce"
+    },
+    "local-readiness.json": {
+      "path": ".data/qa/supervision-20261024/local-readiness.json",
+      "sha256": "daf34474f167d25f5744c9f9e2802c9661d12f466663eb44e3c29a3bac8baab3"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+@import '@fk/ui/tokens.css';
+
+@source '../../../../packages/ui/src';
+
+/* next/font self-hosts IBM Plex Sans Arabic under a generated family name. */
+@theme inline {
+  --font-sans: var(--font-plex-arabic), 'Cairo', system-ui, sans-serif;
+}

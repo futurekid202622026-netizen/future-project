@@ -1,0 +1,213 @@
+{
+  "clientDate": "2026-10-26",
+  "timezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-26T07:02:53.040Z",
+  "status": "accepted locally",
+  "scope": "0D4a explicit fixed-total issued service registration confirmation, dated atomic seat allocation, first-numbered-installment or full original invoice cash threshold, snapshot-preserving eligibility, and refund follow-up. Monthly/unassigned-group/cancellation/transfer workflows remain pending.",
+  "approvedDecision": {
+    "source": "Direct human reply to the payment-threshold question in this chat",
+    "decision": "After payment means fully paying numbered installment1, or the whole original invoice for a full-payment agreement. Installments are not silently reordered by date. Before-payment follows the saved registration rules."
+  },
+  "tests": {
+    "database": {
+      "passed": 482,
+      "files": 37,
+      "scope": "full DB suite, rerun after API completed to avoid shared test DB reset overlap",
+      "newDomainCases": 11,
+      "newSchemaMirrorCases": 1
+    },
+    "api": {
+      "passed": 104,
+      "files": 12,
+      "scope": "finance-prefixed suites plus audit-finance, custom-roles, service-requests, service-offers, service-invoices and service-enrollments",
+      "newCases": 8,
+      "existingCases": 96,
+      "newHttpCases": 7,
+      "newRestrictedReadModelCase": 1,
+      "fullApiSuiteRerun": false
+    },
+    "shared": { "passed": 123, "files": 27, "scope": "full shared suite", "newCases": 2 },
+    "browser": {
+      "passed": 7,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "realApi": true,
+      "enhancedExistingBusinessJourney": 1,
+      "regressionJourneys": 6,
+      "viewports": [390, 320],
+      "screenshotReviewed": true,
+      "coverage": "Real administrator MFA, independent learner agreement and original invoice issuance, accountant collection/receipt without learner or student profile HTTP calls, disabled unpaid confirmation, explicit confirmation and exact retry, immutable request revision, confirmed/reserved states, one seat, refund retaining that seat and showing financial follow-up; existing nursery collection/receipt, ungranted teacher denial and role journeys. No mocked business responses."
+    },
+    "typecheck": "8/8",
+    "lint": "8/8",
+    "build": "4/4"
+  },
+  "transition": {
+    "source": "futurekid_platform_20261026_0d_20261026061720",
+    "target": "futurekid_platform_20261026_0d_20261026064842",
+    "restored": "futurekid_restore_20261026_0d_20261026064842",
+    "sourceVersion": "0160",
+    "targetVersion": "0161",
+    "applied": ["0161_service_enrollments"],
+    "sourceUnchanged": true,
+    "baselineRestored": true,
+    "baselineRelations": 83,
+    "baselineRows": 1744,
+    "parity": {
+      "students": "60",
+      "learners": "60",
+      "nursery": "60",
+      "identity_mismatches": "0",
+      "missing_legacy_students": "0",
+      "nursery_mismatches": "0"
+    },
+    "ledgerParity": {
+      "invoices": "60",
+      "invoice_links": "60",
+      "payments": "40",
+      "payment_links": "40",
+      "invoice_context_mismatches": "0",
+      "payment_context_mismatches": "0"
+    },
+    "migrationSha256": "aa025dd793aeb1fe3b8035483dd44c763097b228fe1ea837775026cf2baee2cb"
+  },
+  "runtime": {
+    "status": "passed",
+    "checkedAtUtc": "2026-10-26T07:02:52.018Z",
+    "readiness": [
+      { "url": "http://localhost:3000/login", "status": 200 },
+      { "url": "http://localhost:3000/api/health/ready", "status": 200 },
+      { "url": "http://127.0.0.1:4000/api/health/ready", "status": 200 },
+      { "url": "http://localhost:4100/health/ready", "status": 200 }
+    ],
+    "runtime": {
+      "database": "futurekid_platform_20261026_0d_20261026064842",
+      "version": "0161",
+      "runtime_connections": 2,
+      "previous_runtime_connections": 0
+    }
+  },
+  "diagnostics": {
+    "database": "First focused run exposed missing standard created_at/created_by stamps required by app.make_append_only; added those to new0161 and its mirror before any clone rehearsal. Focused128/128 passed, then full482/482. Final root full run took place after API acceptance to avoid concurrent resets of futurekid_test.0161 has not changed after successful clone rehearsal;0160 remains unchanged.",
+    "api": "Corrected test setup to actually supersede the same policy (a differently named policy is independent), use an authenticated admin context for active-group edits, and include the learners section in a restricted DB context. Updated the historical test from nonexistent confirm404 to invalid intent400 and unready409. One early transient503 occurred during overlapping disposable test activity; final targeted104/104 passed with isolated sequencing.",
+    "restrictedFinancialContext": "Actual HTTP super_admin resolves every built-in permission and cannot lose finance through an employee override. The new unavailable read-state was tested by calling the real detail read model in an explicitly narrowed DB transaction; it is not evidence of a configurable restricted super_admin role.",
+    "browser": "First6/7 run used getByRole(alert) for a warning rendered with role=status. Corrected only the locator; a fresh full7/7 run passed with no skipped/flaky tests. Earlier run is preserved as diagnostic and is not counted as additional unique tests.",
+    "agents": "Requirements reviewer, database implementer and UI implementer contributed; database agent ended at model capacity while its work/results persisted. Root reviewed and merged, ran final API/browser/gates, reran full DB sequentially, rehearsed/selected/restarted the clone and recorded evidence. No change to assigned models or bypass of approval controls.",
+    "build": "All4 build tasks passed with the existing Windows Next standalone long-link-name warning; no deployment-package acceptance."
+  },
+  "boundaries": [
+    "Confirmation currently requires an already issued positive fixed-total agreement with an assigned group and current/future finite period. Monthly billing, unassigned-group registration, cancellation, transfer and seat release remain pending.",
+    "Before-payment confirmation can reserve an unpaid issued agreement. After-payment requires real net allocations on original invoice line1, not account totals or a credit-induced paid status. The confirmed amount and source invoice are immutable snapshots.",
+    "One immutable enrollment per request; retries return it and one audit event. Same learner/service overlapping registrations are rejected across different groups. Same group capacity is checked across all offer revisions with peak dated occupancy under shared group lock.",
+    "The saved approved billed agreement/rules and age reference remain authoritative after price/rules updates. Only operational capacity comes from the latest effective approved group plan; active service/group/branch association and actual DOB are rechecked.",
+    "Confirmation is an explicit action by the current authorized administrator with learner read/write, service read and financial read. It is not a second-person approval or automatic action by the cashier. Existing role scopes are preserved.",
+    "A refund after confirmation updates payment state and flags follow-up while retaining the seat/history. It does not automatically revoke access or release a place. No policy for cancellation/transfer/refund-driven enrollment suspension is invented.",
+    "Financial data hidden by an explicitly limited context is unavailable, never a zero or a settled balance. invoiceIssued stays separate so hidden financial details do not reopen an immutable agreement. Current HTTP super_admin permission semantics are unchanged.",
+    "All new facts and actor/time fields are derived/validated by the database; row-level tenant boundaries remain. New functions run as invoker; no new SECURITY DEFINER or identity grant to accountants, teachers or families.",
+    "This does not automatically create nursery enrollment, a learner login, family portal permissions, group content access or attendance eligibility. Full0D4,0D,C03/C04 and phase0 remain open.",
+    "Source0160, earlier clones and profiles are retained. Runtime is on the rehearsed0161 clone only; actual credentials/MFA unchanged. No ZIP generation, commit, push or deployment; transfer packaging remains stopped."
+  ],
+  "sourceHashes": {
+    "packages/shared/src/service-enrollments.ts": "f9c7347254bb1ba1f991592d52feb4ce97a2f4939ed82b06071214947e3aeba9",
+    "packages/shared/src/service-requests.ts": "fe98af9b2e64847b8230c7572db1869f3559fc851b7f52639c3c404b2c7226f9",
+    "packages/shared/src/index.ts": "291c6d90b9eceb9a83d87c9648aa9f42942b79603261fe921878ae14e60c3068",
+    "packages/shared/test/service-enrollments.test.ts": "fdb7203681d4be7d6df7c81224ed94a3736f114cabc0c472f09ff2f52d2a51a3",
+    "packages/db/migrations/0161_service_enrollments.sql": "aa025dd793aeb1fe3b8035483dd44c763097b228fe1ea837775026cf2baee2cb",
+    "packages/db/src/schema/service-enrollments.ts": "f1d9883c0f7589820c736c7dc911b3219e5ac168859d01765ccfb1640e62a08a",
+    "packages/db/src/schema/index.ts": "4f8c04a0fa1379321ff55595d650eee8afa640975d5f9593806875dcfdd1f440",
+    "packages/db/test/service-enrollments.test.ts": "9157dc56e842c3b9d04dc805dcdf925bd33219a3d195dde6ea90a226ec35fa0a",
+    "packages/db/test/learner-identity.test.ts": "dae39eb3e292aa5039d799a90e68c68db2f16c34fbec282c82ea26f0c859ef1f",
+    "packages/db/test/structure.test.ts": "4ff8a3a35eeba394bacaa494156e9e076fba3f28552dae96f9342c7da1eec7e7",
+    "apps/api/src/modules/service-enrollments.ts": "b040a53712dcb4fea134b659f3d758d22b1f7e050d8a8cf814485bc005ba488c",
+    "apps/api/src/modules/service-requests.ts": "1c3e43ee83977ad296526f2fe562130bc61ba82cd91f16c8929849d75956f2d7",
+    "apps/api/test/service-enrollments.test.ts": "845e2bf1f2c231eed7c2373e9adc81accdbdea149a200999b770d3b75e2d8e7b",
+    "apps/api/test/service-requests.test.ts": "c1af3786509933b509bf612c6eabcf39837a91a4da3d3d6489698b4ff5d24853",
+    "apps/web/src/components/service-enrollment-confirmation.tsx": "7c52e4cf7f8cef466812ce61562a14730e95f74be7667dbbaacbd38c6d4af1fa",
+    "apps/web/src/components/service-invoice-issue.tsx": "35963d5f7ecd471e5dfcfbe7a36116166826860383adaf060673329c02d9caa6",
+    "apps/web/src/app/(dashboard)/app/learners/[id]/service-requests/page.tsx": "59920eff92b2ac7e79e6e88ef79fb059f684ab9ef4842469125512c9bdb6db68",
+    "apps/web/src/lib/errors.ts": "c8b19be322280872732cc03ef7224a2606eefeb67fbcfa48a4865fbd72154208",
+    "apps/web/e2e/finance-ledger-account-cases.ts": "35cb49f0e51117cc295018618d94a9ef5bfdb12be6a23ad60db62a5ac062dba1",
+    "tools/qa/learner-identity-rehearsal.mts": "74d3b19459eaf4cc075644f37597258084c47993183e486094b903a4d35268d7",
+    "tools/dev-setup/select-learner-preview.mjs": "9a1da84a160f9fb9532b527e71add4dde7c43a39887c827ebe5272b53f2b43c5",
+    "docs/service-enrollments-implementation.md": "2bdbea41343af673bd8fea31a0d0bc5016b80cabb1af30945350064ad57cd693",
+    "docs/platform-development-execution.md": "59b26eb378234d82074de6b0222d7ee99d9b0918bfa509d34c713c2ed9d9968f",
+    "docs/development-roadmap.md": "69707701ae271e593afd89687e24686ba9b8c746b3823a7d852e1cd16fba08d5",
+    "docs/subagent-register.md": "56cb76b67b30049fba42fdeaf5a4a98edd341ed086c77d6d2562f596295923c7",
+    "docs/runbooks/local-development.md": "5ff69043a29127df47cd4f63deb53615c1a0d46e8a70d7dee7f019c86ab603a2"
+  },
+  "evidence": {
+    "db.json": {
+      "path": ".data/qa/service-enrollments-20261026/db.json",
+      "sha256": "511c34322cf3cd29653fa82400dd310a303bbd4b2e0514580ad644735cc9573f"
+    },
+    "api-targeted.json": {
+      "path": ".data/qa/service-enrollments-20261026/api-targeted.json",
+      "sha256": "f789df48535022a0d228eb79bf3ec7867a959e1cae90f1533810e1fe78e33a35"
+    },
+    "shared.json": {
+      "path": ".data/qa/service-enrollments-20261026/shared.json",
+      "sha256": "81039aa40804916d096b0349436d574b76ace178c05a02fd9f7d96a9f96911fd"
+    },
+    "web.json": {
+      "path": ".data/qa/service-enrollments-20261026/web.json",
+      "sha256": "1302f762b8cba3a238341d4def9ba93b57c959fd062a3a9b83e94a64215a9836"
+    },
+    "typecheck.log": {
+      "path": ".data/qa/service-enrollments-20261026/typecheck.log",
+      "sha256": "4bfa219c829aeb940355dffd3264a30c32cd78ec08ce34ed5fe63e8b0cc74388"
+    },
+    "lint.log": {
+      "path": ".data/qa/service-enrollments-20261026/lint.log",
+      "sha256": "ee5aadfec4ac81c1c4cffa032f5db2a355c919db14780f8d6eeedd67c0ade4c5"
+    },
+    "build.log": {
+      "path": ".data/qa/service-enrollments-20261026/build.log",
+      "sha256": "af4cf91baaf9658d80ef6d1ab6b768ab269f276e9640691a7a8603cdda08c036"
+    },
+    "format.log": {
+      "path": ".data/qa/service-enrollments-20261026/format.log",
+      "sha256": "a6f6d1f86713fc21f98064a389554ea18726bbf007ea2a826806a4bbf6cd16eb"
+    },
+    "diff-check.log": {
+      "path": ".data/qa/service-enrollments-20261026/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "e2e-prepare.log": {
+      "path": ".data/qa/service-enrollments-20261026/e2e-prepare.log",
+      "sha256": "9a89d6228603ddaa922eda7a1647e9e8cac3097d551299dc398dbdfb8112e0ea"
+    },
+    "service-enrollment-confirmation-320.png": {
+      "path": ".data/qa/service-enrollments-20261026/service-enrollment-confirmation-320.png",
+      "sha256": "5191e78ee59fb689aa760e941f7f64b052696db253c09b51c63aada07eb6e87d"
+    },
+    "service-enrollment-confirmed-320.png": {
+      "path": ".data/qa/service-enrollments-20261026/service-enrollment-confirmed-320.png",
+      "sha256": "5d4d4edbbef4dfa4af5870e0090cdc318a225fa3e2e3fa2fa120ca2832894686"
+    },
+    "clone-rehearsal.json": {
+      "path": ".data/qa/service-enrollments-20261026/clone-rehearsal.json",
+      "sha256": "dad44d1e91cc286b19548f2e13267e026013c1bcc83bb83a6cf6e8822fa8e9d9"
+    },
+    "local-readiness.json": {
+      "path": ".data/qa/service-enrollments-20261026/local-readiness.json",
+      "sha256": "2c8219bebe7a0f0ddf2c3810a8ec860e0492fa903c627fe072ee229dc607bb93"
+    },
+    "local-processes.json": {
+      "path": ".data/qa/service-enrollments-20261026/local-processes.json",
+      "sha256": "c71923b4d3c35b77cc5511271f4fd61f00d01f6ae9055ba4eda188c13d1c94c4"
+    },
+    "api-initial-diagnostic.json": {
+      "path": ".data/qa/service-enrollments-20261026/api-initial-diagnostic.json",
+      "sha256": "dab61442afd681c8440d8390fe0bb29f1c8f3247e21a07ca616d8ed5e7fca34f"
+    },
+    "api-broader-initial-diagnostic.json": {
+      "path": ".data/qa/service-enrollments-20261026/api-broader-initial-diagnostic.json",
+      "sha256": "3716b477fc5cebcf72f7001e4106cf72729885ed999164ca58451bc1351b672e"
+    },
+    "browser-initial-diagnostic.log": {
+      "path": ".data/qa/service-enrollments-20261026/browser-initial-diagnostic.log",
+      "sha256": "07021acbd0056099d01b2f0eef3f546d52050b1be760043aadfff93c1ae8d236"
+    }
+  }
+}

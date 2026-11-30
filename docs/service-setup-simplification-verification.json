@@ -1,0 +1,139 @@
+{
+  "clientDate": "2026-10-25",
+  "timezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-25T16:30:28.269Z",
+  "status": "accepted locally",
+  "scope": "Branch/class catalog contract fixes and simple three-choice registration settings with atomic save/submit/approve; no new operational registration or money capability",
+  "tests": {
+    "api": {
+      "passed": 39,
+      "files": 3,
+      "newCases": 7,
+      "existingCases": 32,
+      "scope": "targeted branch, service-scope and policy API suites; not fullAPI"
+    },
+    "shared": { "passed": 119, "files": 25, "newCases": 2, "scope": "full shared suite" },
+    "browser": {
+      "uniquePassed": 57,
+      "mockedBusinessCases": 56,
+      "realApiCases": 1,
+      "initialRun": {
+        "passed": 56,
+        "failed": 1,
+        "reason": "Exact label selector in the new real journey did not match required-label text; combobox role/name selector corrected."
+      },
+      "realRerun": { "passed": 1, "failed": 0, "flaky": 0, "skipped": 0 },
+      "screenshotReviewed": true,
+      "viewports": [320, 390, 1440],
+      "coverage": "Real API rejects limit on branch list; fixed UI creates service and online group1, retains displayed group, activates explicit rules in one action and edits them into a new version while retaining the original. Six fixture-based related UI suites passed with strict non-paginated branch/class query checks. Initial failed real case is not counted twice."
+    },
+    "typecheck": "8/8",
+    "lint": "8/8",
+    "build": "4/4",
+    "databaseSuiteRerun": false
+  },
+  "runtime": {
+    "checkedAtUtc": "2026-10-25T16:30:28.269Z",
+    "health": [
+      { "url": "http://localhost:3000/login", "status": 200 },
+      { "url": "http://localhost:3000/api/health/ready", "status": 200 },
+      { "url": "http://127.0.0.1:4000/api/health/ready", "status": 200 },
+      { "url": "http://localhost:4100/health/ready", "status": 200 }
+    ],
+    "database": "futurekid_platform_20261025_0d_20261025122559",
+    "version": "0159",
+    "runtime_connections": 2
+  },
+  "boundaries": [
+    "Branch/class endpoints remain strict complete lists; no server permission widening or pagination workaround. Service/user cursor pagination stays intact.",
+    "No registration rule choice is defaulted. Activation is explicit for today; owner/approver is the authenticated administrator. Name/scope/notes and manual review/scheduling remain available under additional/advanced controls.",
+    "The transaction commits the head/version, draft save, submission, approval and audit together or rolls everything back. Creation retries use a stable client UUID, matching intent and actor; concurrent stale edits conflict. Prior approved versions remain immutable.",
+    "The shortcut is limited to registration policies. Submitted manual reviews are not silently rewritten. Existing agreements and requests are not edited or repriced. No invoice, seat, confirmed enrollment or learner account is created.",
+    "Current preview stays on0159 without a database clone, reset, seed or migration. Test setup touches only isolated test/E2E databases. Real user credentials and MFA are unchanged.",
+    "Existing advanced policy API flow remains available and covered by its targeted API cases; its separate full real-browser legacy journey was not rerun in this batch.",
+    "No new subagents, transfer archive, commit, push or deployment.0D3b and remaining operational financial/registration work stay open. Windows Next standalone link-name warning remains a build packaging limitation."
+  ],
+  "sourceHashes": {
+    "packages/shared/src/service-policies.ts": "34f85dc9cbdd1b81851f279082548684daee581605dc18a4b9ed6e46828c02fe",
+    "packages/shared/test/service-policies.test.ts": "014454070bd1a7a84b89a0699fbe21d56179fd13b97f6255cbc4f1d2e3073e60",
+    "apps/api/src/modules/service-policies.ts": "4bdd2086fadd4cc31bb57c360fceb018b5efba14f03b6cb169677beb2322e6df",
+    "apps/api/test/service-policies.test.ts": "a55396cc016599cbe69beecf91e18c31757a0cd49265ea86e5b36b2499fcfcc8",
+    "apps/web/src/components/quick-registration-settings.tsx": "be2a745a3e6752488a69f083e18e996b1999de7a34d6b8723cd28abcc1bf390c",
+    "apps/web/src/lib/errors.ts": "125ab97cb94c36fb113a4c1a107763f892baf6661e7b758ebd21876460aee5f7",
+    "apps/web/e2e/service-policies.spec.ts": "d50540ad4d97c2525f97a750e981e66195fef6c6e0cf55c7cba9960719730a21",
+    "apps/web/src/lib/branch-options.ts": "fa6921b9d741db01b687e3eff8a7ef09d6e53cb8054e2dd66743b3e36156792e",
+    "apps/web/src/lib/hooks.ts": "7d0a606fb62ee88a0bc61c5f5f2cf10c3d0ea5874749e70aa149ec3349b40a7b",
+    "apps/web/src/app/(dashboard)/app/services/[id]/policies/page.tsx": "2d42aec7b5abe21413b52e7dab0513ed6c07561e23fc8d21020830928c83ed0c",
+    "apps/web/src/app/(dashboard)/app/services/page.tsx": "0638626136a21b2fc4b4dae6e248a20f4315e5c9537678c9d124a4a883ae359f",
+    "apps/web/src/components/staff-assignments-card.tsx": "1702b1cc35d751d8f244083e2556d21bf823d431536bcac45f8c47a8087bde7d",
+    "apps/web/src/components/staff-service-assignments-card.tsx": "064b339d140610102de5a09a0bfd40db1b1c534d31676ba69333948874e4d011",
+    "apps/web/src/app/(dashboard)/app/students/student-registration-form.tsx": "b69e80e5e3a29bb464192151cf8b69f9c6f99198cedd40289d799b333c850fc5",
+    "apps/web/e2e/service-catalog-real.spec.ts": "9ae8795a202424964f8fb502686252d764540b639411de701cd7cb6147b27930",
+    "apps/web/e2e/staff-assignments-ui-fixtures.ts": "4718d5406fec401391faa63669dd91301df117e5500629ea8639a5a60d5cf4da",
+    "apps/web/e2e/staff-assignments-ui.spec.ts": "3164a3e39c3f53ac875e3952f51622a017734a3e074ef3c808f95613f42b2a58",
+    "apps/web/e2e/learner-admission-ui.spec.ts": "f6809ff8e15d9ed444c9aec6b1f1d65c668d678c27f85e4f7c39ac42da8bc965",
+    "apps/web/e2e/learner-admission-ui-fixtures.ts": "429a191b226b5d68ab746ca7f10ecf44329520d6f6941eb42d8711a9d4b6b3e9",
+    "docs/service-setup-simplification.md": "c9268e69a2b329ec197600bfff1e774473d0451f7febf40dd6d8e9893944cea8",
+    "docs/platform-development-execution.md": "33093990147ffd0d1db7826fe0f1256ee74ef3ba6256b0711452c9921086f7df",
+    "docs/development-roadmap.md": "0face279acbfe6bdaabce5fea3801e7c6bd1b4a3053da48695d65f6c5ebe44cb",
+    "docs/subagent-register.md": "d62cbe370de4e2f5914e69c7979fb8e7d468ed8352795d39a61dfdc263ca27fc"
+  },
+  "evidence": {
+    "api.json": {
+      "path": ".data/qa/service-branch-picker-20261025/api.json",
+      "sha256": "b45c98471a8542699829f919f5d10ec37f8b92369a3de25b59eaffd40d6afdaa"
+    },
+    "shared.json": {
+      "path": ".data/qa/service-branch-picker-20261025/shared.json",
+      "sha256": "9e3d068e6fdafca2ccb545c0b5f8829fbdda4204ac9fa1c66c84d46d59390324"
+    },
+    "web-real.json": {
+      "path": ".data/qa/service-branch-picker-20261025/web-real.json",
+      "sha256": "8947e7e957e51bd7d0ef9f5cd103a08ec7b6e1b58f3abfc3ea28c776d8c5e73f"
+    },
+    "typecheck.log": {
+      "path": ".data/qa/service-branch-picker-20261025/typecheck.log",
+      "sha256": "c52adb695144258a4d7d0a92c79d3dc71ffc122a1535e1fc6bad9b2408a7e15f"
+    },
+    "lint.log": {
+      "path": ".data/qa/service-branch-picker-20261025/lint.log",
+      "sha256": "df7e634fd5831dbbd89794442d6648d38fe6c6004cce176f6d9d1cca4a30a128"
+    },
+    "build.log": {
+      "path": ".data/qa/service-branch-picker-20261025/build.log",
+      "sha256": "7e2d4a537f95042fa4416137ecc782ffd5ad245a27ed206a00c65ce72460bf4a"
+    },
+    "format.log": {
+      "path": ".data/qa/service-branch-picker-20261025/format.log",
+      "sha256": "6523ecc11668b268e9ba2760065f62cff50bf1286eb91210727027b1450c06c1"
+    },
+    "diff-check.log": {
+      "path": ".data/qa/service-branch-picker-20261025/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "e2e-prepare.log": {
+      "path": ".data/qa/service-branch-picker-20261025/e2e-prepare.log",
+      "sha256": "9a89d6228603ddaa922eda7a1647e9e8cac3097d551299dc398dbdfb8112e0ea"
+    },
+    "quick-registration-320.png": {
+      "path": ".data/qa/service-branch-picker-20261025/quick-registration-320.png",
+      "sha256": "df96418d844cbabd565c9a4f79529ace004ac3ab82aec6bb6d4f8aea28119fd0"
+    },
+    "group-create-320.png": {
+      "path": ".data/qa/service-branch-picker-20261025/group-create-320.png",
+      "sha256": "64173bd687709d6cb1deccf44b29e84ae33b2d13f0858eb900bf5f6ccb3ab5f2"
+    },
+    "group-created-320.png": {
+      "path": ".data/qa/service-branch-picker-20261025/group-created-320.png",
+      "sha256": "fcfd63b94276bb85a7217fb4e8ce40257ec69d5605e3905235167aa440c5118c"
+    },
+    "browser-initial-diagnostic.log": {
+      "path": ".data/qa/service-branch-picker-20261025/browser-initial-diagnostic.log",
+      "sha256": "ad80dd50d4ceadf5f9a584ede1a9650103defb2e3fc3ac985921539e2b28cced"
+    },
+    "local-readiness.json": {
+      "path": ".data/qa/service-branch-picker-20261025/local-readiness.json",
+      "sha256": "0a8cf81212bf40df5452d47be48c44515bc50ecb2bdda093cc127789e072e92f"
+    }
+  }
+}

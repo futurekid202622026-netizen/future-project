@@ -1,0 +1,159 @@
+{
+  "clientDate": "2026-10-29",
+  "timezone": "Africa/Cairo",
+  "recordedAtUtc": "2026-10-29T16:57:10.319Z",
+  "status": "accepted locally",
+  "scope": "Simplify supervision assignment UX over the existing0155 API on selected0163 preview. One responsibility per add/edit/stop/cancel/archive, date filters, optional details, saved history, permissions link and exact-intent conflict rebasing preserving unrelated branches.",
+  "tests": {
+    "webUnit": {
+      "passed": 17,
+      "failed": 0,
+      "files": 3,
+      "newCases": 8,
+      "scope": "full web Node suite; date boundaries and preservation/concurrency helper tests are included"
+    },
+    "browser": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "realApi": true,
+      "supervisionCases": 2,
+      "existingRoleCases": 5,
+      "viewports": [390, 320],
+      "screenshotsReviewed": 3,
+      "scope": "Fresh isolated futurekid_e2e. Real MFA, temporary-password first change, date categories, optional details, unchanged permissions, employee self-read and denial of private profiles, preservation across concurrent remote additions and hidden branch filters, changed-target conflict lock, individual stop/cancel/archive, immutable history, live revocation."
+    },
+    "typecheck": "8/8",
+    "lint": "8/8",
+    "build": "4/4",
+    "buildOutputDirectory": ".next-verify",
+    "databaseSuiteRerun": false,
+    "apiSuiteRerun": false,
+    "reason": "No database/API/shared source changes. Browser tests exercise the existing real API and guards; backend hashes checked against accepted0163."
+  },
+  "runtime": {
+    "status": "passed",
+    "checkedAtUtc": "2026-10-29T16:57:08.110Z",
+    "readiness": [
+      { "url": "http://localhost:3000/login", "status": 200 },
+      { "url": "http://localhost:3000/api/health/ready", "status": 200 },
+      { "url": "http://127.0.0.1:4000/api/health/ready", "status": 200 },
+      { "url": "http://localhost:4100/health/ready", "status": 200 }
+    ],
+    "runtime": {
+      "database": "futurekid_platform_20261028_0d_20261029162302",
+      "version": "0163",
+      "runtime_connections": 2
+    },
+    "schemaChanged": false,
+    "localProfilesChanged": false
+  },
+  "retainedBackendHashes": {
+    "packages/shared/src/service-group-assignments.ts": "7b94f5e760fec1602cf41dea2a26d24921c103eda0b5f4fab21c473016092e43",
+    "packages/shared/src/service-enrollments.ts": "7ca757c9dafc446b815262af59d8662555259e3938fcd3b8a30bd40b660a6e2d",
+    "packages/shared/src/service-offers.ts": "2c91c94bfcd09c0ffab94656a1d3e28e0b8268a67063b8deb02be77682bef305",
+    "packages/shared/src/service-requests.ts": "2ff9f595a970464eac05ccfcb26cb653606e6f69ce510243a1c909f7946fe73b",
+    "packages/shared/src/index.ts": "03e4f0194d1be7db3114720b5b0eef8b2f82db68941d24e1df565d7f9c4a4b49",
+    "packages/shared/test/service-group-assignments.test.ts": "71cf2a9628aeca16f183600b2e640738856971aade45c911d85dc44536dded5e",
+    "packages/db/migrations/0163_service_group_assignments.sql": "be771e4fcb513966081ac044c6379c0f11443d3570a3099bb310fcdc53182f7a",
+    "packages/db/src/schema/service-group-assignments.ts": "d6f47dd72052c6b9f5ce47f5d909cf91e6845001f10515c2e63bfcc532c9e407",
+    "packages/db/src/schema/service-enrollments.ts": "585786f8ddca9ed375d35c979650fded5450419a9d819b0c3ed843354768391a",
+    "packages/db/src/schema/index.ts": "5ecb3e3d598382d8f4ad200ad61b40e94c68037b933adf1eb4cf7eb498d662af",
+    "packages/db/test/service-group-assignments.test.ts": "e70462759705d6e24e9a418af7a50ab36c886055c38376d1648a0d007543e1b4",
+    "packages/db/test/structure.test.ts": "af5c84a15e2a4cd31493920406857b0205d9ca960d93e666506aa67ad4717299",
+    "packages/db/test/learner-identity.test.ts": "dde72242b305a1c34890430a2377d17ee755474d867a44936ff533756b07c54f",
+    "apps/api/src/modules/service-group-assignments.ts": "186025443f3ffa588b9c724e49434c0369a139aea2e39bdf04f6759135c400dd",
+    "apps/api/src/modules/service-enrollments.ts": "447287bc74746528446269e787b3555546d1cf1a407ed04ccbe1a2a7087862a9",
+    "apps/api/src/modules/service-requests.ts": "9e07508a7ab16811e6fb9379ea4a893f231086f2c174f36996981f8d89977ad0",
+    "apps/api/src/modules/service-monthly-invoices.ts": "91bcb0c2dbfc69403ccb9ca4685984008ad748d2d994d83045eb82400675ea55",
+    "apps/api/test/service-group-assignments.test.ts": "5ad630752bd54e7670a584a4ce2cf154e6739d77b81b4d9f0d63161b8d4e4c65"
+  },
+  "invariants": [
+    "Only super_admin edits; staff retain self-read only and never fetch the private staff directory from this screen.",
+    "Responsibilities describe configured duties. Date filters alone never grant access or assert current operational catalog activity.",
+    "Organization dates include both first and last days. Immediate stop/cancel/archive creates a new whole-list snapshot without the selected entry and preserves prior history.",
+    "Every single-entry intent is applied to the complete list, including entries hidden by branch/date filters. Exact-original matching prevents overwriting or resurrecting a concurrently changed/removed target.",
+    "Role or actor/target changes invalidate the editor. Revision checks, immutable history, audit and all existing server guards remain authoritative.",
+    "Settings links are navigation only; no automatic role or permission writes. No teacher/student private profiles, evaluation or payroll access is conferred.",
+    "Supervision visits, assessments, approval and publication remain future operational work. Existing subscription cancellation/transfer/release work remains open.",
+    "No migration, preview database change, credential/MFA change, transfer ZIP, commit, push or deployment."
+  ],
+  "diagnostics": {
+    "browser": "The first run waited for an exact required-field label whose hidden asterisk is included by getByLabel. Required-field test locators were corrected to prefix expressions; product UI and timeout were unchanged.",
+    "review": "Independent review found and fixed stale selection crossing employee/actor navigation. Root review added explicit archival of ended responsibilities to retain the previous ability to remove obsolete entries from the current snapshot; history remains immutable. Date controls use plain pressed buttons with labelled content regions.",
+    "inheritedLimitations": [
+      "Existing server PUT revalidates every retained entry against active catalog resources. An expired responsibility referring to an inactive resource may need explicit archival before another change can save; the UI never silently drops it.",
+      "A failed background query can still replace this existing page with an error view and discard an open draft; network autosave is not part of this change."
+    ],
+    "build": "The existing Windows standalone long-link warning remains. Builds reused cached unchanged backend tasks; the web build was executed."
+  },
+  "sourceHashes": {
+    "apps/web/src/app/(dashboard)/app/supervision/page.tsx": "59fd434daccd1398e2410057a3766b35808cac5cd98e07259016848ba3436484",
+    "apps/web/src/app/(dashboard)/app/users/[id]/page.tsx": "2d43dfb8be70f0154cf46c58246bfb1fc7a969be035393888b3806a2661d5ab4",
+    "apps/web/src/lib/supervision-responsibilities.mjs": "bafafb15de3beeb6386b8b8a6330bae06d7eddfd854230569044cd6b9bf2eb34",
+    "apps/web/src/lib/supervision-responsibilities.d.mts": "1c2e785217a593f64f32ac5c97118bba3048a8f91a9c95b3d5c9a9cdd39c74f6",
+    "apps/web/test/supervision-responsibilities.test.mjs": "b110ddf6a9ea49125a9bb1f946f90f0ec91d86c7e14a2cbe5efd4a955820f4e9",
+    "apps/web/e2e/supervision.spec.ts": "c0fe28a990c5fb50830e97023315f509e164c87a52d189c6d42f2d122c3be254",
+    "docs/supervision-simplification-implementation.md": "2af5ac495acf92c29ace1ed7ab1c54d401fb9791f3a90fe27da8e3980e1ce89f",
+    "docs/platform-development-execution.md": "0e0031252afc915468b9a18938a57115c2b65cae9cb8556fe8d74c2cfdef329b",
+    "docs/development-roadmap.md": "a6bce03f390ed7ff28506e2ac394928210a97cf90adfd3505bdfc106a18c0853",
+    "docs/subagent-register.md": "160e926cb7cc1c72f232063136e160d385148445c7b3dee215738cce182e9b3d",
+    "docs/runbooks/local-development.md": "efae271014401e48ee0e528a2417d24ee6389881f6a263c91cff792ad3ce65c7",
+    "account-transfer-handoff-2026-10-28.md": "c01cbc8663a7625f4f08517dd057cbfa33c69b0ddf794b4d89e57191865703fa"
+  },
+  "evidence": {
+    "web-unit.log": {
+      "path": ".data/qa/supervision-simplification-20261029/web-unit.log",
+      "sha256": "84bd7d177dda286a496821a309c187f0643b1b776bd22a3887cf6711d9c683bb"
+    },
+    "browser.json": {
+      "path": ".data/qa/supervision-simplification-20261029/browser.json",
+      "sha256": "16059a3eb9bbfb39d1f5a8f1a8b1dd0e003cb023cf48fea90ea9465ebf7f6787"
+    },
+    "browser.log": {
+      "path": ".data/qa/supervision-simplification-20261029/browser.log",
+      "sha256": "c16b72779b9469f79409db98f8d04dfdc2d50369e802cf60114f65c5466023c2"
+    },
+    "e2e-prepare.log": {
+      "path": ".data/qa/supervision-simplification-20261029/e2e-prepare.log",
+      "sha256": "9a89d6228603ddaa922eda7a1647e9e8cac3097d551299dc398dbdfb8112e0ea"
+    },
+    "typecheck.log": {
+      "path": ".data/qa/supervision-simplification-20261029/typecheck.log",
+      "sha256": "6537de41f5675b4cf9ac8dd1027ff9fa712f476d39a357cbec71ed2ae6691c14"
+    },
+    "lint.log": {
+      "path": ".data/qa/supervision-simplification-20261029/lint.log",
+      "sha256": "c62ed54ffd32b137a58663ae724241821003f7cc26ee52d96a4850387c0d29b7"
+    },
+    "build.log": {
+      "path": ".data/qa/supervision-simplification-20261029/build.log",
+      "sha256": "d2e1debc75c24354e6498fc1eacc4ca9ed877774bf159de86098645415b296a6"
+    },
+    "format.log": {
+      "path": ".data/qa/supervision-simplification-20261029/format.log",
+      "sha256": "ae5b273e2d29a9d6966bc525cb478311f0936ede6ff531222c74ee8d901b35ca"
+    },
+    "diff-check.log": {
+      "path": ".data/qa/supervision-simplification-20261029/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local-readiness.json": {
+      "path": ".data/qa/supervision-simplification-20261029/local-readiness.json",
+      "sha256": "6ebc0e2d06e89b2a6ff489873301e45b30c5ca6196031c2ffadadfbca44b101e"
+    },
+    "supervision-responsibilities-current-320.png": {
+      "path": ".data/qa/supervision-simplification-20261029/supervision-responsibilities-current-320.png",
+      "sha256": "595ff86de275c3df09d6372af71af8c18d7bb11d4e09fb12591098e88fc1daad"
+    },
+    "supervision-responsibilities-history-320.png": {
+      "path": ".data/qa/supervision-simplification-20261029/supervision-responsibilities-history-320.png",
+      "sha256": "576fd2e05ac019e7be84dc6a11ecef65644e8de20a90da9766a127a59733c6d9"
+    },
+    "supervision-responsibility-form-320.png": {
+      "path": ".data/qa/supervision-simplification-20261029/supervision-responsibility-form-320.png",
+      "sha256": "8ddd58479dd9fb1e09e54be48ad9ded1ab7c9228e2488afbbd6daf9a33b1d980"
+    }
+  }
+}
