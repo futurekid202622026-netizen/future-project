@@ -106,6 +106,7 @@ export function loadConfig(source: Record<string, string | undefined> = process.
   const parsed = parseEnv(schema, source)
   const local = parsed.APP_ENV === 'local' || parsed.APP_ENV === 'test'
   const allowedOrigins = [
+    'https://future-project-jet.vercel.app',
     'https://future-kid-academy.vercel.app',
     'https://future-project-back.vercel.app',
     ...(parsed.PUBLIC_BASE_URL ? [new URL(parsed.PUBLIC_BASE_URL).origin] : []),
