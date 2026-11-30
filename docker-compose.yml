@@ -98,7 +98,7 @@ services:
 
   # Local/CI stand-in for the private bucket (not used in production).
   s3:
-    image: adobe/s3mock:4.12.2
+    image: adobe/s3mock:5.2.3
     environment:
       COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: futurekid-files
       initialBuckets: futurekid-files
