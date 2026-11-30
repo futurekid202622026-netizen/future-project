@@ -16,14 +16,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: github/codeql-action/init@v3
+      - uses: github/codeql-action/init@v4
         with:
           languages: javascript-typescript
           queries: security-extended
       # Code scanning (result upload) needs GitHub Code Security on private
       # repositories, so results are evaluated here instead: the job fails on
       # any high/critical finding and the full SARIF report is kept as an artifact.
-      - uses: github/codeql-action/analyze@v3
+      - uses: github/codeql-action/analyze@v4
         with:
           upload: never
           output: sarif-results
