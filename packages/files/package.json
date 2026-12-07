@@ -12,18 +12,18 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1145.0",
-    "@aws-sdk/s3-request-presigner": "^3.1145.0",
+    "@aws-sdk/client-s3": "^3.1184.0",
+    "@aws-sdk/s3-request-presigner": "^3.1184.0",
     "@fk/db": "workspace:*",
-    "file-type": "^22.1.1",
+    "file-type": "^22.3.0",
     "pdf-lib": "1.17.1",
-    "pino": "^10.3.1",
-    "sharp": "^0.35.5"
+    "pino": "^10.4.0",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@fk/config": "workspace:*",
     "@types/node": "^24.0.0",
-    "eslint": "^10.11.0",
+    "eslint": "^10.16.0",
     "typescript": "~6.0.3",
     "vitest": "^5.0.2"
   }
